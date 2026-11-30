@@ -141,7 +141,8 @@
 .lang ul[hidden]{display:none}
 .lang li a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaf8;text-decoration:none;font:500 14px Inter,sans-serif}
 .lang li a:hover,.lang li a.cur{background:rgba(181,107,255,.16);color:#fff}
-.hero2{max-width:940px;padding:5vh 0 2vh}
+.hero2{max-width:940px;padding:7vh 0 2vh}
+.hero2 p.price.note{margin-top:10px;padding-left:12px;border-left:2px solid rgba(181,107,255,.55)!important}
 html[lang=sr] .hero2 h1{font-size:clamp(40px,4.9vw,80px)}
 .hero2>p,.hero2 .price{max-width:600px}
 .hero2 .eyebrow{color:#c88cff;letter-spacing:.3em}
@@ -185,9 +186,10 @@ html[lang=sr] .hero2 h1{font-size:clamp(40px,4.9vw,80px)}
 <header class="htop"><a class="hlogo" href="index.html" aria-label="NB Digital Labs, home"><img src="assets/logo-main.webp" width="1078" height="164" alt="NB Digital Labs"></a>
 <nav class="snav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="on" href="work.html" aria-current="page">Work With Me</a>
 <div class="lang"><button type="button" id="langbtn" aria-haspopup="true" aria-expanded="false"><span id="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li></ul></div></nav></header>
-<div class="hero2"><div class="eyebrow">[ WORK WITH ME ]</div><h1>Have an idea?<span>Let’s build it.</span></h1><p>Websites, apps and automation built around your business, and secured from day one.</p>
+<div class="hero2"><h1>Have an idea?<span>Let’s build it.</span></h1><p>Websites, apps and automation built around your business, and secured from day one.</p>
 <ol class="steps"><li><i>1</i><b>Tell me your idea</b><span>A short brief in the builder.</span></li><li><i>2</i><b>Get a clear offer</b><span>By email, within 48 hours.</span></li><li><i>3</i><b>We build it</b><span>You review, I refine.</span></li></ol>
-<p class="price"><span class="lg">Every offer is tailored to your project and fully itemised, so you see exactly what you pay for before we start.</span><span class="sh">Tailored, itemised offers. You see exactly what you pay for before we start.</span></p></div>
+<p class="price"><span class="lg">Every offer is tailored to your project and fully itemised, so you see exactly what you pay for before we start.</span><span class="sh">Tailored, itemised offers. You see exactly what you pay for before we start.</span></p>
+<p class="price note">Start small, grow later. Features and revisions can be added after launch.</p></div>
 <div class="cards3">
 <button class="scard c-web" onclick="openCategory('web')" aria-label="Web and Design"><span class="sico"><svg viewBox="0 0 96 80" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a8ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
 <rect x="14" y="8" width="68" height="46" rx="6" fill="rgba(160,100,255,.10)" stroke="url(#gw)" stroke-width="2"/><path d="M14 18h68" stroke="url(#gw)" stroke-width="1.6" opacity=".7"/><circle cx="21" cy="13" r="1.5" fill="#d9a8ff"/><circle cx="27" cy="13" r="1.5" fill="#d9a8ff" opacity=".7"/><circle cx="33" cy="13" r="1.5" fill="#d9a8ff" opacity=".45"/>
@@ -199,7 +201,7 @@ html[lang=sr] .hero2 h1{font-size:clamp(40px,4.9vw,80px)}
 <button class="scard c-auto" onclick="openCategory('automation')" aria-label="Automation and Bots"><span class="sico"><svg viewBox="0 0 96 80" aria-hidden="true"><defs><linearGradient id="gu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5df"/><stop offset="1" stop-color="#1fb7d4"/></linearGradient></defs>
 <path d="M48 10l5 .5 2 7 5 2 6.500-3.500 7 7-3.500 6.500 2 5 7 2 .5 5-.5 5-7 2-2 5 3.500 6.500-7 7-6.500-3.500-5 2-2 7-5 .5-5-.5-2-7-5-2-6.500 3.500-7-7 3.500-6.500-2-5-7-2-.5-5 .5-5 7-2 2-5-3.500-6.500 7-7 6.500 3.500 5-2 2-7z" transform="translate(0 0) scale(.82) translate(10.500 5)" fill="rgba(40,230,200,.08)" stroke="url(#gu)" stroke-width="2.200" stroke-linejoin="round"/>
 <path d="m42 30 18 10-18 10z" fill="url(#gu)" opacity=".95"/><circle cx="14" cy="66" r="3" fill="none" stroke="url(#gu)" stroke-width="1.800"/><circle cx="84" cy="14" r="3" fill="none" stroke="url(#gu)" stroke-width="1.800"/></svg></span><span class="stxt"><b>Automation &amp; Bots</b><span>Bots, workflows and integrations that take repetitive work off your hands.</span></span><span class="sgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
-<div class="hrow"><button class="sbtn" onclick="openConfig('all','universal')">Got an idea? Build me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="mail" id="mail" href="mailto:nemanja.bacevic.dev@gmail.com" title="nemanja.bacevic.dev@gmail.com">Or send me an email</a><span class="grow">Start small, grow later. Features and revisions can be added after launch.</span></div>
+<div class="hrow"><button class="sbtn" onclick="openConfig('all','universal')">Got an idea? Build me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="mail" id="mail" href="mailto:nemanja.bacevic.dev@gmail.com" title="nemanja.bacevic.dev@gmail.com">Or send me an email</a></div>
 <footer class="hfoot"><span>© 2026 NB DIGITAL LABS · NEMANJA BAČEVIĆ</span></footer></div></section>
 <section id="category" class="page subpage"><div class="category-hero"><div><div class="eyebrow" id="cat-eyebrow">[ 01 / WEB & DESIGN ]</div><h1 id="cat-title">WEB & <span class="gradient">DESIGN.</span></h1><p id="cat-desc"></p><button class="btn cyan" id="cat-build" onclick="openConfig(activeCat,'custom')">BUILD THIS ↗</button></div><div class="visual-panel" id="cat-visual"></div></div>
 <div class="content-section"><h2>01 / CHOOSE A PROJECT CONCEPT</h2><p class="sub">Start with the kind of solution you need. We’ll narrow the options to what matters for this project.</p><div class="concept-grid" id="concept-grid"></div></div>

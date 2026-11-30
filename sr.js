@@ -59,7 +59,7 @@
     ['Bots, workflows and integrations that take repetitive work off your hands.', 'Botovi, tokovi rada i integracije koji preuzimaju posao koji se stalno ponavlja.'],
     ['Got an idea? Build me', 'Imate ideju? Počnimo'],
     ['Or send me an email', 'Ili mi pošaljite mejl'],
-    ['Start small, grow later. Features and revisions can be added after launch.', 'Počnite malo, rastite kasnije. Funkcije i izmene mogu se dodati i posle lansiranja.'],
+    ['Start small, grow later. Features and revisions can be added after launch.', 'Počnite sa osnovom, proširite kasnije. Nove funkcije i izmene mogu se dodati i posle lansiranja.'],
     // home
     ['Work with me', 'Radite sa mnom'],
     ['[ WORK WITH ME ]', '[ RADITE SA MNOM ]'],

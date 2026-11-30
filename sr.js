@@ -45,6 +45,21 @@
 
   // ---------- dictionary (English, Serbian). Lookup ignores case and extra spaces.
   var P = [
+    // studio landing (new)
+    ['Home', 'Početna'], ['Projects', 'Projekti'], ['Work With Me', 'Radite sa mnom'],
+    ['Websites, apps and automation built around your business, and secured from day one.', 'Sajtovi, aplikacije i automatizacija po meri vašeg posla, zaštićeni od prvog dana.'],
+    ['Tell me your idea', 'Recite mi svoju ideju'], ['A short brief in the builder.', 'Kratak upit u builderu.'],
+    ['Get a clear offer', 'Dobijte jasnu ponudu'], ['By email, within 48 hours.', 'Mejlom, u roku od 48 sati.'],
+    ['We build it', 'Zajedno ga gradimo'], ['You review, I refine.', 'Vi pregledate, ja doterujem.'],
+    ['Every offer is tailored to your project and fully itemised, so you see exactly what you pay for before we start.', 'Svaka ponuda je prilagođena vašem projektu i potpuno razrađena, pa pre početka rada tačno vidite za šta plaćate.'],
+    ['Tailored, itemised offers. You see exactly what you pay for before we start.', 'Ponude po meri, sa razrađenim stavkama. Pre početka tačno vidite za šta plaćate.'],
+    ['Web & Design', 'Web i dizajn'], ['App & Development', 'Aplikacije i razvoj'], ['Automation & Bots', 'Automatizacija i botovi'],
+    ['Business sites, landing pages and online shops that look sharp and load fast.', 'Sajtovi za firme, landing stranice i online prodavnice koje izgledaju odlično i brzo se učitavaju.'],
+    ['Custom apps, dashboards and internal tools built around how you work.', 'Aplikacije, dashboardi i interni alati napravljeni prema tome kako vi radite.'],
+    ['Bots, workflows and integrations that take repetitive work off your hands.', 'Botovi, tokovi rada i integracije koji preuzimaju posao koji se stalno ponavlja.'],
+    ['Got an idea? Build me', 'Imate ideju? Počnimo'],
+    ['Or send me an email', 'Ili mi pošaljite mejl'],
+    ['Start small, grow later. Features and revisions can be added after launch.', 'Počnite malo, rastite kasnije. Funkcije i izmene mogu se dodati i posle lansiranja.'],
     // home
     ['Work with me', 'Radite sa mnom'],
     ['[ WORK WITH ME ]', '[ RADITE SA MNOM ]'],

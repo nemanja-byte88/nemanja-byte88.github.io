@@ -122,19 +122,85 @@
 .demo-info a.smallbtn{display:inline-block;text-decoration:none}
 .demo-card.clickable{cursor:pointer}.demo-thumb.photo{padding:0!important;position:relative;overflow:hidden;display:block}.demo-thumb.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s}.demo-card.clickable:hover .demo-thumb.photo img{transform:scale(1.05)}
 .demo-thumb.photo{background:linear-gradient(135deg,#6B7048,#b98a52)}
-.xf{animation:xf 12s infinite backwards}@keyframes xf{0%{opacity:0}4%{opacity:1}30%{opacity:1}36%{opacity:0}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.xf{animation:none;opacity:0}.xf:first-child{opacity:1}}</style></head>
+.xf{animation:xf 12s infinite backwards}@keyframes xf{0%{opacity:0}4%{opacity:1}30%{opacity:1}36%{opacity:0}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.xf{animation:none;opacity:0}.xf:first-child{opacity:1}}</style><style id="nb-studio">
+#home{--vio:#b56bff;--blu:#4f9bff;--tea:#34e8d0}
+#home .hbg{background:#05040f url(assets/work/bg-studio.webp) 70% 40%/cover no-repeat}
+#home .hbg:before{background:linear-gradient(90deg,rgba(4,3,14,.9) 0%,rgba(4,3,14,.74) 30%,rgba(4,3,14,.32) 56%,transparent 78%),linear-gradient(0deg,rgba(4,3,14,.8),transparent 38%)}
+.hero2:before{display:none!important}
+.htop{padding:20px 0 0;flex-wrap:nowrap}
+.hlogo img{display:block;height:42px;width:auto}
+.snav{display:flex;align-items:center;gap:4px;font:500 15px Inter,system-ui,sans-serif}
+.snav>a{position:relative;padding:12px 18px;color:#d6daf0;text-decoration:none;transition:color .2s}
+.snav>a:hover,.snav>a.on{color:#fff}
+.snav>a.on:after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vio),var(--blu));box-shadow:0 0 12px rgba(181,107,255,.7)}
+.lang{position:relative;margin-left:10px}
+.lang button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(181,107,255,.45);background:rgba(8,8,26,.5);color:#fff;font:600 12px var(--mono);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}
+.lang button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang button:hover{border-color:rgba(79,155,255,.9);box-shadow:0 0 22px rgba(79,155,255,.3)}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:130px;border-radius:12px;border:1px solid rgba(181,107,255,.4);background:rgba(8,8,26,.94);backdrop-filter:blur(12px);z-index:20}
+.lang ul[hidden]{display:none}
+.lang li a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaf8;text-decoration:none;font:500 14px Inter,sans-serif}
+.lang li a:hover,.lang li a.cur{background:rgba(181,107,255,.16);color:#fff}
+.hero2{max-width:940px;padding:5vh 0 2vh}
+html[lang=sr] .hero2 h1{font-size:clamp(40px,4.9vw,80px)}
+.hero2>p,.hero2 .price{max-width:600px}
+.hero2 .eyebrow{color:#c88cff;letter-spacing:.3em}
+.hero2 h1 span{background:linear-gradient(90deg,#c46bff,#5b9bff 55%,#34e8d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2>p{border-left:3px solid #a45cff;color:#e8eaf8;max-width:520px}
+.steps{display:flex;flex-wrap:nowrap;gap:0;list-style:none;margin:26px 0 0;padding:14px 6px;width:fit-content;max-width:100%;border:1px solid rgba(181,107,255,.3);border-radius:14px;background:rgba(8,8,26,.5);backdrop-filter:blur(8px)}
+.steps li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:0 20px;border-left:1px solid rgba(255,255,255,.13)}
+.steps li:first-child{border-left:0}
+.steps i{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(181,107,255,.7);font:600 13px var(--mono);font-style:normal;color:#e3c4ff}
+.steps b{font:600 14px Inter,sans-serif;color:#fff}
+.steps span{font:12px/1.4 Inter,sans-serif;color:#aeb4d4}
+.hero2 p.price{margin:16px 0 0;padding:0;border:0;max-width:600px;font:12.5px/1.6 var(--mono);color:#aab0cf;letter-spacing:.02em}
+.price .sh{display:none}
+.cards3{gap:24px;margin:3.4vh 0 3.6vh}
+.scard{--c:181,107,255;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px 18px;text-align:left;cursor:pointer;color:#fff;padding:22px 22px 20px;border-radius:20px;border:1px solid rgba(var(--c),.5);background:linear-gradient(160deg,rgba(var(--c),.16),rgba(8,8,26,.7) 62%);backdrop-filter:blur(10px);box-shadow:0 0 0 rgba(var(--c),0);transition:transform .3s cubic-bezier(.2,.75,.2,1),box-shadow .3s,border-color .3s}
+.scard.c-app{--c:79,155,255}.scard.c-auto{--c:52,232,208}
+.scard:hover,.scard:focus-visible{transform:translateY(-5px);border-color:rgba(var(--c),.95);box-shadow:0 12px 44px rgba(var(--c),.28);outline:none}
+.sico{grid-column:1/-1;display:block;height:112px;margin-bottom:6px;filter:drop-shadow(0 0 16px rgba(var(--c),.45))}
+.sico svg{height:100%;width:auto;display:block;margin:0 auto}
+.stxt{display:block}.stxt b{display:block;font:700 20px Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-bottom:6px}
+.stxt span{display:block;font:14px/1.5 Inter,sans-serif;color:#c3c8e2}
+.sgo{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(var(--c),.7);color:rgb(var(--c))}
+.sgo svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hrow{align-items:center}
+.sbtn{display:inline-flex;align-items:center;gap:14px;padding:15px 28px;border-radius:999px;border:1px solid rgba(181,107,255,.75);background:linear-gradient(135deg,rgba(140,70,230,.38),rgba(60,50,170,.3));backdrop-filter:blur(8px);color:#fff;font:600 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbtn:hover,.sbtn:focus-visible{transform:translateY(-2px);border-color:rgba(52,232,208,.9);box-shadow:0 0 34px rgba(52,232,208,.35);outline:none}
+.mail{border-bottom:1px solid #34e8d0;color:#e8eaf8}
+.hrow .grow{border-left:2px solid rgba(181,107,255,.55);color:#aab0cf}
+.hfoot{border-top:1px solid rgba(181,107,255,.28);color:#aab0cf}
+@media(max-width:1100px){.steps{flex-wrap:wrap;row-gap:12px}}
+@media(max-width:900px){.htop{flex-wrap:wrap}.steps{flex-direction:column;gap:12px;padding:16px 18px}.steps li{padding:0;border-left:0}.price .lg{display:none}.price .sh{display:inline}.cards3{max-width:560px}}
+@media(max-width:560px){.hlogo img{height:34px}.snav{width:100%;justify-content:space-between}.snav>a{padding:10px 8px;font-size:14px}.lang{margin-left:0}.sbtn{width:100%;justify-content:center}.hrow{flex-direction:column;align-items:stretch;text-align:center}.hrow .grow{margin:0;border-left:0;padding:0}}
+@media(prefers-reduced-motion:reduce){.scard,.sbtn{transition:none}}
+.hrow .mail{align-self:center}
+</style>
+</head>
 <body><header class="topbar shell"><a class="brand" href="index.html" aria-label="NB Digital Labs"><img src="assets/work/logo-labs.webp" height="34" alt="NB Digital Labs" style="display:block;height:34px;width:auto"></a><div id="nb-journey" aria-label="You are here" role="navigation"></div><nav class="nav"><a href="#" onclick="showPage('home');return false" class="active" id="nav-home">[ WORK WITH ME ]</a><a href="index.html">[ NB HUB ]</a><a href="projects.html">[ SECURITY PROJECTS ]</a></nav></header>
 <main class="shell">
-<section id="home" class="page active"><div class="hbg" aria-hidden="true"><div class="sun"></div><div class="mouth"></div><canvas class="flow"></canvas></div><div class="shell">
-<header class="htop"><a href="index.html" aria-label="NB Digital Labs — home"><img src="assets/work/logo-labs.webp" width="510" height="85" alt="NB Digital Labs — Web, Apps, Automation"></a>
-<nav class="hnav" aria-label="Sections"><span aria-current="page">Work with me</span><a href="index.html">NB Hub</a><a href="projects.html">Security projects</a></nav></header>
-<div class="hero2"><div class="eyebrow">[ WORK WITH ME ]</div><h1>Have an idea?<span>Let’s build it.</span></h1><p>Websites, applications and automation — let’s turn your idea into <b>something real.</b></p><ul class="vals"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1 3-1 5-1 5s2 0 5-1M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-4-4zM9 12l-3-1 2-3 3 .5M12 15l1 3 3-2-.5-3"/></svg>From idea<br>to launch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg>Tailored<br>solutions</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>Reliable<br>&amp; scalable</li></ul></div>
-<div class="cards3"><button class="cardbtn" onclick="openCategory('web')" aria-label="Web and Design: websites and digital experiences"><img src="assets/work/card-web.webp" width="640" height="375" alt="Web &amp; Design"></button>
-<button class="cardbtn" onclick="openCategory('app')" aria-label="App and Development: applications, dashboards and tools"><img src="assets/work/card-app.webp" width="640" height="375" alt="App &amp; Development"></button>
-<button class="cardbtn" onclick="openCategory('automation')" aria-label="Automation and Bots: bots, workflows and integrations"><img src="assets/work/card-auto.webp" width="640" height="375" alt="Automation &amp; Bots"></button></div>
-<div class="hrow"><button class="btn" onclick="openConfig('all','universal')">Got an idea? — Build me ↗</button><a class="mail" id="mail" href="mailto:nemanja.bacevic.dev@gmail.com" title="nemanja.bacevic.dev@gmail.com">Or send me an email ✉</a><span class="grow">Start small, grow later — add features or revisions after launch.</span>
-</div>
-<footer class="hfoot"><span><i>●</i> ALL SYSTEMS ONLINE</span><span>© 2026 NB DIGITAL LABS · NEMANJA BAČEVIĆ</span></footer></div></section>
+<section id="home" class="page active"><div class="hbg" aria-hidden="true"></div><div class="shell">
+<header class="htop"><a class="hlogo" href="index.html" aria-label="NB Digital Labs, home"><img src="assets/logo-main.webp" width="1078" height="164" alt="NB Digital Labs"></a>
+<nav class="snav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="on" href="work.html" aria-current="page">Work With Me</a>
+<div class="lang"><button type="button" id="langbtn" aria-haspopup="true" aria-expanded="false"><span id="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li></ul></div></nav></header>
+<div class="hero2"><div class="eyebrow">[ WORK WITH ME ]</div><h1>Have an idea?<span>Let’s build it.</span></h1><p>Websites, apps and automation built around your business, and secured from day one.</p>
+<ol class="steps"><li><i>1</i><b>Tell me your idea</b><span>A short brief in the builder.</span></li><li><i>2</i><b>Get a clear offer</b><span>By email, within 48 hours.</span></li><li><i>3</i><b>We build it</b><span>You review, I refine.</span></li></ol>
+<p class="price"><span class="lg">Every offer is tailored to your project and fully itemised, so you see exactly what you pay for before we start.</span><span class="sh">Tailored, itemised offers. You see exactly what you pay for before we start.</span></p></div>
+<div class="cards3">
+<button class="scard c-web" onclick="openCategory('web')" aria-label="Web and Design"><span class="sico"><svg viewBox="0 0 96 80" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a8ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+<rect x="14" y="8" width="68" height="46" rx="6" fill="rgba(160,100,255,.10)" stroke="url(#gw)" stroke-width="2"/><path d="M14 18h68" stroke="url(#gw)" stroke-width="1.6" opacity=".7"/><circle cx="21" cy="13" r="1.5" fill="#d9a8ff"/><circle cx="27" cy="13" r="1.5" fill="#d9a8ff" opacity=".7"/><circle cx="33" cy="13" r="1.5" fill="#d9a8ff" opacity=".45"/>
+<path d="m40 29-8 8 8 8M56 29l8 8-8 8M51 27l-6 20" fill="none" stroke="url(#gw)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 62h80l-5 8H13z" fill="rgba(160,100,255,.10)" stroke="url(#gw)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="stxt"><b>Web &amp; Design</b><span>Business sites, landing pages and online shops that look sharp and load fast.</span></span><span class="sgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+<button class="scard c-app" onclick="openCategory('app')" aria-label="App and Development"><span class="sico"><svg viewBox="0 0 96 80" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#3f7dff"/></linearGradient></defs>
+<rect x="34" y="6" width="44" height="60" rx="8" transform="rotate(10 56 36)" fill="rgba(80,150,255,.07)" stroke="url(#ga)" stroke-width="1.6" opacity=".55"/>
+<rect x="22" y="8" width="44" height="64" rx="8" fill="rgba(80,150,255,.10)" stroke="url(#ga)" stroke-width="2"/><path d="M39 14h10" stroke="url(#ga)" stroke-width="2" stroke-linecap="round"/>
+<rect x="29" y="24" width="12" height="12" rx="3" fill="url(#ga)" opacity=".9"/><rect x="47" y="24" width="12" height="12" rx="3" fill="none" stroke="url(#ga)" stroke-width="2"/><rect x="29" y="42" width="12" height="12" rx="3" fill="none" stroke="url(#ga)" stroke-width="2"/><rect x="47" y="42" width="12" height="12" rx="3" fill="url(#ga)" opacity=".9"/><path d="M29 62h30" stroke="url(#ga)" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></span><span class="stxt"><b>App &amp; Development</b><span>Custom apps, dashboards and internal tools built around how you work.</span></span><span class="sgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+<button class="scard c-auto" onclick="openCategory('automation')" aria-label="Automation and Bots"><span class="sico"><svg viewBox="0 0 96 80" aria-hidden="true"><defs><linearGradient id="gu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5df"/><stop offset="1" stop-color="#1fb7d4"/></linearGradient></defs>
+<path d="M48 10l5 .5 2 7 5 2 6.500-3.500 7 7-3.500 6.500 2 5 7 2 .5 5-.5 5-7 2-2 5 3.500 6.500-7 7-6.500-3.500-5 2-2 7-5 .5-5-.5-2-7-5-2-6.500 3.500-7-7 3.500-6.500-2-5-7-2-.5-5 .5-5 7-2 2-5-3.500-6.500 7-7 6.500 3.500 5-2 2-7z" transform="translate(0 0) scale(.82) translate(10.500 5)" fill="rgba(40,230,200,.08)" stroke="url(#gu)" stroke-width="2.200" stroke-linejoin="round"/>
+<path d="m42 30 18 10-18 10z" fill="url(#gu)" opacity=".95"/><circle cx="14" cy="66" r="3" fill="none" stroke="url(#gu)" stroke-width="1.800"/><circle cx="84" cy="14" r="3" fill="none" stroke="url(#gu)" stroke-width="1.800"/></svg></span><span class="stxt"><b>Automation &amp; Bots</b><span>Bots, workflows and integrations that take repetitive work off your hands.</span></span><span class="sgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+<div class="hrow"><button class="sbtn" onclick="openConfig('all','universal')">Got an idea? Build me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="mail" id="mail" href="mailto:nemanja.bacevic.dev@gmail.com" title="nemanja.bacevic.dev@gmail.com">Or send me an email</a><span class="grow">Start small, grow later. Features and revisions can be added after launch.</span></div>
+<footer class="hfoot"><span>© 2026 NB DIGITAL LABS · NEMANJA BAČEVIĆ</span></footer></div></section>
 <section id="category" class="page subpage"><div class="category-hero"><div><div class="eyebrow" id="cat-eyebrow">[ 01 / WEB & DESIGN ]</div><h1 id="cat-title">WEB & <span class="gradient">DESIGN.</span></h1><p id="cat-desc"></p><button class="btn cyan" id="cat-build" onclick="openConfig(activeCat,'custom')">BUILD THIS ↗</button></div><div class="visual-panel" id="cat-visual"></div></div>
 <div class="content-section"><h2>01 / CHOOSE A PROJECT CONCEPT</h2><p class="sub">Start with the kind of solution you need. We’ll narrow the options to what matters for this project.</p><div class="concept-grid" id="concept-grid"></div></div>
 <div class="content-section"><h2>02 / EXPLORE DEMOS</h2><p class="sub">Concept previews showing the kind of experience we can build. Demo concepts are illustrative, not client work.</p><div class="demo-grid" id="demo-grid"></div></div>
@@ -330,28 +396,11 @@ function nbMailBrief(){
  a.addEventListener('click',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;e.preventDefault();
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(()=>show('Copied: '+addr),()=>show(addr))}else show(addr)})})();
 
-// Living background (Work home only): breathing sun, river particles flowing into the lake, ripples at the river mouth.
-(()=>{const home=document.getElementById('home'),box=home.querySelector('.hbg'),cv=box.querySelector('.flow'),ctx=cv.getContext('2d');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const IW=1670,IH=941,P=[[1279,300],[1230,345],[1150,385],[1200,425],[1295,462],[1260,505],[1130,527],[1050,552],[940,578],[905,615],[900,650],[955,680],[978,705],[950,735],[975,765],[900,795],[800,815],[700,840],[610,862],[480,880]],MOUTH=[960,724],SUN=[1277,288];
- let vw,vh,s,ox,oy,dpr,pts=[],cum=[],len=0,dots=[],sprite,tm=.72;
- const cr=(p0,p1,p2,p3,t)=>[.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t*t+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t*t*t),.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t*t+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t*t*t)];
- for(let i=0;i<P.length-1;i++)for(let k=0;k<14;k++)pts.push(cr(P[Math.max(0,i-1)],P[i],P[i+1],P[Math.min(P.length-1,i+2)],k/14));pts.push(P[P.length-1]);
- pts.forEach((p,i)=>{if(i)len+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);cum.push(len)});{let b=1e9,bi=0;pts.forEach((p,i)=>{const d=Math.hypot(p[0]-MOUTH[0],p[1]-MOUTH[1]);if(d<b){b=d;bi=i}});tm=cum[bi]/len}
- const at=t=>{const d=t*len;let lo=0,hi=cum.length-1;while(lo<hi){const m=(lo+hi)>>1;cum[m]<d?lo=m+1:hi=m}const i=Math.max(1,lo),f=(d-cum[i-1])/((cum[i]-cum[i-1])||1),a=pts[i-1],b=pts[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]-a[0],b[1]-a[1]]};
- sprite=document.createElement('canvas');sprite.width=sprite.height=32;{const g=sprite.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(225,255,205,1)');r.addColorStop(.35,'rgba(120,255,160,.45)');r.addColorStop(1,'rgba(60,255,140,0)');g.fillStyle=r;g.fillRect(0,0,32,32)}
- function layout(){vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=vw*dpr;cv.height=vh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.max(vw/IW,vh/IH);ox=(vw-IW*s)*.6;oy=(vh-IH*s)*.3;
-  const st=box.style,X=p=>ox+p[0]*s,Y=p=>oy+p[1]*s;st.setProperty('--sx',X(SUN)+'px');st.setProperty('--sy',Y(SUN)+'px');st.setProperty('--mx',X(MOUTH)+'px');st.setProperty('--my',Y(MOUTH)+'px');st.setProperty('--ss',IW*s+'px');
-  const n=vw<700?38:84;dots=Array.from({length:n},()=>({t:Math.random(),v:.012+Math.random()*.02,o:(Math.random()-.5),z:.7+Math.random()*1.5,a:.35+Math.random()*.55}))}
- addEventListener('resize',layout);layout();
- let last=performance.now();
- function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(document.hidden||!home.classList.contains('active'))return;
-  ctx.clearRect(0,0,vw,vh);ctx.globalCompositeOperation='lighter';
-  for(const d of dots){const u=d.t>tm?(d.t-tm)/(1-tm):0;d.t+=d.v*dt*(1-.62*u);if(d.t>1){d.t-=1;d.o=(Math.random()-.5)}const q=at(Math.min(.9999,d.t)),L=Math.hypot(q[2],q[3])||1,nx=-q[3]/L,ny=q[2]/L,spread=(7+u*u*300)*s*d.o,fade=Math.sin(Math.PI*Math.min(d.t,tm+.001)/ (tm+.001)*.5+Math.PI*.0)*1,x=ox+(q[0]+nx*spread+q[2]/L*u*60*d.o)*s,y=oy+(q[1]+ny*spread*.38)*s,r=d.z*s*(1+u*.8)*5,head=Math.min(1,d.t*8),tw=u>0?.7+.3*Math.sin(now*.004+d.o*40):1;ctx.globalAlpha=d.a*head*(u>0?Math.pow(1-u,1.4):Math.pow(Math.sin(Math.PI*.5*d.t/tm+.2),.6))*tw*.85;ctx.drawImage(sprite,x-r,y-r,r*2,r*2)}
-  // ripples where the river meets the lake
-  ctx.globalAlpha=1;ctx.lineWidth=1.2*s+.4;const mx=ox+MOUTH[0]*s,my=oy+MOUTH[1]*s;
-  for(let k=0;k<3;k++){const ph=((now/1000)/7+k/3)%1,rx=(24+ph*210)*s;ctx.strokeStyle='rgba(130,255,175,'+(.26*(1-ph)*Math.sin(Math.min(1,ph*6)*Math.PI/2))+')';ctx.beginPath();ctx.ellipse(mx,my+12*s,rx,rx*.16,0,0,Math.PI*2);ctx.stroke()}
-  ctx.globalCompositeOperation='source-over'}
- requestAnimationFrame(frame)})();
+
+</script><script>
+(function(){var KEY='nb_lang',l='en';try{var q=new URLSearchParams(location.search).get('lang');if(q==='sr'||q==='en')l=q;else if(localStorage.getItem(KEY)==='sr')l='sr'}catch(e){}
+var b=document.getElementById('langbtn'),m=document.getElementById('langmenu');if(!b)return;document.getElementById('langcur').textContent=l.toUpperCase();
+m.querySelectorAll('a').forEach(function(a){if(a.dataset.l===l)a.classList.add('cur');a.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem(KEY,a.dataset.l)}catch(x){}location.href=location.pathname+'?lang='+a.dataset.l})});
+function t(o){m.hidden=!o;b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(e){e.stopPropagation();t(m.hidden)});document.addEventListener('click',function(){t(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)})})();
 </script><script src="sr.js"></script><script src="sr-features.js"></script></body></html>

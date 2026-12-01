@@ -83,7 +83,27 @@ const T = {
     okAccept:'¡Gracias! La propuesta ha sido aceptada. Me pondré en contacto pronto con los siguientes pasos.', okDecline:'Gracias por su respuesta. La propuesta ha sido rechazada.',
     okQuestion:'Su mensaje fue enviado. Le responderé pronto.', closed:'Esta propuesta ya está cerrada.', expired:'Esta propuesta ha vencido. Contácteme para recibir una nueva.',
     notFound:'La propuesta no se encontró o fue retirada. Revise el enlace del mensaje.', fail:'Algo salió mal. Inténtelo de nuevo o escríbame directamente.',
-    done:'Su respuesta quedó registrada', print:'Imprimir / PDF', loc:'es-419', needAgree:'Confirme que acepta la propuesta.'}
+    done:'Su respuesta quedó registrada', print:'Imprimir / PDF', loc:'es-419', needAgree:'Confirme que acepta la propuesta.'},
+  de: {title:'Angebot', for:'Für', valid:'Gültig bis', status:{quoted:'Wartet auf Ihre Antwort',accepted:'Angenommen',declined:'Abgelehnt',expired:'Abgelaufen'},
+    includes:'Was enthalten ist', price:'Preis', regular:'Regulärer Preis', discount:'Rabatt', total:'Gesamt', deposit:'Anzahlung bei Annahme',
+    terms:'Bedingungen', accept:'Angebot annehmen', ask:'Ich habe eine Frage oder möchte eine Änderung', decline:'Ablehnen',
+    confirm:'Annahme bestätigen', agree:'Ich akzeptiere Preis, Positionen und Bedingungen dieses Angebots.', send:'Senden', cancel:'Abbrechen',
+    qph:'Was möchten Sie fragen oder ändern?', nph:'Hinweis (optional)', reason:'Grund (optional)',
+    reasons:['Bitte wählen…','Der Preis ist zu hoch','Ich habe meine Meinung geändert','Ich habe mich für jemand anderen entschieden','Der Zeitpunkt passt nicht','Sonstiges'],
+    okAccept:'Vielen Dank! Das Angebot wurde angenommen. Ich melde mich in Kürze mit den nächsten Schritten.', okDecline:'Vielen Dank für Ihre Antwort. Das Angebot wurde abgelehnt.',
+    okQuestion:'Ihre Nachricht wurde gesendet. Ich antworte in Kürze.', closed:'Dieses Angebot ist bereits abgeschlossen.', expired:'Dieses Angebot ist abgelaufen. Kontaktieren Sie mich für ein neues.',
+    notFound:'Das Angebot wurde nicht gefunden oder zurückgezogen. Bitte prüfen Sie den Link in Ihrer Nachricht.', fail:'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt.',
+    done:'Ihre Antwort wurde erfasst', print:'Drucken / PDF', loc:'de-DE', needAgree:'Bitte bestätigen Sie, dass Sie das Angebot annehmen.'},
+  it: {title:'Preventivo', for:'Per', valid:'Valido entro il', status:{quoted:'In attesa della Sua risposta',accepted:'Accettato',declined:'Rifiutato',expired:'Scaduto'},
+    includes:'Cosa è incluso', price:'Prezzo', regular:'Prezzo di listino', discount:'Sconto', total:'Totale', deposit:"Acconto all'accettazione",
+    terms:'Condizioni', accept:'Accetto il preventivo', ask:'Ho una domanda o vorrei una modifica', decline:'Rifiuto',
+    confirm:"Conferma l'accettazione", agree:'Accetto il prezzo, le voci e le condizioni di questo preventivo.', send:'Invia', cancel:'Annulla',
+    qph:'Cosa desidera chiedere o modificare?', nph:'Nota (facoltativa)', reason:'Motivo (facoltativo)',
+    reasons:['Selezioni…','Il prezzo è troppo alto','Ho cambiato idea','Ho scelto qualcun altro','Non è il momento giusto','Altro'],
+    okAccept:'Grazie! Il preventivo è stato accettato. La contatterò a breve con i prossimi passi.', okDecline:'Grazie per la Sua risposta. Il preventivo è stato rifiutato.',
+    okQuestion:'Il Suo messaggio è stato inviato. Le risponderò presto.', closed:'Questo preventivo è già chiuso.', expired:'Questo preventivo è scaduto. Mi contatti per riceverne uno nuovo.',
+    notFound:'Il preventivo non è stato trovato o è stato ritirato. Controlli il link nel messaggio.', fail:'Qualcosa è andato storto. Riprovi oppure mi scriva direttamente.',
+    done:'La Sua risposta è stata registrata', print:'Stampa / PDF', loc:'it-IT', needAgree:'Confermi di accettare il preventivo.'}
 };
 const $ = s => document.querySelector(s);
 const token = new URLSearchParams(location.search).get('t') || '';
@@ -107,7 +127,7 @@ async function load() {
     const {status, data} = await api('GET');
     if (status === 404 && data && data.error === 'not_found') return showState(L.notFound);
     if (status !== 200) return showState(L.fail + ' [' + status + ']');
-    D = data; L = T[D.language] || T.en; document.documentElement.lang = T[D.language] ? D.language : 'en';
+    D = data; L = T[D.language] || T.en; document.documentElement.lang = T[D.language] ? D.language : 'en'; document.title = 'NB Digital Labs · ' + L.title;
     $('#state').classList.add('hide'); render();
     const act = new URLSearchParams(location.search).get('do'), idx = {accept: 0, question: 1, decline: 2}[act];
     if (D.status === 'quoted' && idx !== undefined) { const b = document.querySelectorAll('#actions .row button')[idx]; if (b) { b.click(); document.getElementById('actions').scrollIntoView({behavior: 'smooth'}); } }

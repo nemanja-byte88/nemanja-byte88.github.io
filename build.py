@@ -20,9 +20,9 @@ def wr(path, text):
         f.write(text)
 
 SITE = 'https://nbdigitallabs.net'
-LANGS = ['sr', 'es']                         # English stays in the root
+LANGS = ['sr', 'es', 'de', 'it']                         # English stays in the root
 PAGES = ['index.html', 'projects.html', 'work.html']
-LOCALE = {'sr': 'sr_RS', 'es': 'es_419'}
+LOCALE = {'sr': 'sr_RS', 'es': 'es_419', 'de': 'de_DE', 'it': 'it_IT'}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 

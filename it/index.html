@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NB Digital Labs | Nemanja Bačević · Web, app e automazione, con la sicurezza al primo posto</title>
+<meta name="description" content="NB Digital Labs di Nemanja Bačević: applicazioni web, strumenti pratici e automazione intelligente, sviluppati con curiosità, precisione e attenzione alla sicurezza.">
+<meta name="google" content="notranslate">
+<link rel="canonical" href="https://nbdigitallabs.net/it/">
+<link rel="alternate" hreflang="en" href="https://nbdigitallabs.net/">
+<link rel="alternate" hreflang="sr" href="https://nbdigitallabs.net/sr/">
+<link rel="alternate" hreflang="es" href="https://nbdigitallabs.net/es/">
+<link rel="alternate" hreflang="x-default" href="https://nbdigitallabs.net/">
+<meta name="theme-color" content="#05050f">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:url" content="https://nbdigitallabs.net/it/"><meta property="og:title" content="NB Digital Labs | Costruire esperienze digitali. Pensare prima di tutto alla sicurezza."><meta property="og:image" content="https://nbdigitallabs.net/assets/logo-main.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2308081a%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2738%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23c27bff%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/hero-bg.webp" media="(min-aspect-ratio: 5/4)">
+<link rel="preload" as="image" href="/hero-bg-mobile.webp" media="(max-aspect-ratio: 5/4)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05050f;--text:#eef0fb;--muted:#aab1cc;--line:rgba(255,255,255,.14);--violet:#b563ff;--blue:#4aa8ff;--cyan:#52d8e8}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* background artwork (desktop): the render, scaled like "cover". Phones get a bottom-anchored strip instead. */
+.bg{position:fixed;inset:0;z-index:0;background:var(--bg) url(/hero-bg.webp) 50% 35%/cover no-repeat}
+#ring{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+#ring.on{opacity:1}
+@media(max-aspect-ratio:5/4){
+  .bg{background:var(--bg) url(/hero-bg-mobile.webp) 50% 100%/100% auto no-repeat}
+  .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,5,15,.0) 28%,rgba(5,5,15,.0) 100%)}
+  #ring{display:none}
+}
+
+.page{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+
+/* top bar */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:min(1480px,calc(100% - 56px));margin:0 auto;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.brand img{display:block;height:38px;width:auto}
+.menu{display:flex;gap:6px;font-weight:500;font-size:15px}
+.menu a{position:relative;padding:12px 20px;color:#d6daf0;transition:color .2s}
+.menu a:hover{color:#fff}
+.menu a.on{color:#fff}
+.menu a.on:after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:0 0 12px rgba(181,99,255,.7)}
+.start{justify-self:end;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;color:#fff;
+  border:1px solid transparent;background:linear-gradient(#0b0a1f,#0b0a1f) padding-box,linear-gradient(90deg,#b563ff,#4aa8ff) border-box;box-shadow:0 0 24px rgba(120,110,255,.2);transition:transform .25s,box-shadow .25s}
+.t-short{display:none}
+.start svg{width:18px;height:18px;stroke:#d9a8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.start:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(130,120,255,.4)}
+
+/* hero */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.2vh 22px 1vh}
+.logo{display:block;width:clamp(230px,28vw,470px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 0 22px rgba(160,90,240,.28))}
+.tagline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:0 0 clamp(14px,2.4vh,26px);font:500 clamp(10px,.95vw,13px) 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#d9ddf2}
+.tagline:before,.tagline:after{content:"";width:clamp(18px,3vw,44px);height:1px;background:rgba(255,255,255,.5)}
+.tagline i{width:5px;height:5px;border-radius:50%;background:var(--violet);box-shadow:0 0 8px var(--violet)}
+.svc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 0;margin:0 0 clamp(16px,3vh,34px);padding:0;list-style:none;font:500 clamp(11px,.95vw,13.5px) Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e7eafb}
+.svc li{display:flex;align-items:center;gap:10px;padding:0 clamp(14px,1.8vw,28px)}
+.svc li+li{border-left:1px solid var(--line)}
+.svc svg{width:20px;height:20px;stroke:#b999ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font:400 clamp(30px,3.55vw,60px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.015em;margin:0 0 clamp(14px,2.4vh,26px);max-width:16em;color:#f2f2f8;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+h1 em{font-style:normal;background:linear-gradient(90deg,#d06bff 8%,#9d7bff 50%,#5fb4ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{width:min(160px,30vw);height:2px;margin:0 auto clamp(14px,2.4vh,24px);border-radius:2px;background:linear-gradient(90deg,transparent,#c06bff,#4aa8ff,transparent);box-shadow:0 0 14px rgba(160,110,255,.7)}
+.sub{margin:0 0 clamp(18px,3.2vh,34px);max-width:36em;color:#cfd3e8;font:400 clamp(15px,1.4vw,21px)/1.6 Fraunces,Georgia,serif}
+.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin-bottom:clamp(16px,2.8vh,28px)}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:15px 30px;border-radius:999px;font-weight:500;font-size:clamp(14px,1.15vw,17px);color:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn .arr{width:20px;height:20px;margin-left:4px}
+.btn-fill{border:1px solid rgba(214,160,255,.7);background:linear-gradient(135deg,#7a37d6,#4f2aa6);box-shadow:0 0 30px rgba(150,80,240,.3)}
+.btn-line{border:1px solid rgba(110,170,255,.65);background:rgba(8,14,38,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 26px rgba(70,140,255,.14)}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill:hover{box-shadow:0 0 42px rgba(170,100,255,.55)}
+.btn-line:hover{border-color:rgba(150,200,255,.95);box-shadow:0 0 40px rgba(80,150,255,.35)}
+.mini{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 0;margin:0 0 clamp(14px,2.6vh,26px);padding:0;list-style:none;font-size:clamp(12px,.95vw,14px);color:#d0d4ea}
+.mini li{display:flex;align-items:center;gap:10px;padding:0 clamp(14px,1.8vw,26px)}
+.mini li+li{border-left:1px solid var(--line)}
+.mini svg{width:20px;height:20px;stroke:#b78bff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mini .teal{color:#6fe0ef}.mini .teal svg{stroke:#52d8e8}
+.cue{display:flex;flex-direction:column;align-items:center;gap:12px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#c9cee6}
+.cue span{display:flex;align-items:center;gap:22px}
+.cue span:before,.cue span:after{content:"";width:clamp(40px,12vw,150px);height:1px;background:rgba(255,255,255,.25)}
+.cue b{width:40px;height:40px;border-radius:50%;border:1px solid rgba(190,150,255,.7);display:grid;place-items:center;box-shadow:0 0 18px rgba(150,100,255,.3);transition:transform .3s,background .3s}
+.cue b svg{width:18px;height:18px;stroke:#e2d0ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cue:hover b{transform:translateY(4px);background:rgba(160,110,255,.16)}
+
+/* footer */
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;width:min(1480px,calc(100% - 56px));margin:0 auto;padding:18px 0 22px;font-size:14px}
+.links{display:flex;flex-wrap:wrap;align-items:center}
+.links a{display:inline-flex;align-items:center;gap:10px;padding:8px clamp(14px,2vw,30px);color:#d8dcf2;transition:color .2s}
+.links a+a{border-left:1px solid var(--line)}
+.links a:first-child{padding-left:0}
+.links a:hover{color:#fff}
+.links svg{width:20px;height:20px;stroke:#c595ff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.links .fill{fill:#c595ff;stroke:none}
+.copy{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#a4abc6}
+
+/* the section the "explore" cue scrolls to */
+.inside{position:relative;z-index:2;background:linear-gradient(180deg,rgba(5,5,15,0),rgba(5,5,15,.92) 120px,var(--bg));padding:120px 0 90px}
+.inside .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.inside h2{margin:0 0 10px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#b78bff;text-align:center}
+.inside .lead{margin:0 auto 44px;max-width:32em;text-align:center;font:400 clamp(24px,2.6vw,36px)/1.25 Fraunces,Georgia,serif;color:#f1f2fa}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:block;padding:26px;border-radius:18px;border:1px solid rgba(160,130,255,.3);background:linear-gradient(150deg,rgba(26,18,60,.75),rgba(8,12,34,.8));transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(190,150,255,.75);box-shadow:0 0 36px rgba(140,90,255,.25)}
+.card small{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#79c3ff}
+.card h3{margin:10px 0 8px;font:600 22px Fraunces,Georgia,serif;color:#fff}
+.card p{margin:0 0 18px;color:#bfc5de;font-size:15px;line-height:1.65}
+.card span{font-weight:500;color:#d6b4ff}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+
+@media(max-width:860px){
+  .top{grid-template-columns:auto 1fr;gap:10px 14px;padding:12px 0}
+  .menu{grid-column:1/-1;grid-row:2;justify-content:center}
+  .menu a{padding:10px 14px}
+  .start{padding:10px 16px;font-size:14px}
+  .brand img{height:32px}
+}
+@media(max-width:520px){
+  .t-long{display:none}.t-short{display:inline}
+  .start{padding:10px 16px;gap:8px}
+  .svc{font-size:10.5px}.svc li{padding:0 10px;gap:6px}.svc svg{display:none}
+  .btn{padding:14px 22px;gap:12px;width:100%;justify-content:center}
+  .cta{width:100%;max-width:340px}
+  .mini li{border-left:0!important;padding:0 12px}
+  .tagline:before,.tagline:after{display:none}
+  .foot{justify-content:center;text-align:center;padding-top:6px}
+  .links{justify-content:center}
+  .links a{padding:8px 12px;border-left:0!important}
+  .links a:first-child{padding-left:12px}
+  .cue span:before,.cue span:after{width:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* footer stays readable over the bright water reflections */
+.foot{position:relative}
+.foot:before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-70px;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,15,0),rgba(5,5,15,.72) 48%,rgba(5,5,15,.94))}
+.links a{color:#f0f2fc;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.links svg{stroke:#d9b2ff}.links .fill{fill:#d9b2ff}
+.copy{color:#d3d8ee;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+@media(max-width:860px){.top>span{display:none}.start{grid-column:1/-1;justify-self:end}.menu{grid-row:2}}
+html,body{overflow-x:hidden}
+.btn-p,.btn-s{background:rgba(8,10,30,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-p{border:1px solid rgba(190,130,255,.5)}
+.btn-s{border:1px solid rgba(80,225,225,.5)}
+.btn-p:hover,.btn-p:focus-visible{border-color:rgba(90,235,230,.95);box-shadow:0 0 34px rgba(60,225,225,.38)}
+.btn-s:hover,.btn-s:focus-visible{border-color:rgba(200,140,255,.95);box-shadow:0 0 34px rgba(180,100,255,.45)}
+.hero{padding-top:5vh}
+@media(max-width:520px){.btn{width:100%;justify-content:center}.cta{width:100%;max-width:340px}}
+
+.lang{position:fixed;top:18px;right:max(20px,calc((100vw - 1480px)/2 + 28px));z-index:20}
+.lang button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(181,107,255,.45);background:rgba(8,8,26,.5);color:#fff;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
+.lang button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang button:hover,.lang button:focus-visible{border-color:rgba(79,155,255,.9);box-shadow:0 0 22px rgba(79,155,255,.3);outline:none}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:130px;border-radius:12px;border:1px solid rgba(181,107,255,.4);background:rgba(8,8,26,.94);backdrop-filter:blur(12px)}
+.lang ul[hidden]{display:none}
+.lang li a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaf8;text-decoration:none;font:500 14px Inter,system-ui,sans-serif}
+.lang li a:hover,.lang li a.cur{background:rgba(181,107,255,.16);color:#fff}
+</style>
+</head>
+<body>
+<div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="/" data-l="en">English</a></li><li><a role="menuitem" href="/sr/" data-l="sr">Srpski</a></li><li><a role="menuitem" href="/es/" data-l="es">Español</a></li><li><a role="menuitem" href="/de/" data-l="de">Deutsch</a></li><li><a role="menuitem" href="/it/" data-l="it">Italiano</a></li></ul></div>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="ring" aria-hidden="true"></canvas>
+
+<div class="page">
+  <main class="hero">
+    <img class="logo" src="/assets/logo-main.webp" width="1078" height="164" alt="NB Digital Labs" fetchpriority="high">
+    <p class="tagline">Technology <i></i> Development <i></i> Automation <i></i> Security</p>
+    <h1>Building digital experiences.<br>Thinking <em>security-first.</em></h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="sub">Web applications, practical tools and intelligent automation, built with curiosity, precision and security in mind.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="/it/projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Explore Projects<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-s" href="/it/work.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/></svg>Work With Me<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <nav class="links" aria-label="Contact and profiles">
+      <a href="/assets/Nemanja_Bacevic_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>
+      <a href="https://www.linkedin.com/in/nemanja-bacevic-743492312/" target="_blank" rel="noopener"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.6-1 1.9-2 3.900-2 4.100 0 4.700 2.700 4.700 6.200V21h-4v-5c0-1.200 0-2.800-1.700-2.800s-2 1.300-2 2.700V21h-4z"/></svg>LinkedIn</a>
+      <a href="https://github.com/nemanja-byte88" target="_blank" rel="noopener"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.400 1.100 2.900.8.1-.7.400-1.100.7-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.200.6.700.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      <a href="mailto:nemanja.bacevic.dev@gmail.com" id="mail" title="nemanja.bacevic.dev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="mailtxt">Email</span></a>
+    </nav>
+    <div class="copy">© 2026 NB Digital Labs · Nemanja Bačević</div>
+  </footer>
+</div>
+
+<script>
+// Interactive ring: dots that follow the glowing arc of the artwork, drift along it, breathe and move away from the cursor.
+(()=>{
+ const c=document.getElementById('ring'),ctx=c.getContext('2d');
+ const wide=matchMedia('(min-aspect-ratio: 5/4)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+ // the arc as an ellipse in the artwork's own pixels (1672 x 941); the page scales it exactly like "cover" at 50% 35%
+ const IW=1672,IH=941,CX=819,CY=440,RX=507,RY=378,HORIZON=808;
+ const NB=10,stops=[[218,100,255],[176,96,255],[132,118,255],[86,160,255],[62,190,255]],colors=[];
+ for(let i=0;i<NB;i++){const v=i/(NB-1)*(stops.length-1),j=Math.min(stops.length-2,Math.floor(v)),f=v-j,a=stops[j],b=stops[j+1];
+  colors.push(`rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`)}
+ let w=0,h=0,dpr=1,s=1,ox=0,oy=0,ds=1.4,N=0,ang,lay,spd,px,py,al,bk,raf=0,running=false;
+ const mouse={x:-1e4,y:-1e4};
+
+ function setup(){
+  dpr=Math.min(devicePixelRatio||1,1.75);w=innerWidth;h=innerHeight;
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  s=Math.max(w/IW,h/IH);ox=(w-IW*s)*.5;oy=(h-IH*s)*.35;ds=Math.max(1.1,1.0+s*.55);
+  const layers=8,per=w<1100?200:270;N=layers*per;
+  ang=new Float32Array(N);lay=new Float32Array(N);spd=new Float32Array(N);px=new Float32Array(N);py=new Float32Array(N);al=new Float32Array(N);bk=new Uint8Array(N);
+  let k=0;for(let l=0;l<layers;l++)for(let i=0;i<per;i++){ang[k]=(i+(l%2)*.5)/per*Math.PI*2;lay[k]=l/(layers-1);spd[k]=(l%2?-1:1)*(.012+lay[k]*.01);k++}
+ }
+
+ function frame(ms){
+  const t=ms/1000,breath=1+Math.sin(t*.32)*.004,hasM=mouse.x>-1e3;
+  const cxs=ox+CX*s,rxs=RX*s;
+  for(let k=0;k<N;k++){
+   const f=lay[k],a=ang[k]+t*spd[k];
+   // three travelling waves (whole numbers of cycles around the ring keep it seamless)
+   const n=Math.sin(a*3+t*.5+f*2.4)*.5+Math.sin(a*5-t*.38+f*3.3)*.32+Math.sin(a*9+t*.74-f*1.9)*.18;
+   const kk=breath*(1+(f-.5)*.075+n*.011*(.6+f*.7));
+   const ix=CX+Math.cos(a)*RX*kk,iy=CY+Math.sin(a)*RY*kk;
+   let x=ox+ix*s,y=oy+iy*s;
+   if(hasM){const dx=x-mouse.x,dy=y-mouse.y,d2=dx*dx+dy*dy;if(d2<22500){const d=Math.sqrt(d2)||1,p=1-d/150,q=p*p*20/d;x+=dx*q;y+=dy*q}}
+   px[k]=x;py[k]=y;
+   // fade where the arc meets the horizon so the dots never float over the mountains' base
+   const fy=(HORIZON-iy)/70;al[k]=fy<=0?0:fy>=1?1:fy;
+   let v=.5+(x-cxs)/(2.1*rxs);v=v<0?0:v>1?1:v;bk[k]=(v*(NB-1)+.5)|0;
+  }
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);
+  ctx.globalCompositeOperation='lighter';
+  for(let b=0;b<NB;b++){
+   // two alpha steps instead of one per dot: cheap, and the ring keeps a soft edge
+   for(let pass=0;pass<2;pass++){
+    ctx.fillStyle=colors[b];ctx.globalAlpha=pass?.9:.45;ctx.beginPath();
+    for(let k=0;k<N;k++)if(bk[k]===b&&(pass?al[k]>.66:al[k]>.05&&al[k]<=.66))ctx.rect(px[k],py[k],ds,ds);
+    ctx.fill();
+   }
+  }
+  ctx.globalAlpha=1;
+ }
+ function loop(ms){if(!running)return;frame(ms);raf=requestAnimationFrame(loop)}
+ function start(){if(running||rm.matches||!wide.matches)return;running=true;raf=requestAnimationFrame(loop)}
+ function stop(){running=false;cancelAnimationFrame(raf)}
+ function apply(){
+  if(!wide.matches){stop();c.classList.remove('on');return}
+  setup();
+  if(rm.matches)frame(3200);else start();
+  requestAnimationFrame(()=>c.classList.add('on'));
+ }
+ apply();
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{stop();apply()},120)});
+ document.addEventListener('visibilitychange',()=>{document.hidden?stop():start()});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY}},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{mouse.x=-1e4;mouse.y=-1e4});
+})();
+</script>
+<script>
+// Desktop: copy the address (a mailto: link does nothing if no mail app is set up). Touch devices keep the normal mailto: behaviour.
+(()=>{const a=document.getElementById('mail'),tx=document.getElementById('mailtxt');if(!a)return;const addr='nemanja.bacevic.dev@gmail.com';let t;
+ const reset=()=>{tx.textContent='Email'};
+ a.addEventListener('click',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;e.preventDefault();
+  const done=()=>{tx.textContent=(window.NB_LANG==='sr'?'Kopirano: ':'Copied: ')+addr;clearTimeout(t);t=setTimeout(reset,2600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,()=>{tx.textContent=addr;clearTimeout(t);t=setTimeout(reset,4000)})}
+  else{tx.textContent=addr;clearTimeout(t);t=setTimeout(reset,4000)}});
+})();
+</script>
+<script>
+(function(){var l=(location.pathname.match(/^\/(sr|es|de|it)(\/|$)/)||[])[1]||'en';
+var w=document.querySelector('.lang');if(!w)return;var b=w.querySelector('.langbtn'),m=w.querySelector('.langmenu');w.querySelector('.langcur').textContent=l.toUpperCase();
+m.querySelectorAll('a').forEach(function(a){if(a.dataset.l===l)a.classList.add('cur');a.addEventListener('click',function(e){e.preventDefault();location.href=window.NB_GO(a.dataset.l)})});
+function c(){m.hidden=true;b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;c();m.hidden=!o;b.setAttribute('aria-expanded',o)});document.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();
+</script>
+<script src="/i18n.js"></script>
+</body>
+</html>

@@ -6,15 +6,15 @@
  */
 (function () {
   'use strict';
-  var LANGS = ['en', 'sr', 'es'], lang = 'en';
+  var LANGS = ['en', 'sr', 'es', 'de', 'it'], lang = 'en';
   // The language comes from the address: /sr/... Serbian, /es/... Spanish, everything else English.
-  var pm = location.pathname.match(/^\/(sr|es)(\/|$)/);
+  var pm = location.pathname.match(/^\/(sr|es|de|it)(\/|$)/);
   if (pm) lang = pm[1];
   window.NB_LANG = lang;
   window.NB_LANGS = LANGS;
   // Address of the current page in another language, e.g. NB_GO('sr') on /work.html gives /sr/work.html
   window.NB_GO = function (l) {
-    var rest = location.pathname.replace(/^\/(sr|es)(?=\/|$)/, '') || '/';
+    var rest = location.pathname.replace(/^\/(sr|es|de|it)(?=\/|$)/, '') || '/';
     return (l === 'en' ? '' : '/' + l) + rest;
   };
   // Old links with ?lang=xx still work: they are sent to the new address.
@@ -111,8 +111,9 @@
     if (node.nodeType === 3) { setText(node); return; }
     if (node.nodeType !== 1) return;
     var tag = node.nodeName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT') return;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
     for (var i = 0; i < ATTRS.length; i++) if (node.hasAttribute(ATTRS[i])) attrOne(node, ATTRS[i]);
+    if (tag === 'TEXTAREA') return; // its attributes (placeholder) are translated above, its text is what the visitor typed
     for (var c = node.firstChild; c; c = c.nextSibling) walk(c);
   }
 

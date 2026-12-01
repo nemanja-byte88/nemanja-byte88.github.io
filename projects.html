@@ -145,7 +145,7 @@ html[lang=sr] .hero h1{font-size:clamp(30px,3.3vw,42px)}
 <main class="wrap">
 <header class="htop"><a class="hlogo" href="index.html" aria-label="NB Digital Labs, home"><img src="assets/logo-main.webp" width="1200" height="233" alt="NB Digital Labs"></a><button class="back" id="back" type="button">← GO BACK</button>
 <nav class="snav" aria-label="Main"><a href="index.html">Home</a><a class="on" href="projects.html" aria-current="page">Projects</a><a href="work.html">Work With Me</a>
-<div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li></ul></div></nav></header>
+<div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li><li><a role="menuitem" href="?lang=es" data-l="es">Español</a></li></ul></div></nav></header>
 
 <div id="view-home" class="view">
 <section class="hero"><div class="eyebrow">Built, shipped, kept running</div>
@@ -191,11 +191,11 @@ document.documentElement.dataset.t0=document.title;
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.go})});
 document.getElementById('back').addEventListener('click',function(){location.hash=''; if(!location.hash)history.replaceState(null,'',location.pathname+location.search);render()});
 addEventListener('hashchange',render);render();
-(function(){var KEY='nb_lang',l='en';try{var q=new URLSearchParams(location.search).get('lang');if(q==='sr'||q==='en')l=q;else if(localStorage.getItem(KEY)==='sr')l='sr'}catch(e){}
+(function(){var KEY='nb_lang',l='en';try{var q=new URLSearchParams(location.search).get('lang');var OK=/^(en|sr|es)$/;if(q&&OK.test(q))l=q;else{var sv=localStorage.getItem(KEY);if(sv&&OK.test(sv))l=sv}}catch(e){}
 var w=document.querySelector('.lang'),b=w.querySelector('.langbtn'),m=w.querySelector('.langmenu');w.querySelector('.langcur').textContent=l.toUpperCase();
 m.querySelectorAll('a').forEach(function(a){if(a.dataset.l===l)a.classList.add('cur');a.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem(KEY,a.dataset.l)}catch(x){}location.href=location.pathname+'?lang='+a.dataset.l+location.hash})});
 function c(){m.hidden=true;b.setAttribute('aria-expanded','false')}
 b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;c();m.hidden=!o;b.setAttribute('aria-expanded',o)});document.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();
 </script>
-<script src="sr.js"></script>
+<script src="i18n.js"></script>
 </body></html>

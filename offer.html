@@ -73,7 +73,17 @@ const T = {
     okAccept:'Thank you! The offer is accepted. I will be in touch shortly with the next steps.', okDecline:'Thank you for your answer. The offer is declined.',
     okQuestion:'Your message was sent. I will reply soon.', closed:'This offer is already closed.', expired:'This offer has expired. Contact me for a new one.',
     notFound:'The offer was not found or has been withdrawn. Please check the link in your message.', fail:'Something went wrong. Please try again or write to me directly.',
-    done:'Your answer is recorded', print:'Print / PDF', loc:'en-GB', needAgree:'Please confirm that you accept the offer.'}
+    done:'Your answer is recorded', print:'Print / PDF', loc:'en-GB', needAgree:'Please confirm that you accept the offer.'},
+  es: {title:'Propuesta', for:'Para', valid:'Válida hasta', status:{quoted:'Pendiente de su respuesta',accepted:'Aceptada',declined:'Rechazada',expired:'Vencida'},
+    includes:'Qué incluye', price:'Precio', regular:'Precio regular', discount:'Descuento', total:'Total', deposit:'Anticipo al aceptar',
+    terms:'Condiciones', accept:'Acepto la propuesta', ask:'Tengo una pregunta o quiero un cambio', decline:'Rechazo',
+    confirm:'Confirmar aceptación', agree:'Acepto el precio, los conceptos y las condiciones de esta propuesta.', send:'Enviar', cancel:'Cancelar',
+    qph:'¿Qué desea preguntar o cambiar?', nph:'Nota (opcional)', reason:'Motivo (opcional)',
+    reasons:['Seleccione…','El precio es demasiado alto','Cambié de opinión','Elegí a otra persona','No es el momento adecuado','Otro'],
+    okAccept:'¡Gracias! La propuesta ha sido aceptada. Me pondré en contacto pronto con los siguientes pasos.', okDecline:'Gracias por su respuesta. La propuesta ha sido rechazada.',
+    okQuestion:'Su mensaje fue enviado. Le responderé pronto.', closed:'Esta propuesta ya está cerrada.', expired:'Esta propuesta ha vencido. Contácteme para recibir una nueva.',
+    notFound:'La propuesta no se encontró o fue retirada. Revise el enlace del mensaje.', fail:'Algo salió mal. Inténtelo de nuevo o escríbame directamente.',
+    done:'Su respuesta quedó registrada', print:'Imprimir / PDF', loc:'es-419', needAgree:'Confirme que acepta la propuesta.'}
 };
 const $ = s => document.querySelector(s);
 const token = new URLSearchParams(location.search).get('t') || '';

@@ -1,50 +1,14 @@
-/* NB Digital Labs, Work page: Serbian language layer.
- * English stays the source of truth. In Serbian mode the page text is translated on screen only,
- * while everything the builder sends to the server keeps its English names (prices are matched by name).
- * Language: ?lang=sr or ?lang=en in the address, otherwise the last choice (saved in this browser).
- */
-(function () {
-  'use strict';
-  var KEY = 'nb_lang', lang = 'en';
-  try {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'sr' || q === 'en') {
-      lang = q;
-      try { localStorage.setItem(KEY, q); } catch (e) {}
-    } else {
-      var saved = null;
-      try { saved = localStorage.getItem(KEY); } catch (e) {}
-      if (saved === 'sr') lang = 'sr';
-    }
-  } catch (e) {}
-  window.NB_LANG = lang;
-  window.NB_SR_ADD = function () {};
-
-  // ---------- EN | SR switch (home menu and top bar)
-  (function addToggle() {
-    var target = lang === 'sr' ? 'en' : 'sr', label = target.toUpperCase();
-    function go(e) {
-      e.preventDefault();
-      try { localStorage.setItem(KEY, target); } catch (x) {}
-      location.href = location.pathname + '?lang=' + target;
-    }
-    function make(text) {
-      var a = document.createElement('a');
-      a.href = '?lang=' + target; a.className = 'nb-lang'; a.textContent = text;
-      a.title = target === 'sr' ? 'Srpski' : 'English';
-      a.addEventListener('click', go);
-      return a;
-    }
-    var hn = document.querySelector('.hnav'); if (hn) hn.appendChild(make(label));
-    var nv = document.querySelector('.nav'); if (nv) nv.appendChild(make('[ ' + label + ' ]'));
-  })();
-
-  if (lang !== 'sr') return;
-
-  document.documentElement.lang = 'sr';
-
-  // ---------- dictionary (English, Serbian). Lookup ignores case and extra spaces.
-  var P = [
+/* NB Digital Labs: Serbian language data (Srpski). Used by i18n.js. */
+window.NB_LANG_DATA = window.NB_LANG_DATA || {};
+window.NB_LANG_DATA.sr = {
+  locale: 'sr',
+  title: 'Srpski',
+  P: [
+    ["Partly cloudy", "Delimično oblačno"],
+    ["Low risk", "Nizak rizik"],
+    ["Clean", "Čisto"],
+    ["Reputation", "Reputacija"],
+    ["● SECURE PROJECT BRIEF", "● SIGURAN BRIEF PROJEKTA"],
     // projects landing (v2)
     ['Tools I built.', 'Alati koje sam napravio.'], ['Ready to use.', 'Spremni za upotrebu.'],
     ['Free tools, security demos and a threat-intel product. Open any of them in your browser, or add it to your home screen.', 'Besplatni alati, bezbednosni demo primeri i proizvod za threat intel. Otvorite ih u pregledaču ili ih dodajte na početni ekran.'],
@@ -304,34 +268,9 @@
     ['Telegram Bot', 'Telegram bot'], ['WhatsApp Bot', 'WhatsApp bot'], ['Website Chatbot', 'Chatbot za sajt'],
     ['Lead Routing', 'Usmeravanje upita'], ['Booking / Enquiry Workflow', 'Tok rezervacija / upita'], ['Approval & Task Automation', 'Automatizacija odobravanja i zadataka'],
     ['API Integration', 'API integracija'], ['Database Synchronisation', 'Sinhronizacija baza podataka'], ['Notifications System', 'Sistem obaveštenja']
-  ];
-
-  var D = Object.create(null);
-  function norm(s) {
-    return String(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
-  }
-  function add(list) { for (var i = 0; i < list.length; i++) D[norm(list[i][0])] = list[i][1]; }
-  add(P);
-  window.NB_SR_ADD = function (obj) {
-    var list = [];
-    for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) list.push([k, obj[k]]);
-    add(list);
-    if (document.body) walk(document.body);
-  };
-
-  window.NB_SR_HAS = function (s) { return tr(s) !== null; };
-
-  // Match the casing of the source text (ALL CAPS stays ALL CAPS, a lowercase start stays lowercase).
-  function fit(src, out) {
-    var t = src.trim();
-    if (t && t === t.toUpperCase() && t !== t.toLowerCase()) return out.toLocaleUpperCase('sr');
-    if (t && t.charAt(0) !== t.charAt(0).toUpperCase() && out) return out.charAt(0).toLowerCase() + out.slice(1);
-    return out;
-  }
-  function trI(x) { var r = tr(x); return r === null ? x : r; }
-
-  // Sentences with a changing part (names, counts).
-  var R = [
+  ],
+  R: function (trI) {
+    return [
     [/^\[ (\d\d) \/ (.+) \]$/, function (m) { return '[ ' + m[1] + ' / ' + trI(m[2]) + ' ]'; }],
     [/^01 \/ CUSTOM (.+) PROJECT$/, function (m) { return '01 / PROJEKAT PO MERI: ' + trI(m[1]); }],
     [/^01 \/ (.+) — CHOOSE YOUR PROJECT TYPE$/, function (m) { return '01 / ' + trI(m[1]) + ' — IZABERITE VRSTU PROJEKTA'; }],
@@ -347,82 +286,306 @@
     [/^Copied: (.+)$/, function (m) { return 'Kopirano: ' + m[1]; }],
     [/^Thank you, (.+)\. Your brief (\S+) has arrived\. I will reply to (.+) soon\.$/, function (m) { return 'Hvala, ' + m[1] + '. Vaš brief ' + m[2] + ' je stigao. Odgovoriću na ' + m[3] + ' uskoro.'; }],
     [/^(\d\d) \/ (.+)$/, function (m) { return m[1] + ' / ' + trI(m[2]); }]
-  ];
-
-  function tr(s) {
-    var n = norm(s);
-    if (!n) return null;
-    var hit = D[n];
-    if (hit !== undefined) return fit(s, hit);
-    var t = String(s).trim(), i, m;
-    for (i = 0; i < R.length; i++) {
-      m = t.match(R[i][0]);
-      if (m) { var out = R[i][1](m); return out === t ? null : out; }
-    }
-    // "Area / Project type — Feature": split at the first separator, the rest is tried as a whole first.
-    var seps = [' — ', ' / '];
-    for (i = 0; i < seps.length; i++) {
-      var at = t.indexOf(seps[i]);
-      if (at > -1) {
-        var head = t.slice(0, at), tail = t.slice(at + seps[i].length);
-        var h = tr(head), tl = tr(tail);
-        if (h !== null || tl !== null) return (h === null ? head : h) + seps[i] + (tl === null ? tail : tl);
-      }
-    }
-    return null;
+    ];
+  },
+  F: {
+    // Web: hotel, apartments, tours, resort
+    "Accommodation overview": "Pregled smeštaja",
+    "Room types & room detail pages": "Tipovi soba i stranice sa detaljima",
+    "Room availability calendar": "Kalendar dostupnosti soba",
+    "Booking engine integration": "Integracija sistema za rezervacije",
+    "Booking enquiry form": "Formular za upit za rezervaciju",
+    "Amenities & facilities": "Sadržaji i pogodnosti",
+    "Photo gallery / virtual tour": "Foto galerija / virtuelna tura",
+    "Special offers & packages": "Specijalne ponude i paketi",
+    "Guest reviews": "Utisci gostiju",
+    "Location, directions & transport": "Lokacija, uputstva i prevoz",
+    "Multi-language support": "Podrška za više jezika",
+    "CMS for rates and content": "CMS za cene i sadržaj",
+    "Accommodation & villa listings": "Ponuda smeštaja i vila",
+    "Availability & booking integration": "Provera dostupnosti i integracija rezervacija",
+    "Destination guide & local attractions": "Vodič kroz destinaciju i lokalne atrakcije",
+    "Experiences & activities catalogue": "Katalog iskustava i aktivnosti",
+    "Packages & seasonal offers": "Paketi i sezonske ponude",
+    "Guest enquiry forms": "Formulari za upite gostiju",
+    "Photo / video gallery": "Foto / video galerija",
+    "Map, directions & transfers": "Mapa, uputstva i transferi",
+    "Social media integration": "Integracija društvenih mreža",
+    "Spa / wellness pages": "Stranice za spa / wellness",
+    "Dining venues & menus": "Restorani i jelovnici",
+    "CMS for resort content": "CMS za sadržaj resorta",
+    // Web: restaurant, café / bar
+    "Digital food & drinks menu": "Digitalni jelovnik i karta pića",
+    "Table reservation system": "Sistem za rezervaciju stolova",
+    "Online ordering / takeaway": "Online naručivanje / za poneti",
+    "Opening hours & service details": "Radno vreme i detalji usluge",
+    "Food photography gallery": "Galerija fotografija jela",
+    "Events & private dining enquiries": "Događaji i upiti za privatne večere",
+    "Location & directions": "Lokacija i uputstva",
+    "Delivery platform integration": "Integracija platformi za dostavu",
+    "Reviews & testimonials": "Recenzije i preporuke",
+    "Multi-language menu": "Jelovnik na više jezika",
+    "CMS for menu updates": "CMS za izmene jelovnika",
+    "Drinks & food menu": "Karta pića i jela",
+    "Opening hours & location": "Radno vreme i lokacija",
+    "Events / live music calendar": "Kalendar događaja / žive muzike",
+    "Reservation or table enquiry": "Rezervacija ili upit za sto",
+    "Gallery & venue atmosphere": "Galerija i atmosfera lokala",
+    "Special offers": "Specijalne ponude",
+    "Map & directions": "Mapa i uputstva",
+    "Social media feed": "Prikaz društvenih mreža",
+    "CMS for daily updates": "CMS za svakodnevne izmene",
+    // Web: corporate, company profile, portfolio, service business
+    "Company overview & mission": "Pregled kompanije i misija",
+    "Services / solutions pages": "Stranice usluga / rešenja",
+    "Leadership & team profiles": "Profili rukovodstva i tima",
+    "Industries served": "Industrije u kojima radimo",
+    "Case studies & client logos": "Studije slučaja i logotipi klijenata",
+    "Lead generation contact forms": "Kontakt formulari za prikupljanje upita",
+    "Careers / recruitment section": "Sekcija za karijeru / zapošljavanje",
+    "News & insights": "Vesti i analize",
+    "SEO foundations": "SEO osnove",
+    "CMS & content editing": "CMS i uređivanje sadržaja",
+    "Analytics integration": "Integracija analitike",
+    "About the company": "O kompaniji",
+    "Company history & milestones": "Istorija kompanije i važni događaji",
+    "Products and services catalogue": "Katalog proizvoda i usluga",
+    "Team & leadership profiles": "Profili tima i rukovodstva",
+    "Certifications & capabilities": "Sertifikati i kapaciteti",
+    "Client list / testimonials": "Lista klijenata / preporuke",
+    "Downloadable company profile": "Profil kompanije za preuzimanje",
+    "Contact & enquiry form": "Kontakt i formular za upit",
+    "CMS for company updates": "CMS za izmene o kompaniji",
+    "Project / work showcase": "Prikaz projekata / radova",
+    "Case study detail pages": "Stranice sa detaljima studija slučaja",
+    "Image & video galleries": "Galerije slika i videa",
+    "Project category filters": "Filteri po kategoriji projekta",
+    "About the creator / studio": "O autoru / studiju",
+    "Client testimonials": "Preporuke klijenata",
+    "Enquiry / contact form": "Formular za upit / kontakt",
+    "CMS for adding projects": "CMS za dodavanje projekata",
+    "Social links": "Linkovi ka društvenim mrežama",
+    "Responsive visual presentation": "Responzivna vizuelna prezentacija",
+    "Service pages & descriptions": "Stranice i opisi usluga",
+    "Service area / locations": "Područje delovanja / lokacije",
+    "Appointment or consultation booking": "Zakazivanje termina ili konsultacija",
+    "Quote request form": "Formular za zahtev za ponudu",
+    "Customer testimonials": "Utisci klijenata",
+    "Team / staff profiles": "Profili tima / osoblja",
+    "FAQs": "Česta pitanja",
+    "Lead capture & CRM connection": "Prikupljanje upita i CRM veza",
+    "CMS & SEO foundations": "CMS i SEO osnove",
+    // Web: e-commerce, landing page, platform, digital experience
+    "Product catalogue & categories": "Katalog proizvoda i kategorije",
+    "Product detail pages": "Stranice proizvoda",
+    "Shopping cart": "Korpa",
+    "Checkout & online payments": "Plaćanje i online naplata",
+    "Customer accounts": "Nalozi kupaca",
+    "Inventory / stock status": "Zalihe / stanje na lageru",
+    "Shipping & delivery options": "Opcije slanja i dostave",
+    "Discounts & promo codes": "Popusti i promo kodovi",
+    "Order confirmation emails": "Mejlovi o potvrdi porudžbine",
+    "Product search & filters": "Pretraga i filteri proizvoda",
+    "Reviews & ratings": "Recenzije i ocene",
+    "Store analytics": "Analitika prodavnice",
+    "Conversion-focused hero section": "Uvodna sekcija fokusirana na konverziju",
+    "Benefits & offer sections": "Sekcije sa prednostima i ponudom",
+    "Lead capture form": "Formular za prikupljanje upita",
+    "Call-to-action tracking": "Praćenje poziva na akciju",
+    "Testimonials / social proof": "Preporuke / društveni dokaz",
+    "Pricing or package section": "Sekcija sa cenama ili paketima",
+    "FAQ section": "Sekcija sa čestim pitanjima",
+    "A/B testing readiness": "Spremnost za A/B testiranje",
+    "Analytics & conversion tracking": "Analitika i praćenje konverzija",
+    "SEO metadata": "SEO metapodaci",
+    "User registration & profiles": "Registracija korisnika i profili",
+    "Member / customer dashboard": "Dashboard za članove / korisnike",
+    "Searchable content or listings": "Pretraživ sadržaj ili oglasi",
+    "User-submitted content": "Sadržaj koji dodaju korisnici",
+    "Subscriptions or payments": "Pretplate ili plaćanja",
+    "Notifications": "Obaveštenja",
+    "Role-based access": "Pristup prema ulozi",
+    "Admin content management": "Administracija sadržaja",
+    "API integrations": "API integracije",
+    "Analytics & reporting": "Analitika i izveštavanje",
+    "Interactive storytelling sections": "Interaktivne sekcije za pripovedanje",
+    "Rich media / video presentation": "Rich media / video prezentacija",
+    "Interactive product or service explorer": "Interaktivni istraživač proizvoda ili usluga",
+    "Personalised content blocks": "Personalizovani blokovi sadržaja",
+    "Micro-interactions & animations": "Mikro-interakcije i animacije",
+    "Lead capture / enquiry": "Prikupljanje upita / kontakt",
+    "CMS-managed content": "Sadržaj kojim se upravlja kroz CMS",
+    "Analytics & engagement tracking": "Analitika i praćenje angažmana",
+    // Apps: internal app, client portal, operations app
+    "Employee login & permissions": "Prijava zaposlenih i dozvole",
+    "Operational workflows": "Operativni tokovi rada",
+    "Task and status management": "Upravljanje zadacima i statusima",
+    "Internal data forms": "Interni formulari za podatke",
+    "Team dashboard": "Dashboard tima",
+    "File / document handling": "Rad sa fajlovima / dokumentima",
+    "Search & filters": "Pretraga i filteri",
+    "Activity history": "Istorija aktivnosti",
+    "Admin controls": "Administratorske kontrole",
+    "Database integration": "Integracija sa bazom podataka",
+    "Client registration & secure login": "Registracija klijenata i sigurna prijava",
+    "Personal client dashboard": "Lični dashboard klijenta",
+    "Requests / tickets submission": "Slanje zahteva / tiketa",
+    "Document exchange": "Razmena dokumenata",
+    "Project or order status tracking": "Praćenje statusa projekta ili porudžbine",
+    "Notifications & updates": "Obaveštenja i novosti",
+    "Messaging / comments": "Poruke / komentari",
+    "Account settings": "Podešavanja naloga",
+    "Admin management": "Administracija",
+    "Role-based permissions": "Dozvole prema ulozi",
+    "Daily operations dashboard": "Dashboard dnevnih operacija",
+    "Task assignment & scheduling": "Dodela zadataka i raspored",
+    "Inventory / resource tracking": "Praćenje zaliha / resursa",
+    "Status updates": "Ažuriranje statusa",
+    "Staff roles & permissions": "Uloge i dozvole osoblja",
+    "Operational forms": "Operativni formulari",
+    "Alerts & notifications": "Upozorenja i obaveštenja",
+    "Reporting & exports": "Izveštaji i izvozi",
+    "Mobile-friendly interface": "Interfejs prilagođen telefonu",
+    // Apps: dashboards and reporting
+    "KPI overview cards": "Kartice sa pregledom KPI-jeva",
+    "Interactive charts & visualisations": "Interaktivni grafikoni i vizualizacije",
+    "Date range filters": "Filteri po periodu",
+    "Segment / category filters": "Filteri po segmentu / kategoriji",
+    "Drill-down data views": "Detaljni prikazi podataka (drill-down)",
+    "Custom report builder": "Izrada izveštaja po meri",
+    "CSV / PDF export": "Izvoz u CSV / PDF",
+    "Scheduled report delivery": "Zakazana isporuka izveštaja",
+    "User roles & permissions": "Uloge i dozvole korisnika",
+    "Live data / API connection": "Podaci uživo / API veza",
+    "Real-time operational status": "Operativni status u realnom vremenu",
+    "Work queue & task overview": "Red zadataka i pregled posla",
+    "Performance metrics": "Metrike učinka",
+    "Exception / alert monitoring": "Praćenje izuzetaka / upozorenja",
+    "Team or location filters": "Filteri po timu ili lokaciji",
+    "Activity timeline": "Vremenska linija aktivnosti",
+    "Custom status views": "Prikazi statusa po meri",
+    "Report export": "Izvoz izveštaja",
+    "Data source integration": "Integracija izvora podataka",
+    "Report templates": "Šabloni izveštaja",
+    "Custom date & data filters": "Filteri datuma i podataka po meri",
+    "Saved report views": "Sačuvani prikazi izveštaja",
+    "Charts & tables": "Grafikoni i tabele",
+    "Scheduled reports": "Zakazani izveštaji",
+    "Shareable report links": "Linkovi za deljenje izveštaja",
+    "Access permissions": "Dozvole pristupa",
+    "Data source connections": "Veze sa izvorima podataka",
+    // Apps: calculator, configurator, custom web app
+    "Custom input fields": "Polja za unos po meri",
+    "Calculation rules & formulas": "Pravila i formule za obračun",
+    "Instant result updates": "Trenutno ažuriranje rezultata",
+    "Unit / currency conversion": "Konverzija jedinica / valuta",
+    "Validation & error handling": "Validacija i obrada grešaka",
+    "Result breakdown": "Razrada rezultata",
+    "Save or share calculation": "Čuvanje ili deljenje obračuna",
+    "PDF / CSV export": "Izvoz u PDF / CSV",
+    "Admin-editable parameters": "Parametri koje admin može da menja",
+    "Step-by-step option selection": "Izbor opcija korak po korak",
+    "Conditional questions": "Uslovna pitanja",
+    "Dynamic price / result estimate": "Dinamička procena cene / rezultata",
+    "Live summary panel": "Panel sa pregledom uživo",
+    "Validation rules": "Pravila validacije",
+    "Save / resume configuration": "Čuvanje / nastavak konfiguracije",
+    "PDF summary export": "Izvoz rezimea u PDF",
+    "Admin-managed options": "Opcije kojima upravlja admin",
+    "Email / CRM handoff": "Prosleđivanje mejlom / u CRM",
+    "Custom user workflows": "Tokovi rada korisnika po meri",
+    "Authentication & user profiles": "Autentifikacija i korisnički profili",
+    "Database-backed records": "Zapisi u bazi podataka",
+    "Admin panel": "Admin panel",
+    "Search & filtering": "Pretraga i filtriranje",
+    "Activity logs": "Evidencija aktivnosti",
+    "Responsive interface": "Responzivan interfejs",
+    "Custom reporting": "Izveštavanje po meri",
+    // Automation: Telegram, WhatsApp, website chatbot
+    "Telegram command menu": "Telegram meni komandi",
+    "Guided conversation flows": "Vođeni tokovi razgovora",
+    "FAQ / knowledge responses": "Odgovori na česta pitanja / iz baze znanja",
+    "User registration or verification": "Registracija ili verifikacija korisnika",
+    "Notifications & alerts": "Obaveštenja i upozorenja",
+    "Form / request collection": "Prikupljanje formulara / zahteva",
+    "Admin commands": "Administratorske komande",
+    "Database lookup / updates": "Pretraga / ažuriranje baze podataka",
+    "Human handover": "Preuzimanje razgovora od strane čoveka",
+    "Usage logging": "Evidencija korišćenja",
+    "WhatsApp Business connection": "WhatsApp Business veza",
+    "Automated welcome & replies": "Automatski pozdrav i odgovori",
+    "Interactive message menus": "Interaktivni meniji poruka",
+    "Lead / customer data capture": "Prikupljanje podataka o upitima / kupcima",
+    "Appointment or booking flow": "Tok zakazivanja ili rezervacije",
+    "Order / enquiry updates": "Obaveštenja o porudžbinama / upitima",
+    "Human agent handover": "Prosleđivanje agentu (čoveku)",
+    "Template message handling": "Rad sa šablonskim porukama",
+    "CRM synchronisation": "CRM sinhronizacija",
+    "Conversation reporting": "Izveštaji o razgovorima",
+    "Website chat widget": "Chat widget na sajtu",
+    "FAQ / knowledge base answers": "Odgovori iz baze znanja / čestih pitanja",
+    "Lead qualification questions": "Pitanja za kvalifikaciju upita",
+    "Contact detail capture": "Prikupljanje kontakt podataka",
+    "Live agent handover": "Prosleđivanje agentu uživo",
+    "Conversation routing": "Usmeravanje razgovora",
+    "CRM integration": "CRM integracija",
+    "After-hours responses": "Odgovori van radnog vremena",
+    "Chat transcripts & analytics": "Transkripti razgovora i analitika",
+    // Automation: workflows
+    "Website form / lead trigger": "Formular na sajtu / okidač upita",
+    "Lead validation & enrichment": "Provera i obogaćivanje upita",
+    "Assignment rules": "Pravila dodele",
+    "Sales team notifications": "Obaveštenja za prodajni tim",
+    "CRM record creation": "Kreiranje CRM zapisa",
+    "Follow-up reminders": "Podsetnici za praćenje",
+    "Lead status tracking": "Praćenje statusa upita",
+    "Duplicate detection": "Otkrivanje duplikata",
+    "Performance reporting": "Izveštaji o učinku",
+    "New booking / enquiry trigger": "Okidač za novu rezervaciju / upit",
+    "Availability check integration": "Integracija provere dostupnosti",
+    "Confirmation messages": "Poruke o potvrdi",
+    "Team notifications": "Obaveštenja za tim",
+    "Reminder scheduling": "Zakazivanje podsetnika",
+    "Cancellation / reschedule flow": "Tok otkazivanja / pomeranja termina",
+    "CRM or calendar sync": "Sinhronizacija sa CRM-om ili kalendarom",
+    "Escalation for exceptions": "Eskalacija za izuzetke",
+    "Status tracking": "Praćenje statusa",
+    "Approval request trigger": "Okidač za zahtev za odobrenje",
+    "Multi-step approval chain": "Lanac odobravanja u više koraka",
+    "Role-based approvers": "Odobravaoci prema ulozi",
+    "Task assignment": "Dodela zadataka",
+    "Due-date reminders": "Podsetnici o rokovima",
+    "Escalation rules": "Pravila eskalacije",
+    "Status notifications": "Obaveštenja o statusu",
+    "Audit trail": "Evidencija izmena (audit trail)",
+    "Workflow reporting": "Izveštaji o tokovima rada",
+    // Automation: integrations
+    "REST API connection": "REST API veza",
+    "Webhook trigger handling": "Obrada webhook okidača",
+    "Data mapping & transformation": "Mapiranje i transformacija podataka",
+    "Authentication / API keys": "Autentifikacija / API ključevi",
+    "Retry & error handling": "Ponovni pokušaji i obrada grešaka",
+    "Logging & monitoring": "Evidencija i nadzor",
+    "Scheduled sync": "Zakazana sinhronizacija",
+    "Third-party service connection": "Povezivanje sa uslugama trećih strana",
+    "Documentation": "Dokumentacija",
+    "Source / destination mapping": "Mapiranje izvora / odredišta",
+    "Scheduled data sync": "Zakazana sinhronizacija podataka",
+    "Real-time change triggers": "Okidači izmena u realnom vremenu",
+    "Duplicate handling": "Obrada duplikata",
+    "Field transformation": "Transformacija polja",
+    "Conflict resolution": "Rešavanje konflikata",
+    "Sync status dashboard": "Dashboard statusa sinhronizacije",
+    "Error alerts & retry logic": "Upozorenja o greškama i logika ponovnih pokušaja",
+    "Audit logs": "Dnevnici izmena (audit logovi)",
+    "Event-based notification triggers": "Okidači obaveštenja po događaju",
+    "Email notifications": "Mejl obaveštenja",
+    "Telegram alerts": "Telegram upozorenja",
+    "WhatsApp notifications": "WhatsApp obaveštenja",
+    "In-app notifications": "Obaveštenja u aplikaciji",
+    "Notification preferences": "Podešavanja obaveštenja",
+    "Scheduled digests": "Zakazani pregledi (digest)",
+    "Delivery logs & monitoring": "Evidencija isporuke i nadzor"
+  
   }
-
-  function setText(node) {
-    var v = node.nodeValue;
-    if (!v || !/\S/.test(v)) return;
-    var m = v.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    var out = tr(m[2]);
-    if (out === null || out === m[2]) return;
-    var p = node.parentNode;
-    // Keep the English value of <option>s so the builder always sends English.
-    if (p && p.nodeName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', m[2]);
-    node.nodeValue = m[1] + out + m[3];
-  }
-  var ATTRS = ['placeholder', 'aria-label', 'alt'];
-  function attrOne(el, a) {
-    var v = el.getAttribute(a);
-    if (!v) return;
-    var out = tr(v);
-    if (out !== null && out !== v) el.setAttribute(a, out);
-  }
-  function walk(node) {
-    if (node.nodeType === 3) { setText(node); return; }
-    if (node.nodeType !== 1) return;
-    var tag = node.nodeName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'NOSCRIPT') return;
-    for (var i = 0; i < ATTRS.length; i++) if (node.hasAttribute(ATTRS[i])) attrOne(node, ATTRS[i]);
-    for (var c = node.firstChild; c; c = c.nextSibling) walk(c);
-  }
-
-  // alert() messages
-  var nativeAlert = window.alert;
-  window.alert = function (msg) {
-    var t = tr(String(msg));
-    nativeAlert.call(window, t === null ? msg : t);
-  };
-
-  // The page re-draws parts of itself (category, builder, summary); translate whatever appears.
-  var mo = new MutationObserver(function (list) {
-    mo.disconnect();
-    for (var i = 0; i < list.length; i++) {
-      var m = list[i];
-      if (m.type === 'childList') { for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]); }
-      else if (m.type === 'characterData') setText(m.target);
-      else if (m.type === 'attributes') attrOne(m.target, m.attributeName);
-    }
-    observe();
-  });
-  function observe() {
-    mo.observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
-  }
-
-  var t0 = tr(document.title);
-  if (t0 !== null) document.title = t0;
-  walk(document.body);
-  observe();
-})();
+};

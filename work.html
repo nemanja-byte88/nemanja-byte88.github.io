@@ -203,12 +203,12 @@ html[lang=sr] .hero2 h1{font-size:clamp(40px,4.9vw,80px)}
 .hrow .mail{align-self:center}
 </style>
 </head>
-<body><header class="topbar shell"><a class="brand" href="index.html" aria-label="NB Digital Labs"><img src="assets/logo-main.webp" width="1200" height="233" alt="NB Digital Labs" style="display:block;height:34px;width:auto"></a><button id="nb-go-back-top" type="button">← GO BACK</button><div id="nb-journey" aria-label="You are here" role="navigation"></div><nav class="snav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="on" href="#" onclick="showPage('home');return false">Work With Me</a><div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li></ul></div></nav></header>
+<body><header class="topbar shell"><a class="brand" href="index.html" aria-label="NB Digital Labs"><img src="assets/logo-main.webp" width="1200" height="233" alt="NB Digital Labs" style="display:block;height:34px;width:auto"></a><button id="nb-go-back-top" type="button">← GO BACK</button><div id="nb-journey" aria-label="You are here" role="navigation"></div><nav class="snav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="on" href="#" onclick="showPage('home');return false">Work With Me</a><div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li><li><a role="menuitem" href="?lang=es" data-l="es">Español</a></li></ul></div></nav></header>
 <main class="shell">
 <section id="home" class="page active"><div class="hbg" aria-hidden="true"></div><div class="shell">
 <header class="htop"><a class="hlogo" href="index.html" aria-label="NB Digital Labs, home"><img src="assets/logo-main.webp" width="1200" height="233" alt="NB Digital Labs"></a>
 <nav class="snav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a class="on" href="work.html" aria-current="page">Work With Me</a>
-<div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li></ul></div></nav></header>
+<div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li><li><a role="menuitem" href="?lang=es" data-l="es">Español</a></li></ul></div></nav></header>
 <div class="hero2"><h1>Have an idea?<span>Let’s build it.</span></h1><p>Websites, apps and automation built around your business, and secured from day one.</p>
 <ol class="steps"><li><i>1</i><b>Tell me your idea</b><span>A short brief in the builder.</span></li><li><i>2</i><b>Get a clear offer</b><span>By email, within 48 hours.</span></li><li><i>3</i><b>We build it</b><span>You review, I refine.</span></li></ol>
 <p class="price"><span class="lg">Every offer is tailored to your project and fully itemised, so you see exactly what you pay for before we start.</span><span class="sh">Tailored, itemised offers. You see exactly what you pay for before we start.</span></p>
@@ -424,7 +424,7 @@ function nbMailBrief(){
 
 
 </script><script>
-(function(){var KEY='nb_lang',l='en';try{var q=new URLSearchParams(location.search).get('lang');if(q==='sr'||q==='en')l=q;else if(localStorage.getItem(KEY)==='sr')l='sr'}catch(e){}
+(function(){var KEY='nb_lang',l='en';try{var q=new URLSearchParams(location.search).get('lang');var OK=/^(en|sr|es)$/;if(q&&OK.test(q))l=q;else{var sv=localStorage.getItem(KEY);if(sv&&OK.test(sv))l=sv}}catch(e){}
 function nbSave(){try{var pg=document.querySelector('.page.active'),st={page:pg?pg.id:'home'};
 if(st.page!=='home'){st.activeCat=activeCat;st.configOrigin=configOrigin;st.configMode=configMode;st.step=step;st.selected=selected;st.features=features;st.concept=concept;st.selectedGroups=selectedGroups;st.selectedSubtype=selectedSubtype;
 st.form=[].map.call(document.querySelectorAll('#form-content input,#form-content select,#form-content textarea'),function(e){return e.type==='checkbox'||e.type==='radio'?e.checked:e.value})}
@@ -438,7 +438,7 @@ document.addEventListener('click',closeAll);document.addEventListener('keydown',
 </script><script>
 (function(){var b=document.getElementById('nb-go-back'),t=document.getElementById('nb-go-back-top');if(!b||!t)return;
 t.addEventListener('click',function(){b.click()})})();
-</script><script src="sr.js"></script><script src="sr-features.js"></script><script>
+</script><script src="i18n.js"></script><script>
 (function(){var raw=null;try{raw=sessionStorage.getItem('nb_resume');sessionStorage.removeItem('nb_resume')}catch(e){}if(!raw)return;var st;try{st=JSON.parse(raw)}catch(e){return}
 try{if(st.page==='category'){openCategory(st.activeCat)}
 else if(st.page==='config'){concept=st.concept||'';activeCat=st.activeCat;

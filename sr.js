@@ -45,6 +45,27 @@
 
   // ---------- dictionary (English, Serbian). Lookup ignores case and extra spaces.
   var P = [
+    // projects (new)
+    ['Projects and Digital Tools | NB Digital Labs · Nemanja Bačević', 'Projekti i digitalni alati | NB Digital Labs · Nemanja Bačević'],
+    ['Built, shipped, kept running', 'Napravljeno, objavljeno, održavano'],
+    ['Projects & Digital Tools.', 'Projekti i digitalni alati.'], ['Projects &', 'Projekti i'], ['Digital Tools.', 'digitalni alati.'],
+    ['Tools I built end to end. Open them in any browser, or add them to your home screen and use them like an app.', 'Alati koje sam napravio od početka do kraja. Otvorite ih u bilo kom pregledaču ili ih dodajte na početni ekran i koristite kao aplikaciju.'],
+    ['All projects', 'Svi projekti'], ['Digital Tools', 'Digitalni alati'], ['Security & AppSec', 'Bezbednost i AppSec'], ['Products', 'Proizvodi'],
+    ['Practical, everyday tools with clean design. Free, no account needed.', 'Praktični, svakodnevni alati čistog dizajna. Besplatni, nalog nije potreban.'],
+    ['Real weather conditions for land, sea and air, with sunrise-to-sunset visuals that shift to match the moment you check them.', 'Stvarni vremenski uslovi za kopno, more i vazduh, sa vizuelima od izlaska do zalaska sunca koji se menjaju prema trenutku kada ih otvorite.'],
+    ['A calculator that grew up: scientific mode, unit conversion, a full fitness toolkit and a loan calculator, in one clean screen.', 'Kalkulator koji je odrastao: naučni režim, pretvaranje jedinica, kompletan fitnes paket i kalkulator kredita, na jednom čistom ekranu.'],
+    ['Open app ↗', 'Otvori ↗'], ['Source', 'Kod'], ['View on GitHub ↗', 'Pogledaj na GitHub-u ↗'],
+    ['Both tools are free. A small tip keeps them running.', 'Oba alata su besplatna. Mala napojnica ih održava.'], ['☕ Send a tip', '☕ Pošalji napojnicu'],
+    ['Hands-on code analysis and secure application development. Open source.', 'Praktična analiza koda i bezbedan razvoj aplikacija. Otvoreni kod.'],
+    ['Static analysis on intentionally vulnerable Python code. Six CWE-classified issues found, fixed and re-scanned to confirm the fix.', 'Statička analiza namerno ranjivog Python koda. Pronađeno šest CWE-klasifikovanih problema, ispravljeno i ponovo skenirano radi potvrde.'],
+    ['A REST API built with security in mind: JWT auth, bcrypt hashing, rate limiting and input validation. Zero findings on a Bandit scan.', 'REST API napravljen sa bezbednošću na umu: JWT autentifikacija, bcrypt heširanje, ograničenje zahteva i validacija unosa. Nula nalaza na Bandit skeniranju.'],
+    ['Fully featured tools for real security use cases. Bring your own API key.', 'Potpuni alati za stvarne bezbednosne slučajeve. Koristite sopstveni API ključ.'],
+    ['FREE + PAID', 'BESPLATNO + PLAĆENO'],
+    ['Look up IPs, domains, URLs and file hashes against VirusTotal and AbuseIPDB in one place. Use your own free API keys, or upgrade for batch lookups and history.', 'Proverite IP adrese, domene, URL-ove i heševe fajlova na VirusTotal-u i AbuseIPDB-u na jednom mestu. Koristite sopstvene besplatne API ključeve ili pređite na plaćeno za grupne provere i istoriju.'],
+    ['More tools incoming', 'Uskoro još alata'], ['New security tools and automations are already in development.', 'Novi bezbednosni alati i automatizacije su već u izradi.'],
+    ['Have an idea for a tool or custom application?', 'Imate ideju za alat ili aplikaciju po meri?'],
+    ["Let's build it together, from a simple utility to a full business solution.", 'Napravimo je zajedno, od jednostavnog alata do kompletnog poslovnog rešenja.'],
+    ['Build a custom project →', 'Napravimo projekat →'],
     // home (new)
     ['NB Digital Labs | Nemanja Bačević · Web, apps and automation, security-first', 'NB Digital Labs | Nemanja Bačević · Web, aplikacije i automatizacija, bezbednost na prvom mestu'],
     ['Technology', 'Tehnologija'], ['Development', 'Razvoj'], ['Automation', 'Automatizacija'], ['Security', 'Bezbednost'],
@@ -137,7 +158,6 @@
     ['Internal tools, client portals and operational applications.', 'Interni alati, klijentski portali i operativne aplikacije.'],
     ['DASHBOARDS', 'DASHBOARD-I'],
     ['Analytics, reporting, monitoring and data visualisation.', 'Analitika, izveštavanje, praćenje i vizualizacija podataka.'],
-    ['DIGITAL TOOLS', 'DIGITALNI ALATI'],
     ['Calculators, converters, configurators and custom utilities.', 'Kalkulatori, konvertori, konfiguratori i alati po meri.'],
     ['MESSAGING BOTS', 'BOTOVI ZA PORUKE'],
     ['Telegram, WhatsApp and conversational assistants.', 'Telegram, WhatsApp i konverzacioni asistenti.'],

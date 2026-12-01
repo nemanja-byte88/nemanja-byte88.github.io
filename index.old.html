@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NB Digital Labs — Nemanja Bačević · Aspiring SOC Analyst &amp; Web App Builder</title>
+<meta name="description" content="NB Digital Labs — Nemanja Bačević, aspiring SOC analyst who builds and secures web apps. Security projects, CV and contact.">
+<meta name="theme-color" content="#03060c">
+<meta property="og:type" content="website"><meta property="og:image" content="assets/nb-digital-labs-logo.webp"><meta property="og:title" content="NB Digital Labs — Nemanja Bačević">
+<meta property="og:description" content="I build and secure web apps. Security projects, CV and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230c1219%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2738%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23ffb648%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#f2f6f9;--muted:#a9b6c1;--line:rgba(255,255,255,.14);--green:#35d488}
+*{box-sizing:border-box}
+html{background:#03060c}
+body{margin:0;min-height:100vh;min-height:100svh;background:#03060c;color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+#ring{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+#ring.on{opacity:1}
+/* soft static halo behind the ring (no animation, so it stays cheap) */
+.glow{position:fixed;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.34;filter:blur(36px);
+  background:linear-gradient(180deg,#ff5c34 0%,#b45cf0 52%,#3f7dff 100%);
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 58%,#000 72%,#000 88%,transparent 100%);
+          mask-image:radial-gradient(circle closest-side,transparent 58%,#000 72%,#000 88%,transparent 100%)}
+/* darkens the centre so the text always stays readable */
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 48% 50% at 50% 50%,rgba(3,6,12,.86) 0%,rgba(3,6,12,.6) 55%,transparent 100%)}
+.page{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7vh 22px 3vh}
+.logo{display:block;width:clamp(250px,42vw,540px);height:auto;margin:0 auto 26px;filter:drop-shadow(0 0 26px rgba(160,90,240,.25))}
+.svc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 0;margin:0 0 40px;padding:0;list-style:none;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#e3ebf1}
+.svc li{display:flex;align-items:center;gap:9px;padding:0 20px}
+.svc li+li{border-left:1px solid var(--line)}
+.svc svg{width:17px;height:17px;stroke:#c98bff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font:600 clamp(34px,5.6vw,70px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:0 0 22px;max-width:15em;
+  background:linear-gradient(180deg,#fff 25%,#9eb0bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9a5c,#d884ff 55%,#7fa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 38px;max-width:560px;color:var(--muted);font-size:clamp(15px,1.6vw,18px);line-height:1.7}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.btn-main{display:inline-flex;align-items:center;gap:16px;padding:12px 12px 12px 26px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;
+  border:1px solid rgba(190,205,255,.38);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 0 28px rgba(110,140,255,.12);transition:transform .25s,border-color .25s,box-shadow .25s}
+.btn-main .go{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;transition:transform .3s,background .3s}
+.btn-main .go svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main:hover{transform:translateY(-2px);border-color:rgba(210,222,255,.8);box-shadow:0 0 40px rgba(120,150,255,.28)}
+.btn-main:hover .go{transform:rotate(45deg);background:rgba(255,255,255,.12)}
+.btn-work:hover{border-color:rgba(130,255,170,.85);box-shadow:0 0 40px rgba(60,255,140,.3)}
+.btn-soon{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border-radius:999px;font-weight:500;font-size:15px;color:#8d9aa6;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);cursor:not-allowed;user-select:none}
+.btn-soon em{font:500 9px 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#a5b1bc}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 8px;padding:0 20px 14px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+.links a{color:#c0ccd6;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.links a:hover{color:#fff;border-color:var(--line);background:rgba(255,255,255,.05)}
+.copy{text-align:center;padding:0 20px 26px;color:#7f8d99;font:11px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+a:focus-visible{outline:2px solid #ffb648;outline-offset:3px}
+@media(max-width:700px){.hero{padding:5vh 20px 2vh}.logo{margin-bottom:20px}.svc{font-size:11px;letter-spacing:.1em;margin-bottom:30px}.svc li{padding:0 12px}.sub{margin-bottom:30px}.glow{filter:blur(28px)}}
+@media(max-width:480px){.svc{flex-wrap:nowrap;font-size:10.5px;letter-spacing:.08em}.svc li{padding:0 9px}.svc svg{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="ring" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="page">
+  <main class="hero">
+    <img class="logo" src="assets/nb-digital-labs-logo.webp" width="1117" height="252" alt="NB Digital Labs — Technology, Development, Security" fetchpriority="high">
+    <ul class="svc" aria-label="What I do">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Develop</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Secure</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Automate</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><circle cx="12" cy="15.5" r="1.2"/></svg>Design</li>
+    </ul>
+    <h1>Aspiring <em>SOC analyst</em>. I build and secure web apps.</h1>
+    <p class="sub">11+ years in safety-critical, customer-facing operations — now building hands-on skills in threat intelligence, SIEM and application security.</p>
+    <div class="cta">
+      <a class="btn-main" href="projects.html">Security projects
+        <span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="btn-main btn-work" href="work.html">Work with me
+        <span class="go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </main>
+
+  <nav class="links" aria-label="Contact and profiles">
+    <a href="assets/Nemanja_Bacevic_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
+    <a href="https://www.linkedin.com/in/nemanja-bacevic-743492312/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/nemanja-byte88" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="mailto:nemanja.bacevic.dev@gmail.com" id="mail" title="nemanja.bacevic.dev@gmail.com">Email</a>
+  </nav>
+  <div class="copy">© 2026 NB DIGITAL LABS · NEMANJA BAČEVIĆ</div>
+</div>
+
+<script>
+// A living ring of dots: layered contours that undulate slowly, drift and breathe.
+(()=>{
+ const c=document.getElementById('ring'),ctx=c.getContext('2d'),glow=document.getElementById('glow');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)');
+ // colour from top (warm) to bottom (cool), pre-built into buckets so each frame needs only a few fills
+ const stops=[[255,92,52],[255,74,104],[178,92,238],[92,118,255],[62,152,255]],NB=12,colors=[];
+ for(let i=0;i<NB;i++){const v=i/(NB-1)*(stops.length-1),j=Math.min(stops.length-2,Math.floor(v)),f=v-j,a=stops[j],b=stops[j+1];
+  colors.push(`rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`)}
+ let w=0,h=0,dpr=1,cx=0,cy=0,R=0,band=0,amp=0,ds=1.4,N=0,ang,lay,px,py,bk,raf=0,running=false;
+ const mouse={x:-1e4,y:-1e4};
+
+ function setup(){
+  dpr=Math.min(devicePixelRatio||1,1.75);w=innerWidth;h=innerHeight;
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const mobile=w<700;
+  R=mobile?Math.min(w*.56,h*.31):Math.min(w*.40,h*.47);
+  cx=w/2;cy=h*.5;band=R*.2;amp=R*.075;ds=mobile?1.6:1.4;
+  const layers=mobile?15:28,per=mobile?130:230;N=layers*per;
+  ang=new Float32Array(N);lay=new Float32Array(N);px=new Float32Array(N);py=new Float32Array(N);bk=new Uint8Array(N);
+  let k=0;for(let l=0;l<layers;l++)for(let i=0;i<per;i++){ang[k]=(i+(l%2)*.5)/per*Math.PI*2;lay[k]=l/(layers-1);k++}
+  const g=Math.round(R*2.5);glow.style.width=g+'px';glow.style.height=g+'px';glow.style.top=cy+'px';
+ }
+
+ function frame(ms){
+  const t=ms/1000,br=R*(1+Math.sin(t*.32)*.014),hasM=mouse.x>-1e3;
+  for(let k=0;k<N;k++){
+   const f=lay[k],a=ang[k];
+   // three travelling waves (integer angular frequencies keep the ring seamless)
+   const n=Math.sin(a*3+t*.5+f*2.4)*.5+Math.sin(a*5-t*.38+f*3.3)*.32+Math.sin(a*9+t*.74-f*1.9)*.18;
+   const rr=br+(f-.5)*band+n*amp*(.6+f*.7);
+   let x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;
+   if(hasM){const dx=x-mouse.x,dy=y-mouse.y,d2=dx*dx+dy*dy;if(d2<19600){const d=Math.sqrt(d2)||1,p=1-d/140,s=p*p*16/d;x+=dx*s;y+=dy*s}}
+   px[k]=x;py[k]=y;
+   let v=(y-(cy-R))/(2*R)+(cx-x)/(R*14);v=v<0?0:v>1?1:v;bk[k]=(v*(NB-1)+.5)|0;
+  }
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.85;
+  for(let b=0;b<NB;b++){ctx.fillStyle=colors[b];ctx.beginPath();for(let k=0;k<N;k++)if(bk[k]===b)ctx.rect(px[k],py[k],ds,ds);ctx.fill()}
+  ctx.globalAlpha=1;
+ }
+ function loop(ms){if(!running)return;frame(ms);raf=requestAnimationFrame(loop)}
+ function start(){if(running||rm.matches)return;running=true;raf=requestAnimationFrame(loop)}
+ function stop(){running=false;cancelAnimationFrame(raf)}
+
+ setup();
+ if(rm.matches)frame(3200);else start();
+ requestAnimationFrame(()=>c.classList.add('on'));
+
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{setup();if(rm.matches)frame(3200)},120)});
+ document.addEventListener('visibilitychange',()=>{document.hidden?stop():start()});
+ rm.addEventListener&&rm.addEventListener('change',()=>{if(rm.matches){stop();frame(3200)}else start()});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY}},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{mouse.x=-1e4;mouse.y=-1e4});
+})();
+</script>
+<script>
+// Desktop: copy the address (a mailto: link does nothing if no mail app is set up). Touch devices keep the normal mailto: behaviour.
+(()=>{const a=document.getElementById('mail');if(!a)return;const addr='nemanja.bacevic.dev@gmail.com';let t;
+ a.addEventListener('click',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;e.preventDefault();
+  const done=()=>{a.textContent='Copied: '+addr;clearTimeout(t);t=setTimeout(()=>{a.textContent='Email'},2600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,()=>{a.textContent=addr;clearTimeout(t);t=setTimeout(()=>{a.textContent='Email'},4000)})}
+  else{a.textContent=addr;clearTimeout(t);t=setTimeout(()=>{a.textContent='Email'},4000)}});
+})();
+</script>
+</body>
+</html>

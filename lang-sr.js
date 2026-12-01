@@ -4,6 +4,15 @@ window.NB_LANG_DATA.sr = {
   locale: 'sr',
   title: 'Srpski',
   P: [
+    // meta tags (description, social titles), used by build.py for the static pages
+    ["NB Digital Labs by Nemanja Bačević: web applications, practical tools and intelligent automation, developed with curiosity, precision and security in mind.", "NB Digital Labs, Nemanja Bačević: veb aplikacije, praktični alati i inteligentna automatizacija, razvijeni sa radoznalošću, preciznošću i bezbednošću na umu."],
+    ["NB Digital Labs | Building digital experiences. Thinking security-first.", "NB Digital Labs | Gradimo digitalna iskustva. Bezbednost na prvom mestu."],
+    ["Tools built end to end and kept running: Weathervane, Calculator v3.0, IOC Checker, plus Python and FastAPI security demos. By Nemanja Bačević, NB Digital Labs.", "Alati izgrađeni od početka do kraja i u funkciji: Weathervane, Calculator v3.0, IOC Checker, plus Python i FastAPI bezbednosni demo projekti. Nemanja Bačević, NB Digital Labs."],
+    ["NB Digital Labs | Projects and Digital Tools", "NB Digital Labs | Projekti i digitalni alati"],
+    ["Free tools, AppSec demos and a threat-intel lookup app. Open in any browser.", "Besplatni alati, AppSec demo projekti i aplikacija za proveru pretnji. Otvaraju se u bilo kom pregledaču."],
+    ["Websites, applications and automation. Have an idea? Let’s build it. NB Digital Labs by Nemanja Bačević.", "Sajtovi, aplikacije i automatizacija. Imate ideju? Hajde da je napravimo. NB Digital Labs, Nemanja Bačević."],
+    ["Work with me | NB Digital Labs · Nemanja Bačević", "Radite sa mnom | NB Digital Labs · Nemanja Bačević"],
+    ["Work with me | NB Digital Labs", "Radite sa mnom | NB Digital Labs"],
     ["Partly cloudy", "Delimično oblačno"],
     ["Low risk", "Nizak rizik"],
     ["Clean", "Čisto"],

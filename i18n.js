@@ -1,25 +1,29 @@
 /* NB Digital Labs: language layer (shared by every page).
  * English is the source of truth. In another language the page text is translated on screen only,
  * while everything the builder sends to the server keeps its English names (prices are matched by name).
- * Language: ?lang=xx in the address, otherwise the last choice (saved in this browser).
- * To add a language: create lang-xx.js (same shape as lang-sr.js) and add its code to LANGS below.
+ * Language: taken from the address (/sr/, /es/; English is the root). Pages in /sr/ and /es/ are made by build.py.
+ * To add a language: create lang-xx.js (same shape as lang-sr.js) and add its code to LANGS below and in build.py.
  */
 (function () {
   'use strict';
-  var KEY = 'nb_lang', LANGS = ['en', 'sr', 'es'], lang = 'en';
-  try {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q && LANGS.indexOf(q) > -1) {
-      lang = q;
-      try { localStorage.setItem(KEY, q); } catch (e) {}
-    } else {
-      var saved = null;
-      try { saved = localStorage.getItem(KEY); } catch (e) {}
-      if (saved && LANGS.indexOf(saved) > -1) lang = saved;
-    }
-  } catch (e) {}
+  var LANGS = ['en', 'sr', 'es'], lang = 'en';
+  // The language comes from the address: /sr/... Serbian, /es/... Spanish, everything else English.
+  var pm = location.pathname.match(/^\/(sr|es)(\/|$)/);
+  if (pm) lang = pm[1];
   window.NB_LANG = lang;
   window.NB_LANGS = LANGS;
+  // Address of the current page in another language, e.g. NB_GO('sr') on /work.html gives /sr/work.html
+  window.NB_GO = function (l) {
+    var rest = location.pathname.replace(/^\/(sr|es)(?=\/|$)/, '') || '/';
+    return (l === 'en' ? '' : '/' + l) + rest;
+  };
+  // Old links with ?lang=xx still work: they are sent to the new address.
+  if (!pm) {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q && q !== 'en' && LANGS.indexOf(q) > -1) { location.replace(window.NB_GO(q) + location.hash); return; }
+    } catch (e) {}
+  }
   window.NB_SR_ADD = function () {};
   window.NB_HAS = function () { return false; };
   if (lang === 'en') return;

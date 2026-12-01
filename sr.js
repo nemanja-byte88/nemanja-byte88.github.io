@@ -120,7 +120,7 @@
     // concepts (project paths)
     ['HOSPITALITY & TOURISM', 'UGOSTITELJSTVO I TURIZAM'],
     ['HOSPITALITY', 'UGOSTITELJSTVO'],
-    ['Hotels, resorts, restaurants, cafés, apartments and tourism experiences — built by someone who knows the guest’s side from the inside.', 'Hoteli, resorti, restorani, kafei, apartmani i turistička iskustva — gradi ih neko ko gostovu stranu poznaje iznutra.'],
+    ['Hotels, resorts, restaurants, cafés, apartments and tourism experiences, built by someone who knows the guest’s side from the inside.', 'Hoteli, resorti, restorani, kafei, apartmani i turistička iskustva, gradi ih neko ko gostovu stranu poznaje iznutra.'],
     ['BUSINESS', 'BIZNIS'],
     ['Corporate websites, company profiles, portfolios and service businesses.', 'Korporativni sajtovi, profili kompanija, portfoliji i uslužne delatnosti.'],
     ['DIGITAL', 'DIGITALNO'],
@@ -184,7 +184,7 @@
     ['ESTIMATED SCOPE', 'PROCENJENI OBIM'],
     ['Not defined yet', 'Još nije definisano'],
     ['This is your live selection summary. The final review and quotation request are a separate step.', 'Ovo je pregled vašeg izbora uživo. Završni pregled i zahtev za ponudu su poseban korak.'],
-    ['Start small, grow later: features and revisions can be added after launch.', 'Počnite malo, rastite kasnije: funkcije i izmene mogu da se dodaju i posle lansiranja.'],
+    ['Start small, grow later: features and revisions can be added after launch.', 'Počnite sa osnovom, proširite kasnije: nove funkcije i izmene mogu se dodati i posle lansiranja.'],
     ['SELECTED SERVICES', 'IZABRANE USLUGE'],
     ['None selected', 'Ništa nije izabrano'],
     ['PROJECT PATH', 'PUT PROJEKTA'],

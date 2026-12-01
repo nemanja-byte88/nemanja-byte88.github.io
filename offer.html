@@ -42,6 +42,13 @@ textarea{min-height:90px}
 .foot{font-size:13px;color:var(--mute);text-align:center;margin-top:20px}
 @media (max-width:560px){ul.items{columns:1}.price .big{font-size:26px}.brand img{height:34px}header{padding:12px 16px}}
 @media print{header{background:#05040f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.card{border:0;padding:0}.noprint,.actions{display:none!important}}
+.pay{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center;margin:12px 0 0;font-size:15px}
+.pay .k{color:var(--mute)}.pay .v{font-weight:600;overflow-wrap:break-word;min-width:0}
+a.btn{text-decoration:none}
+.pay .btn{padding:5px 12px;font-size:13px}
+.payhead{margin:0 0 6px}
+@media (max-width:560px){.pay{grid-template-columns:1fr auto}.pay .k{grid-column:1/-1;margin-bottom:-4px}}
+@media print{.pay .btn,.paylink{display:none!important}}
 </style>
 </head>
 <body>
@@ -105,6 +112,31 @@ const T = {
     notFound:'Il preventivo non è stato trovato o è stato ritirato. Controlli il link nel messaggio.', fail:'Qualcosa è andato storto. Riprovi oppure mi scriva direttamente.',
     done:'La Sua risposta è stata registrata', print:'Stampa / PDF', loc:'it-IT', needAgree:'Confermi di accettare il preventivo.'}
 };
+// Payment details shown after the offer is accepted. Change them here when the business account is opened.
+const PAY = {name:'Nemanja Bacevic', iban:'LT17 3250 0009 1379 1367', bic:'REVOLT21', bank:'Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania', link:'https://revolut.me/nemanjyzg0'};
+const PAY_T = {
+  sr: {title:'Uplata avansa', intro:'Radovi počinju nakon uplate avansa. Iznos avansa je minimum, slobodno možete uplatiti i više.', name:'Primalac', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banka', amount:'Iznos', ref:'Poziv na broj', copy:'Kopiraj', copied:'Kopirano', revolut:'Plati preko Revoluta'},
+  en: {title:'Pay the deposit', intro:'Work starts once the deposit is paid. The deposit amount is the minimum, you are welcome to pay more.', name:'Recipient', iban:'IBAN', bic:'BIC/SWIFT', bank:'Bank', amount:'Amount', ref:'Reference', copy:'Copy', copied:'Copied', revolut:'Pay with Revolut'},
+  es: {title:'Pago del anticipo', intro:'El trabajo comienza una vez pagado el anticipo. El importe del anticipo es el mínimo; puede pagar más si lo desea.', name:'Beneficiario', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banco', amount:'Importe', ref:'Referencia', copy:'Copiar', copied:'Copiado', revolut:'Pagar con Revolut'},
+  de: {title:'Anzahlung leisten', intro:'Die Arbeit beginnt nach Zahlung der Anzahlung. Der Betrag der Anzahlung ist der Mindestbetrag, Sie können gern mehr überweisen.', name:'Empfänger', iban:'IBAN', bic:'BIC/SWIFT', bank:'Bank', amount:'Betrag', ref:'Verwendungszweck', copy:'Kopieren', copied:'Kopiert', revolut:'Mit Revolut bezahlen'},
+  it: {title:"Versamento dell'acconto", intro:"Il lavoro inizia dopo il versamento dell'acconto. L'importo dell'acconto è il minimo, può versare anche di più.", name:'Beneficiario', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banca', amount:'Importo', ref:'Causale', copy:'Copia', copied:'Copiato', revolut:'Paga con Revolut'}
+};
+function payCard() {
+  const P = PAY_T[D.language] || PAY_T.en, c = el('div', 'card');
+  c.appendChild(el('h2', 'payhead', P.title)); c.appendChild(el('p', 'mute', P.intro));
+  const g = el('div', 'pay');
+  const row = (k, v, copy) => {
+    g.appendChild(el('div', 'k', k)); g.appendChild(el('div', 'v', v));
+    if (copy) { const b = el('button', 'btn ghost', P.copy); b.type = 'button'; b.onclick = () => { try { navigator.clipboard.writeText(v.replace(/\s+/g, '')); } catch (e) {} b.textContent = P.copied; setTimeout(() => b.textContent = P.copy, 1500); }; g.appendChild(b); } else g.appendChild(el('span'));
+  };
+  row(P.name, PAY.name); row(P.iban, PAY.iban, 1); row(P.bic, PAY.bic, 1); row(P.bank, PAY.bank);
+  if (D.deposit_amount) row(P.amount, eur(D.deposit_amount, D.currency));
+  row(P.ref, D.code, 1);
+  c.appendChild(g);
+  const a = el('a', 'btn yes paylink', P.revolut); a.href = PAY.link; a.target = '_blank'; a.rel = 'noopener'; a.style.marginTop = '16px';
+  c.appendChild(a);
+  return c;
+}
 const $ = s => document.querySelector(s);
 const token = new URLSearchParams(location.search).get('t') || '';
 let L = T.sr, D = null;
@@ -174,6 +206,7 @@ function render() {
     act.appendChild(m);
   }
   root.appendChild(act);
+  if (D.status === 'accepted') root.appendChild(payCard());
 }
 
 function openPanel(panel, kind) {

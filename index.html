@@ -142,9 +142,19 @@ html,body{overflow-x:hidden}
 .btn-s:hover,.btn-s:focus-visible{border-color:rgba(200,140,255,.95);box-shadow:0 0 34px rgba(180,100,255,.45)}
 .hero{padding-top:5vh}
 @media(max-width:520px){.btn{width:100%;justify-content:center}.cta{width:100%;max-width:340px}}
+
+.lang{position:fixed;top:18px;right:max(20px,calc((100vw - 1480px)/2 + 28px));z-index:20}
+.lang button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(181,107,255,.45);background:rgba(8,8,26,.5);color:#fff;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,box-shadow .2s}
+.lang button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang button:hover,.lang button:focus-visible{border-color:rgba(79,155,255,.9);box-shadow:0 0 22px rgba(79,155,255,.3);outline:none}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:130px;border-radius:12px;border:1px solid rgba(181,107,255,.4);background:rgba(8,8,26,.94);backdrop-filter:blur(12px)}
+.lang ul[hidden]{display:none}
+.lang li a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaf8;text-decoration:none;font:500 14px Inter,system-ui,sans-serif}
+.lang li a:hover,.lang li a.cur{background:rgba(181,107,255,.16);color:#fff}
 </style>
 </head>
 <body>
+<div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="?lang=en" data-l="en">English</a></li><li><a role="menuitem" href="?lang=sr" data-l="sr">Srpski</a></li></ul></div>
 <div class="bg" aria-hidden="true"></div>
 <canvas id="ring" aria-hidden="true"></canvas>
 
@@ -243,10 +253,18 @@ html,body{overflow-x:hidden}
 (()=>{const a=document.getElementById('mail'),tx=document.getElementById('mailtxt');if(!a)return;const addr='nemanja.bacevic.dev@gmail.com';let t;
  const reset=()=>{tx.textContent='Email'};
  a.addEventListener('click',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;e.preventDefault();
-  const done=()=>{tx.textContent='Copied: '+addr;clearTimeout(t);t=setTimeout(reset,2600)};
+  const done=()=>{tx.textContent=(window.NB_LANG==='sr'?'Kopirano: ':'Copied: ')+addr;clearTimeout(t);t=setTimeout(reset,2600)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,()=>{tx.textContent=addr;clearTimeout(t);t=setTimeout(reset,4000)})}
   else{tx.textContent=addr;clearTimeout(t);t=setTimeout(reset,4000)}});
 })();
 </script>
+<script>
+(function(){var KEY='nb_lang',l='en';try{var q=new URLSearchParams(location.search).get('lang');if(q==='sr'||q==='en')l=q;else if(localStorage.getItem(KEY)==='sr')l='sr'}catch(e){}
+var w=document.querySelector('.lang');if(!w)return;var b=w.querySelector('.langbtn'),m=w.querySelector('.langmenu');w.querySelector('.langcur').textContent=l.toUpperCase();
+m.querySelectorAll('a').forEach(function(a){if(a.dataset.l===l)a.classList.add('cur');a.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem(KEY,a.dataset.l)}catch(x){}location.href=location.pathname+'?lang='+a.dataset.l})});
+function c(){m.hidden=true;b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;c();m.hidden=!o;b.setAttribute('aria-expanded',o)});document.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();
+</script>
+<script src="sr.js"></script>
 </body>
 </html>

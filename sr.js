@@ -45,6 +45,14 @@
 
   // ---------- dictionary (English, Serbian). Lookup ignores case and extra spaces.
   var P = [
+    // home (new)
+    ['NB Digital Labs | Nemanja Bačević · Web, apps and automation, security-first', 'NB Digital Labs | Nemanja Bačević · Web, aplikacije i automatizacija, bezbednost na prvom mestu'],
+    ['Technology', 'Tehnologija'], ['Development', 'Razvoj'], ['Automation', 'Automatizacija'], ['Security', 'Bezbednost'],
+    ['Building digital experiences.', 'Gradim digitalna iskustva.'], ['Thinking', 'Razmišljam'], ['security-first.', 'bezbednost na prvom mestu.'],
+    ['Web applications, practical tools and intelligent automation, built with curiosity, precision and security in mind.', 'Web aplikacije, praktični alati i pametna automatizacija, napravljeni sa radoznalošću, preciznošću i mislima na bezbednost.'],
+    ['Explore Projects', 'Pogledajte projekte'],
+    ['CV', 'CV'], ['LinkedIn', 'LinkedIn'], ['GitHub', 'GitHub'], ['Email', 'Mejl'],
+    ['© 2026 NB Digital Labs · Nemanja Bačević', '© 2026 NB Digital Labs · Nemanja Bačević'],
     // studio landing (new)
     ['Home', 'Početna'], ['Projects', 'Projekti'], ['Work With Me', 'Radite sa mnom'],
     ['Websites, apps and automation built around your business, and secured from day one.', 'Sajtovi, aplikacije i automatizacija po meri vašeg posla, zaštićeni od prvog dana.'],

@@ -45,6 +45,12 @@
 
   // ---------- dictionary (English, Serbian). Lookup ignores case and extra spaces.
   var P = [
+    // projects landing (v2)
+    ['Tools I built.', 'Alati koje sam napravio.'], ['Ready to use.', 'Spremni za upotrebu.'],
+    ['Free tools, security demos and a threat-intel product. Open any of them in your browser, or add it to your home screen.', 'Besplatni alati, bezbednosni demo primeri i proizvod za threat intel. Otvorite ih u pregledaču ili ih dodajte na početni ekran.'],
+    ['Security Tools', 'Bezbednosni alati'], ['2 projects', '2 projekta'], ['1 project', '1 projekat'],
+    ['All Projects', 'Svi projekti'], ['Build Custom Project', 'Napravimo projekat po meri'],
+    ['Enjoy Weathervane or Calculator?', 'Sviđa vam se Weathervane ili Calculator?'], ['Send a tip ↗', 'Pošalji napojnicu ↗'],
     // projects (new)
     ['Projects and Digital Tools | NB Digital Labs · Nemanja Bačević', 'Projekti i digitalni alati | NB Digital Labs · Nemanja Bačević'],
     ['Built, shipped, kept running', 'Napravljeno, objavljeno, održavano'],

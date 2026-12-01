@@ -216,7 +216,7 @@ window.NB_LANG_DATA.sr = {
     ['Choose features across the service areas you selected.', 'Izaberite funkcije iz oblasti usluga koje ste izabrali.'],
     // builder: step 3 (materials)
     ['MATERIALS & REFERENCES', 'MATERIJALI I REFERENCE'],
-    ['Share what you already have. If you have files, you can send them by email after we reply.', 'Podelite ono što već imate. Ako imate fajlove, možete ih poslati mejlom nakon što vam odgovorim.'],
+    ["Share what you already have.","Podelite ono što već imate."],
     ['PROJECT / BUSINESS NAME', 'NAZIV PROJEKTA / FIRME'],
     ['WEBSITE OR REFERENCE LINKS', 'SAJT ILI LINKOVI KA REFERENCAMA'],
     ['WHAT MATERIALS ARE READY?', 'KOJI MATERIJALI SU SPREMNI?'],
@@ -225,7 +225,8 @@ window.NB_LANG_DATA.sr = {
     ['Starting from scratch', 'Počinjem od nule'],
     ['Not sure yet', 'Još ne znam'],
     ['PROJECT NOTES', 'BELEŠKE O PROJEKTU'],
-    ['ATTACHMENTS (PREVIEW ONLY)', 'PRILOZI (SAMO PREGLED)'],
+    ["LOGOS, PHOTOS & FILES","LOGOTIPI, FOTOGRAFIJE I FAJLOVI"],
+    ["Files cannot be uploaded in this form. After you send the brief, reply to our email and attach your logo, images or documents there.","Fajlovi se ne mogu otpremiti kroz ovaj formular. Nakon slanja briefa odgovorite na naš mejl i tamo priložite logotip, slike ili dokumente."],
     ['Your brand or project name', 'Naziv vašeg brenda ili projekta'],
     ['Tell us what you have in mind...', 'Recite nam šta imate na umu...'],
     // builder: step 4 (scope)

@@ -96,7 +96,7 @@ window.NB_LANG_DATA.sr = {
     ['Business sites, landing pages and online shops that look sharp and load fast.', 'Sajtovi za firme, landing stranice i online prodavnice koje izgledaju odlično i brzo se učitavaju.'],
     ['Custom apps, dashboards and internal tools built around how you work.', 'Aplikacije, dashboardi i interni alati napravljeni prema tome kako vi radite.'],
     ['Bots, workflows and integrations that take repetitive work off your hands.', 'Botovi, tokovi rada i integracije koji preuzimaju posao koji se stalno ponavlja.'],
-    ['Got an idea? Build me', 'Imate ideju? Počnimo'],
+    ['Start your project', 'Započnite svoj projekat'],
     ['Or send me an email', 'Ili mi pošaljite mejl'],
     ['Start small, grow later. Features and revisions can be added after launch.', 'Počnite sa osnovom, proširite kasnije. Nove funkcije i izmene mogu se dodati i posle lansiranja.'],
     // home

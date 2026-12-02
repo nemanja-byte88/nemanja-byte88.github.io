@@ -123,7 +123,7 @@ window.NB_LANG_DATA.de = {
     ["Business sites, landing pages and online shops that look sharp and load fast.", "Unternehmensseiten, Landingpages und Onlineshops, die gut aussehen und schnell laden."],
     ["Custom apps, dashboards and internal tools built around how you work.", "Individuelle Apps, Dashboards und interne Werkzeuge, passend zu Ihrer Arbeitsweise."],
     ["Bots, workflows and integrations that take repetitive work off your hands.", "Bots, Workflows und Integrationen, die Ihnen wiederkehrende Arbeit abnehmen."],
-    ["Got an idea? Build me", "Haben Sie eine Idee? Bauen wir sie"],
+    ["Start your project", "Starten Sie Ihr Projekt"],
     ["Or send me an email", "Oder schreiben Sie mir eine E-Mail"],
     ["Start small, grow later. Features and revisions can be added after launch.", "Klein anfangen, später wachsen. Funktionen und Überarbeitungen lassen sich nach dem Start ergänzen."],
     ["Work with me", "Zusammenarbeit"],

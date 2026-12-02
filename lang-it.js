@@ -61,6 +61,7 @@ window.NB_LANG_DATA.it = {
     ["Build a custom project →", "Crea un progetto su misura →"],
     ["NB Digital Labs | Nemanja Bačević · Web, apps and automation, security-first", "NB Digital Labs | Nemanja Bačević · Web, app e automazione, con la sicurezza al primo posto"],
     // home, rewritten 2026-12-02
+    ["Start your project ↗", "Inizia il tuo progetto ↗"],
     ["⌂ WORK WITH ME", "⌂ LAVORA CON ME"],
     ["Main", "Menu principale"],
     ["Contact and profiles", "Contatti e profili"],

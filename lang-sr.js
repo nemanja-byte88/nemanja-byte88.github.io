@@ -48,6 +48,7 @@ window.NB_LANG_DATA.sr = {
     // home (new)
     ['NB Digital Labs | Nemanja Bačević · Web, apps and automation, security-first', 'NB Digital Labs | Nemanja Bačević · Web, aplikacije i automatizacija, bezbednost na prvom mestu'],
     // home, rewritten 2026-12-02
+    ["Start your project ↗", "Započnite svoj projekat ↗"],
     ["⌂ WORK WITH ME", "⌂ RADITE SA MNOM"],
     ["Main", "Glavni meni"],
     ["Contact and profiles", "Kontakt i profili"],

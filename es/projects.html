@@ -9,6 +9,8 @@
 <link rel="alternate" hreflang="en" href="https://nbdigitallabs.net/projects.html">
 <link rel="alternate" hreflang="sr" href="https://nbdigitallabs.net/sr/projects.html">
 <link rel="alternate" hreflang="es" href="https://nbdigitallabs.net/es/projects.html">
+<link rel="alternate" hreflang="de" href="https://nbdigitallabs.net/de/projects.html">
+<link rel="alternate" hreflang="it" href="https://nbdigitallabs.net/it/projects.html">
 <link rel="alternate" hreflang="x-default" href="https://nbdigitallabs.net/projects.html">
 <meta name="theme-color" content="#05040f">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_419"><meta property="og:url" content="https://nbdigitallabs.net/es/projects.html"><meta property="og:title" content="NB Digital Labs | Proyectos y herramientas digitales"><meta property="og:image" content="https://nbdigitallabs.net/assets/logo-main.webp">
@@ -16,11 +18,11 @@
 <link rel="icon" href="/assets/logo-main.webp">
 <link rel="preload" as="image" href="/assets/work/bg-projects.webp" media="(min-aspect-ratio: 5/4)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--vio:#b56bff;--blu:#4f9bff;--teal:#34e8d0;--amber:#ffb648;--coral:#ff7a66;--text:#ecedf8;--muted:#aab0cf;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#05040f;color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;isolation:isolate;min-height:100vh}
+body{margin:0;background:#05040f;color:var(--text);font-family:"Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden;isolation:isolate;min-height:100vh}
 #bg{position:fixed;inset:0;z-index:-2;background:#05040f url(/assets/work/bg-projects.webp) 50% 30%/cover no-repeat}
 #bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,15,.1) 0%,rgba(5,4,15,.25) 35%,rgba(5,4,15,.8) 100%);transition:opacity .4s}
 body.inner #bg:after{background:linear-gradient(180deg,rgba(5,4,15,.55),rgba(5,4,15,.82) 40%,rgba(5,4,15,.92))}
@@ -32,7 +34,7 @@ a{color:inherit}
 .back{display:none;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid rgba(181,107,255,.5);background:rgba(8,8,26,.55);color:#fff;font:600 12px var(--mono);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}
 .back:hover{border-color:var(--blu);box-shadow:0 0 22px rgba(79,155,255,.3)}
 body.inner .back{display:inline-flex}
-.snav{display:flex;align-items:center;gap:4px;margin-left:auto;font:500 15px Inter,system-ui,sans-serif}
+.snav{display:flex;align-items:center;gap:4px;margin-left:auto;font:500 15px "Hanken Grotesk",system-ui,sans-serif}
 .snav>a{position:relative;padding:12px 18px;color:#d6daf0;text-decoration:none;transition:color .2s}
 .snav>a:hover,.snav>a.on{color:#fff}
 .snav>a.on:after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vio),var(--blu));box-shadow:0 0 12px rgba(181,107,255,.7)}
@@ -42,13 +44,13 @@ body.inner .back{display:inline-flex}
 .lang button:hover{border-color:rgba(79,155,255,.9);box-shadow:0 0 22px rgba(79,155,255,.3)}
 .lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:130px;border-radius:12px;border:1px solid rgba(181,107,255,.4);background:rgba(8,8,26,.94);backdrop-filter:blur(12px);z-index:20}
 .lang ul[hidden]{display:none}
-.lang li a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaf8;text-decoration:none;font:500 14px Inter,sans-serif}
+.lang li a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaf8;text-decoration:none;font:500 14px "Hanken Grotesk",sans-serif}
 .lang li a:hover,.lang li a.cur{background:rgba(181,107,255,.16);color:#fff}
 /* landing */
 .view[hidden]{display:none}
 .hero{text-align:center;padding:clamp(60px,15vh,140px) 0 0;text-shadow:0 2px 18px rgba(5,4,15,.8)}
 .eyebrow{font:500 12px var(--mono);letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
-.hero h1{font:600 clamp(34px,4.2vw,54px)/1.06 Fraunces,Georgia,serif;margin:14px auto 14px;letter-spacing:-.01em}
+.hero h1{font:600 clamp(34px,4.2vw,54px)/1.06 "Bodoni Moda",Georgia,serif;margin:14px auto 14px;letter-spacing:-.01em}
 .hero h1 em{display:block;font-style:italic;background:linear-gradient(90deg,var(--vio),var(--blu));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:470px;margin:0 auto;color:#e1e4f6;font-size:16px;line-height:1.55}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(70px,12vh,130px)}
@@ -57,7 +59,7 @@ body.inner .back{display:inline-flex}
 .tile.t2{--c:var(--blu)}.tile.t3{--c:var(--teal)}
 .tile .ic{width:64px;height:64px;color:var(--c);margin-bottom:6px}
 .tile .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 60%,transparent))}
-.tile h2{margin:0;font:700 20px Inter;letter-spacing:.04em;text-transform:uppercase}
+.tile h2{margin:0;font:700 20px "Hanken Grotesk";letter-spacing:.04em;text-transform:uppercase}
 .tile p{margin:0;color:#c3c8e2;font-size:14.5px;line-height:1.5}
 .tile .meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font:500 12px var(--mono);letter-spacing:.08em;color:var(--c);text-transform:uppercase}
 .tile .go{width:38px;height:38px;border-radius:10px;border:1px solid var(--c);display:grid;place-items:center}
@@ -71,7 +73,7 @@ body.inner .back{display:inline-flex}
 .chead{display:flex;align-items:center;gap:16px;padding:clamp(28px,5vh,52px) 0 6px}
 .chead .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--c);color:var(--c);background:rgba(8,8,26,.6)}
 .chead .ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.chead h2{font:600 clamp(26px,3.4vw,38px) Fraunces,Georgia,serif;margin:0}.chead p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.chead h2{font:600 clamp(26px,3.4vw,38px) "Bodoni Moda",Georgia,serif;margin:0}.chead p{margin:4px 0 0;color:var(--muted);font-size:15px}
 .group+.group{margin-top:46px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
 /* project card */
@@ -79,7 +81,7 @@ body.inner .back{display:inline-flex}
 .card:hover{transform:translateY(-3px);box-shadow:0 0 34px color-mix(in srgb,var(--c) 38%,transparent),0 10px 40px rgba(0,0,0,.42)}
 .card.a{--c:var(--amber)}.card.t{--c:var(--teal)}.card.r{--c:var(--coral)}.card.b{--c:var(--blu)}
 .body{padding:0 8px;display:flex;flex-direction:column;gap:10px}
-.title{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.title h3{margin:0;font:600 22px Inter}
+.title{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.title h3{margin:0;font:600 22px "Hanken Grotesk"}
 .pill{font:500 11px var(--mono);letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .pill.gold{border-color:var(--amber);color:var(--amber);background:rgba(255,182,72,.1)}
 .body p{margin:0;color:#c3c8e2;font-size:14.5px;line-height:1.55}
@@ -102,7 +104,7 @@ body.inner .back{display:inline-flex}
 .sc-w .sun{position:absolute;left:62%;top:36%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(#fff6d0,#ffb648 62%,transparent 72%);box-shadow:0 0 50px #ffb648;animation:pulse 4s ease-in-out infinite}
 .sc-w .cl{position:absolute;height:16px;border-radius:12px;background:rgba(255,255,255,.28);filter:blur(1px);animation:drift 9s ease-in-out infinite alternate}
 .sc-w .cl.c1{width:70px;left:12%;top:20%}.sc-w .cl.c2{width:48px;left:42%;top:52%;animation-duration:12s}
-.sc-w .tmp{position:absolute;left:16px;top:14px}.sc-w .tmp b{display:block;font:600 40px Inter;color:#fff;line-height:1}.sc-w .tmp span{opacity:.85}
+.sc-w .tmp{position:absolute;left:16px;top:14px}.sc-w .tmp b{display:block;font:600 40px "Hanken Grotesk";color:#fff;line-height:1}.sc-w .tmp span{opacity:.85}
 .sc-w .fc{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .sc-w .fc i{font-style:normal;text-align:center;padding:6px 2px;border-radius:8px;background:rgba(10,8,30,.4);backdrop-filter:blur(4px)}
 /* calc */
@@ -134,11 +136,11 @@ body.inner .back{display:inline-flex}
 /* tip + more */
 .tip{--c:var(--amber);display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 26px;border-radius:20px;border:1px solid rgba(255,182,72,.7);background:linear-gradient(90deg,rgba(255,182,72,.2),rgba(255,122,102,.1) 70%,rgba(8,8,26,.6));box-shadow:0 0 36px rgba(255,182,72,.14);backdrop-filter:blur(6px);margin-top:20px}
 .tip svg{width:42px;height:42px;stroke:var(--amber);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,182,72,.6))}
-.tip div{flex:1;min-width:230px}.tip h3{margin:0 0 4px;font:600 19px Inter}.tip p{margin:0;color:#d3c9b8;font-size:14.5px}
+.tip div{flex:1;min-width:230px}.tip h3{margin:0 0 4px;font:600 19px "Hanken Grotesk"}.tip p{margin:0;color:#d3c9b8;font-size:14.5px}
 .tip .btn{padding:13px 22px;font-size:13px;border-color:var(--amber);background:rgba(255,182,72,.2)}
 .more{display:grid;place-content:center;text-align:center;gap:6px;border:1px dashed rgba(181,107,255,.6);border-radius:20px;padding:20px;background:rgba(8,8,26,.5);min-height:220px;backdrop-filter:blur(6px)}
 .more svg{width:36px;height:36px;margin:0 auto;stroke:var(--vio);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.more h3{margin:6px 0 0;font:600 20px Inter}.more p{margin:0 auto;color:var(--muted);font-size:14px;max-width:260px}
+.more h3{margin:6px 0 0;font:600 20px "Hanken Grotesk"}.more p{margin:0 auto;color:var(--muted);font-size:14px;max-width:260px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:64px;padding:24px 0 36px;border-top:1px solid rgba(181,107,255,.28);color:#aab0cf;font-size:14px}
 .foot nav{display:flex;gap:22px}.foot a{text-decoration:none;color:#d6daf0}.foot a:hover{color:#fff}.foot .copy{font:500 12px var(--mono);letter-spacing:.08em}
 html[lang=sr] .hero h1{font-size:clamp(30px,3.3vw,42px)}
@@ -146,7 +148,105 @@ html[lang=sr] .hero h1{font-size:clamp(30px,3.3vw,42px)}
 @media(max-width:620px){.wrap{padding:0 16px}.htop{flex-wrap:wrap}.hlogo img{height:34px}.snav{width:100%;margin:0;justify-content:space-between}.snav>a{padding:10px 8px;font-size:14px}.lang{margin:0}
 #bg{background-image:url(/assets/work/bg-projects-m.webp);background-position:50% 0%;background-size:cover}.hero{padding-top:30px}.tiles{margin-top:90px}.pbtn{width:100%;justify-content:center}.foot{flex-direction:column}.back{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.sc-t .ln{width:100%}}
-</style></head>
+</style>
+<style id="nb-lux">
+/* Luxury layer: same world as the home page (muted art, gold accent, Bodoni + Hanken). */
+:root{--gold:#e8d6a8;--gold-rgb:232,214,168;--mono:"Hanken Grotesk",system-ui,sans-serif;--vio:#e8d6a8;--blu:#e8d6a8;--teal:#e8d6a8;--muted:#b9b6c6}
+html{color-scheme:dark;scrollbar-color:rgba(232,214,168,.35) #07060c}
+::selection{background:rgba(232,214,168,.3);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body{background:#07060c}
+#bg{filter:saturate(.5) brightness(.74)}
+
+/* navigation, as on the home page */
+.snav>a.on:after{background:var(--gold);box-shadow:none;height:1.5px}
+.lang button{border-color:rgba(255,255,255,.22);font-family:"Hanken Grotesk",sans-serif}
+.lang button:hover{border-color:rgba(var(--gold-rgb),.7);box-shadow:none}
+.lang ul{border-color:rgba(255,255,255,.14);background:rgba(10,9,16,.96)}
+.lang li a:hover,.lang li a.cur{background:rgba(var(--gold-rgb),.12)}
+.back{border-color:rgba(255,255,255,.2);background:rgba(10,9,16,.55);font-family:"Hanken Grotesk",sans-serif;letter-spacing:.1em}
+.back:hover{border-color:rgba(var(--gold-rgb),.75);box-shadow:none}
+
+/* hero */
+.hero h1{font-weight:500;font-size:clamp(40px,4.6vw,68px);line-height:1.06}
+.hero h1 em{background:none;-webkit-text-fill-color:currentColor;color:var(--gold);font-weight:400}
+.hero p{font-size:17px;max-width:520px}
+
+/* category tiles */
+.tile,.tile.t2,.tile.t3{--c:var(--gold);border:1px solid rgba(var(--gold-rgb),.22);background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(10,9,16,.8) 60%);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.tile:hover{border-color:rgba(var(--gold-rgb),.65);box-shadow:0 22px 54px rgba(0,0,0,.5)}
+.tile .ic svg{stroke-width:1.2;filter:none}
+.tile h2{font:500 26px/1.15 "Bodoni Moda",serif;text-transform:none;letter-spacing:0}
+.tile .meta{font-family:"Hanken Grotesk",sans-serif;letter-spacing:.12em}
+.tile .go{border-radius:999px;border-color:rgba(var(--gold-rgb),.5)}
+
+/* buttons: cream primary, quiet secondary */
+.pbtn{font-family:"Hanken Grotesk",sans-serif;letter-spacing:.06em}
+.pbtn.p{background:#f4ecd8;color:#12101c;border:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pbtn.p:hover{background:#fff8e6;box-shadow:0 12px 32px rgba(0,0,0,.45);transform:translateY(-2px)}
+.pbtn.s{border:1px solid rgba(255,255,255,.28)}
+.pbtn.s:hover{border-color:rgba(var(--gold-rgb),.75);box-shadow:none}
+
+/* project lists */
+.chead .ic{border-color:rgba(var(--gold-rgb),.5);color:var(--gold);background:rgba(10,9,16,.6)}
+.chead h2{font-weight:500}
+.card,.card.a,.card.t,.card.r,.card.b{--c:var(--gold);border:1px solid rgba(var(--gold-rgb),.2);background:rgba(10,9,16,.82);box-shadow:0 16px 40px rgba(0,0,0,.38)}
+.card:hover{border-color:rgba(var(--gold-rgb),.6);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pill{font-family:"Hanken Grotesk",sans-serif;border-color:rgba(var(--gold-rgb),.45);background:rgba(var(--gold-rgb),.08);color:var(--gold)}
+.pill.gold{border-color:rgba(var(--gold-rgb),.7);color:var(--gold);background:rgba(var(--gold-rgb),.12)}
+.btn{font-family:"Hanken Grotesk",sans-serif;border-color:rgba(var(--gold-rgb),.55);background:rgba(var(--gold-rgb),.08)}
+.btn:hover{box-shadow:none;background:rgba(var(--gold-rgb),.18);border-color:var(--gold)}
+.btn.ghost{border-color:rgba(255,255,255,.28);background:transparent}
+.btn.ghost:hover{border-color:rgba(255,255,255,.7);box-shadow:none}
+.tip{border:1px solid rgba(var(--gold-rgb),.35);background:linear-gradient(160deg,rgba(var(--gold-rgb),.08),rgba(10,9,16,.82) 60%);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.tip svg{stroke:var(--gold);filter:none;stroke-width:1.2}
+.tip .btn{background:#f4ecd8;color:#12101c;border:0}
+.tip .btn:hover{background:#fff8e6}
+.more{border-color:rgba(var(--gold-rgb),.35);background:rgba(10,9,16,.6)}
+.more svg{stroke:var(--gold)}
+.more h3,.tip h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:22px}
+.foot{border-top-color:rgba(255,255,255,.1)}
+.foot .copy{font-family:"Hanken Grotesk",sans-serif}
+/* app previews: the same apps, drawn in the gold world; motion slower and calmer */
+.scene{border-color:rgba(232,214,168,.12)}
+.sc-t{filter:saturate(.7)}
+@keyframes lxBreath{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes lxDrift{0%{transform:translateX(-18px)}100%{transform:translateX(18px)}}
+@keyframes lxFloat{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-6px);opacity:.8}}
+@keyframes lxPing{0%{box-shadow:0 0 0 0 rgba(224,112,90,.55)}100%{box-shadow:0 0 0 12px rgba(224,112,90,0)}}
+
+/* Weathervane: dusk instead of neon sunset */
+.sc-w{background:radial-gradient(ellipse at 62% 42%,rgba(240,200,130,.28),transparent 55%),linear-gradient(180deg,#0d0b16 0%,#1b1522 42%,#3b2a22 78%,#6b4c2c 100%)}
+.sc-w .rays{background:repeating-radial-gradient(circle,transparent 0 15px,rgba(232,214,168,.13) 15px 16px);animation:lxBreath 9s ease-in-out infinite}
+.sc-w .sun{width:46px;height:46px;margin:-23px;background:radial-gradient(circle at 40% 38%,#fff6e0,#ecd29a 55%,#c9a467 100%);box-shadow:0 0 0 1px rgba(255,246,224,.35),0 0 46px rgba(236,210,154,.45);animation:lxBreath 7s ease-in-out infinite}
+.sc-w .cl{height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,246,224,.5),transparent);filter:none;animation:lxDrift 16s ease-in-out infinite alternate}
+.sc-w .cl.c2{animation-duration:22s}
+.sc-w .tmp b{font:400 44px/1 "Bodoni Moda",serif;letter-spacing:-.01em}
+.sc-w .tmp span{display:block;margin-top:6px;font:600 10.5px "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8d6a8;opacity:1}
+.sc-w .fc i{background:rgba(10,9,16,.42);border:1px solid rgba(232,214,168,.2);color:#f3ead6;font:500 12px "Hanken Grotesk",sans-serif;backdrop-filter:blur(6px)}
+
+/* Calculator: dark glass with a gold operator column */
+.sc-k{background:radial-gradient(ellipse at 72% 50%,rgba(236,210,154,.26),transparent 58%),linear-gradient(160deg,#17131c,#0b0a10 70%)}
+.sc-k .f{color:rgba(240,224,186,.85);font:italic 400 14px "Bodoni Moda",serif;animation:lxFloat 9s ease-in-out infinite}
+.sc-k .board{border:1px solid rgba(232,214,168,.35);background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(12,11,18,.92) 50%);box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.sc-k .scr{background:transparent;border-bottom:1px solid rgba(232,214,168,.18);border-radius:0}
+.sc-k .scr small{color:#b9b6c6;opacity:1}
+.sc-k .scr b{font:400 22px "Bodoni Moda",serif;color:#f3ead6}
+.sc-k .keys i{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.sc-k .keys i:nth-child(4n){background:linear-gradient(180deg,#f0dcab,#c9a467);border-color:transparent}
+
+/* IOC Checker: a gold radar with one warm threat signal */
+.sc-i{background:radial-gradient(circle at 24% 50%,#221b12,#0a0910 62%)}
+.sc-i .rad{border-color:rgba(232,214,168,.5);background:repeating-radial-gradient(circle,transparent 0 22px,rgba(232,214,168,.16) 22px 23px)}
+.sc-i .rad:before{background:conic-gradient(from 0deg,rgba(232,214,168,.38),transparent 26%);animation:spin 7s linear infinite}
+.sc-i .rad:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(rgba(232,214,168,.14),rgba(232,214,168,.14)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(232,214,168,.14),rgba(232,214,168,.14)) 0 50%/100% 1px no-repeat}
+.sc-i .rad i{width:7px;height:7px;background:#e0705a;box-shadow:none;animation:lxPing 2.8s ease-out infinite}
+.sc-i .in{border:1px solid rgba(232,214,168,.45);background:rgba(10,9,16,.5);font:500 13px "Hanken Grotesk",sans-serif;letter-spacing:.02em}
+.sc-i .r{background:transparent;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08);font:12px "Hanken Grotesk",sans-serif;color:#cfcbd8}
+.sc-i .g{color:#e8d6a8}
+@media(prefers-reduced-motion:reduce){.sc-w *,.sc-k *,.sc-i *,.sc-i .rad:before{animation:none!important}}
+</style>
+</head>
 <body><div id="bg" aria-hidden="true"></div>
 <main class="wrap">
 <header class="htop"><a class="hlogo" href="/es/" aria-label="NB Digital Labs, home"><img src="/assets/logo-main.webp" width="1200" height="233" alt="NB Digital Labs"></a><button class="back" id="back" type="button">← GO BACK</button>
@@ -154,7 +254,7 @@ html[lang=sr] .hero h1{font-size:clamp(30px,3.3vw,42px)}
 <div class="lang"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false"><span class="langcur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langmenu" role="menu" hidden><li><a role="menuitem" href="/projects.html" data-l="en">English</a></li><li><a role="menuitem" href="/sr/projects.html" data-l="sr">Srpski</a></li><li><a role="menuitem" href="/es/projects.html" data-l="es">Español</a></li><li><a role="menuitem" href="/de/projects.html" data-l="de">Deutsch</a></li><li><a role="menuitem" href="/it/projects.html" data-l="it">Italiano</a></li></ul></div></nav></header>
 
 <div id="view-home" class="view">
-<section class="hero"><div class="eyebrow">Built, shipped, kept running</div>
+<section class="hero">
 <h1>Tools I built.<em>Ready to use.</em></h1>
 <p>Free tools, security demos and a threat-intel product. Open any of them in your browser, or add it to your home screen.</p></section>
 <div class="tiles">

@@ -59,7 +59,7 @@ def build(page, lang, T):
     s = s.replace('<html lang="en">', '<html lang="%s">' % lang, 1)
 
     # addresses: files and scripts from the root, page links to the same language
-    s = re.sub(r'(["\'(])(assets/|hero-bg)', r'\1/\2', s)
+    s = re.sub(r'(["\'(,])(assets/|hero-bg)', r'\1/\2', s)  # comma: lists of image paths in one string
     s = re.sub(r'(["\'])i18n\.js(["\'])', r'\1/i18n.js\2', s)
 
     def link(m):

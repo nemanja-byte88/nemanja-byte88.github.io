@@ -48,6 +48,14 @@ window.NB_LANG_DATA.sr = {
     // home (new)
     ['NB Digital Labs | Nemanja Bačević · Web, apps and automation, security-first', 'NB Digital Labs | Nemanja Bačević · Web, aplikacije i automatizacija, bezbednost na prvom mestu'],
     // home, rewritten 2026-12-02
+    ["A small family-run resort in Tuscany: rooms, experiences and a full five-step booking flow. Fully interactive.", "Mali porodični resort u Toskani: sobe, iskustva i potpun tok rezervacije u pet koraka. Potpuno interaktivan."],
+    ["A freight and logistics company: services, shipment tracking, a five-step quote wizard and a staff dashboard with role-based access. Fully interactive.", "Kompanija za špediciju i logistiku: usluge, praćenje pošiljki, čarobnjak za ponudu u pet koraka i dashboard za zaposlene sa pristupom po ulogama. Potpuno interaktivno."],
+    ["A small online shop: catalogue, cart, checkout, order tracking and a shop admin with stock. Fully interactive, no real payment.", "Mala online prodavnica: katalog, korpa, plaćanje, praćenje porudžbina i admin prodavnice sa zalihama. Potpuno interaktivno, bez stvarnog plaćanja."],
+    ["A building-materials supplier: order wizard with delivery or pickup, live stock levels, order statuses and an internal system with roles.", "Dobavljač građevinskog materijala: čarobnjak za porudžbine sa dostavom ili preuzimanjem, stanje zaliha uživo, statusi porudžbina i interni sistem sa ulogama."],
+    ["The back office of Aurevia Family Resort: rooms, occupancy, bookings and revenue at a glance.", "Back office resorta Aurevia: sobe, popunjenost, rezervacije i prihod na jednom mestu."],
+    ["A booking concierge for a resort, on Telegram, WhatsApp and website chat, connected to the back office.", "Concierge za rezervacije resorta, na Telegramu, WhatsApp-u i chatu na sajtu, povezan sa back officeom."],
+    ["Orders, bookings and quote requests trigger the right messages by themselves: Telegram, email and scheduled reminders.", "Porudžbine, rezervacije i zahtevi za ponudu sami pokreću prave poruke: Telegram, mejl i zakazane opomene."],
+    ["A website, a chat bot, a back office, a shop and a freight partner exchanging events, with the message behind every connection.", "Sajt, chat bot, back office, prodavnica i partner za špediciju razmenjuju događaje, sa porukom iza svake veze."],
     ["Start your project ↗", "Započnite svoj projekat ↗"],
     ["⌂ WORK WITH ME", "⌂ RADITE SA MNOM"],
     ["Main", "Glavni meni"],

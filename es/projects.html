@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proyectos y herramientas digitales | NB Digital Labs · Nemanja Bačević</title>
-<meta name="description" content="Herramientas construidas de principio a fin y en funcionamiento: Weathervane, Calculator v3.0, IOC Checker, además de demos de seguridad en Python y FastAPI. Por Nemanja Bačević, NB Digital Labs.">
+<meta name="description" content="Herramientas construidas de principio a fin y en funcionamiento: Weathervane, Calculator v3.0, IOC Checker, Leftover, además de demos de seguridad en Python y FastAPI. Por Nemanja Bačević, NB Digital Labs.">
 <meta name="google" content="notranslate">
 <link rel="canonical" href="https://nbdigitallabs.net/es/projects.html">
 <link rel="alternate" hreflang="en" href="https://nbdigitallabs.net/projects.html">
@@ -244,7 +244,21 @@ body{background:#07060c}
 .sc-i .in{border:1px solid rgba(232,214,168,.45);background:rgba(10,9,16,.5);font:500 13px "Hanken Grotesk",sans-serif;letter-spacing:.02em}
 .sc-i .r{background:transparent;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08);font:12px "Hanken Grotesk",sans-serif;color:#cfcbd8}
 .sc-i .g{color:#e8d6a8}
-@media(prefers-reduced-motion:reduce){.sc-w *,.sc-k *,.sc-i *,.sc-i .rad:before{animation:none!important}}
+/* Leftover: a gold "left until payday" ring with a money-flow bar */
+.sc-l{background:radial-gradient(ellipse at 24% 50%,rgba(236,210,154,.22),transparent 58%),linear-gradient(160deg,#16131c,#0a0910 70%)}
+.sc-l .ring{position:absolute;left:8%;top:50%;width:134px;height:134px;margin-top:-67px;border-radius:50%;background:conic-gradient(from -90deg,#f0dcab 0,#c9a467 64%,rgba(255,255,255,.08) 64% 100%);-webkit-mask:radial-gradient(circle,transparent 57px,#000 58px);mask:radial-gradient(circle,transparent 57px,#000 58px);animation:lxBreath 8s ease-in-out infinite}
+.sc-l .val{position:absolute;left:8%;top:50%;width:134px;margin-top:-24px;text-align:center}
+.sc-l .val b{display:block;font:400 26px/1 "Bodoni Moda",serif;color:#f3ead6}
+.sc-l .val small{display:block;margin-top:6px;font:600 10px "Hanken Grotesk",sans-serif;letter-spacing:.16em;color:#e8d6a8}
+.sc-l .side{position:absolute;right:16px;top:18px;bottom:18px;width:44%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.sc-l .lbl{font:600 10.5px "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8d6a8}
+.sc-l .flow{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06)}
+.sc-l .flow i{display:block;height:100%}
+.sc-l .flow i:nth-child(1){background:rgba(232,214,168,.35)}.sc-l .flow i:nth-child(2){background:rgba(232,214,168,.55)}.sc-l .flow i:nth-child(3){background:#e0705a}.sc-l .flow i:nth-child(4){background:linear-gradient(90deg,#f0dcab,#c9a467)}
+.sc-l .cur{display:flex;gap:6px;flex-wrap:wrap}
+.sc-l .cur b{padding:3px 9px;border-radius:999px;border:1px solid rgba(232,214,168,.35);font:500 11px "Hanken Grotesk",sans-serif;color:#f3ead6}
+.sc-l .cur b:first-child{background:rgba(232,214,168,.16)}
+@media(prefers-reduced-motion:reduce){.sc-w *,.sc-k *,.sc-i *,.sc-l *,.sc-i .rad:before{animation:none!important}}
 </style>
 </head>
 <body><div id="bg" aria-hidden="true"></div>
@@ -256,11 +270,11 @@ body{background:#07060c}
 <div id="view-home" class="view">
 <section class="hero">
 <h1>Tools I built.<em>Ready to use.</em></h1>
-<p>Free tools, security demos and a threat-intel product. Open any of them in your browser, or add it to your home screen.</p></section>
+<p>Free tools, security demos and full products for security and money. Open any of them in your browser, or add it to your home screen.</p></section>
 <div class="tiles">
 <button class="tile" data-go="tools"><span class="ic"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M16 39h16M24 33v6"/><path d="m20 17-4 4 4 4M28 17l4 4-4 4"/></svg></span><h2>Digital Tools</h2><p>Practical, everyday tools with clean design. Free, no account needed.</p><span class="meta"><span>2 projects</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
 <button class="tile t2" data-go="sec"><span class="ic"><svg viewBox="0 0 48 48"><path d="M24 43s14-7 14-18V10l-14-5-14 5v15c0 11 14 18 14 18z"/><path d="m17 24 5 5 9-10"/></svg></span><h2>Security Tools</h2><p>Hands-on code analysis and secure application development. Open source.</p><span class="meta"><span>2 projects</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
-<button class="tile t3" data-go="prod"><span class="ic"><svg viewBox="0 0 48 48"><path d="M24 4 7 13v22l17 9 17-9V13z"/><path d="m7 13 17 9 17-9M24 22v22"/></svg></span><h2>Products</h2><p>Fully featured tools for real security use cases. Bring your own API key.</p><span class="meta"><span>1 project</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+<button class="tile t3" data-go="prod"><span class="ic"><svg viewBox="0 0 48 48"><path d="M24 4 7 13v22l17 9 17-9V13z"/><path d="m7 13 17 9 17-9M24 22v22"/></svg></span><h2>Products</h2><p>Fully featured apps for real life: threat intel and personal finance.</p><span class="meta"><span>2 projects</span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
 </div>
 <div class="hrow"><button class="pbtn p" data-go="all"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All Projects</button><a class="pbtn s" href="/es/work.html"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Start your project</a></div>
 </div>
@@ -276,13 +290,14 @@ body{background:#07060c}
 <template id="t-bandit"><article class="card r"><div class="scene sc-t" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><span class="st">scan.py</span><span class="ln"><span class="ok">$</span> bandit -r ./src</span><span class="ln"><span class="hi">[HIGH]</span> B307 eval() on user input</span><span class="ln"><span class="md">[MED]</span> B105 hardcoded password</span><span class="ln"><span class="ok">✓</span> 6 issues found <span class="cur"></span></span><div class="chips"><b class="hi">HIGH 2</b><b class="md">MED 3</b><b class="bl">LOW 1</b></div></div><div class="body"><div class="title"><h3>Bandit SAST Demo</h3><span class="pill">SAST</span></div><p>Static analysis on intentionally vulnerable Python code. Six CWE-classified issues found, fixed and re-scanned to confirm the fix.</p><div class="acts"><a class="btn" href="https://github.com/nemanja-byte88/python-security-bandit-demo" target="_blank" rel="noopener">View on GitHub ↗</a></div></div></article></template>
 <template id="t-api"><article class="card b"><div class="scene sc-t api" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><span class="st">FASTAPI · ONLINE</span><span class="ln"><span class="ok">GET</span>  /api/v1/status <span class="bl">200</span></span><span class="ln"><span class="ok">POST</span> /api/v1/login <span class="bl">200</span></span><span class="ln"><span class="ok">GET</span>  /api/v1/health <span class="bl">200</span></span><span class="ln"><span class="ok">✓</span> JWT · bcrypt · rate limit <span class="cur"></span></span><div class="chips"><b class="bl">0 FINDINGS</b></div></div><div class="body"><div class="title"><h3>Secure FastAPI Demo</h3><span class="pill">API</span></div><p>A REST API built with security in mind: JWT auth, bcrypt hashing, rate limiting and input validation. Zero findings on a Bandit scan.</p><div class="acts"><a class="btn" href="https://github.com/nemanja-byte88/secure-fastapi-demo" target="_blank" rel="noopener">View on GitHub ↗</a></div></div></article></template>
 <template id="t-ioc"><article class="card t"><div class="scene sc-i" aria-hidden="true"><div class="rad"><i style="left:96px;top:34px"></i><i style="left:40px;top:92px;animation-delay:-1s"></i></div><div class="res"><div class="in">192.0.2.44</div><div class="r"><span>VirusTotal</span><span class="g">0 / 72</span></div><div class="r"><span>AbuseIPDB</span><span class="g">Clean</span></div><div class="r"><span>Reputation</span><span class="g">Low risk</span></div></div></div><div class="body"><div class="title"><h3>IOC Checker</h3><span class="pill gold">FREE + PAID</span></div><p>Look up IPs, domains, URLs and file hashes against VirusTotal and AbuseIPDB in one place. Use your own free API keys, or upgrade for batch lookups and history.</p><div class="acts"><a class="btn" href="https://ioc-checker.netlify.app" target="_blank" rel="noopener">Open app ↗</a><a class="btn ghost" href="https://github.com/nemanja-byte88/ioc-checker-saas" target="_blank" rel="noopener">Source</a></div></div></article></template>
+<template id="t-leftover"><article class="card t"><div class="scene sc-l" aria-hidden="true"><div class="ring"></div><div class="val"><b>39,251</b><small>RSD</small></div><div class="side"><span class="lbl">Left until payday</span><div class="flow"><i style="width:34%"></i><i style="width:12%"></i><i style="width:14%"></i><i style="width:40%"></i></div><div class="cur"><b>RSD</b><b>EUR</b><b>USD</b><b>GBP</b></div></div></div><div class="body"><div class="title"><h3>Leftover</h3><span class="pill">FREE</span></div><p>See what&#39;s really left of your pay after bills and subscriptions. Accounts in RSD, EUR, USD and GBP, savings goals and tips on where to save. No sign-up: your data stays on your device.</p><div class="acts"><a class="btn" href="https://leftover-88.netlify.app" target="_blank" rel="noopener">Open app ↗</a><a class="btn ghost" href="https://github.com/nemanja-byte88/Leftover" target="_blank" rel="noopener">Source</a></div></div></article></template>
 <template id="t-more"><div class="more"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><h3>More tools incoming</h3><p>New security tools and automations are already in development.</p></div></template>
 
 <script>
 var G={
  tools:{c:'var(--vio)',n:'Digital Tools',d:'Practical, everyday tools with clean design. Free, no account needed.',i:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',items:['t-weather','t-calc'],after:'t-tip'},
  sec:{c:'var(--blu)',n:'Security Tools',d:'Hands-on code analysis and secure application development. Open source.',i:'<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8.5 12.3 2.5 2.5 4.5-5"/></svg>',items:['t-bandit','t-api']},
- prod:{c:'var(--teal)',n:'Products',d:'Fully featured tools for real security use cases. Bring your own API key.',i:'<svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',items:['t-ioc','t-more']}
+ prod:{c:'var(--teal)',n:'Products',d:'Fully featured apps for real life: threat intel and personal finance.',i:'<svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',items:['t-ioc','t-leftover','t-more']}
 };
 var list=document.getElementById('view-list'),home=document.getElementById('view-home');
 function T(id){return document.getElementById(id).content.cloneNode(true)}

@@ -48,7 +48,11 @@ a.btn{text-decoration:none}
 .pay .btn{padding:5px 12px;font-size:13px}
 .payhead{margin:0 0 6px}
 @media (max-width:560px){.pay{grid-template-columns:1fr auto}.pay .k{grid-column:1/-1;margin-bottom:-4px}}
-@media print{.pay .btn,.paylink{display:none!important}}
+@media print{.pay .btn{display:none!important}}
+.qr{display:flex;gap:16px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.qr svg{width:180px;height:180px;flex:none;border:1px solid var(--line);border-radius:8px}
+.qr p{margin:0;font-size:14px}
+@media (max-width:560px){.qr{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -112,14 +116,24 @@ const T = {
     notFound:'Il preventivo non è stato trovato o è stato ritirato. Controlli il link nel messaggio.', fail:'Qualcosa è andato storto. Riprovi oppure mi scriva direttamente.',
     done:'La Sua risposta è stata registrata', print:'Stampa / PDF', loc:'it-IT', needAgree:'Confermi di accettare il preventivo.'}
 };
-// Payment details shown after the offer is accepted. Change them here when the business account is opened.
-const PAY = {name:'Nemanja Bacevic', iban:'LT17 3250 0009 1379 1367', bic:'REVOLT21', bank:'Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania', link:'https://revolut.me/nemanjyzg0'};
+// Payment details shown after the offer is accepted, chosen by the offer's market.
+// RS: domestic RSD account (price in EUR, paid in RSD at the NBS middle rate) with an IPS QR code.
+// EU and the rest of the world: the foreign currency (EUR) account.
+const PAY = {
+  RS: {name: 'NEMANJA BAČEVIĆ', account: '265-0000007826778-75', bank: 'Raiffeisen banka a.d. Beograd', sf: '289'},
+  EU: {name: 'NEMANJA BACEVIC', iban: 'RS35 2650 0100 0009 5642 54', bic: 'RZBSRSBG', bank: 'Raiffeisen banka a.d. Beograd, Đorđa Stanojevića 16, 11070 Novi Beograd, Serbia'}
+};
 const PAY_T = {
-  sr: {title:'Uplata avansa', intro:'Radovi počinju nakon uplate avansa. Iznos avansa je minimum, slobodno možete uplatiti i više.', name:'Primalac', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banka', amount:'Iznos', ref:'Poziv na broj', copy:'Kopiraj', copied:'Kopirano', revolut:'Plati preko Revoluta'},
-  en: {title:'Pay the deposit', intro:'Work starts once the deposit is paid. The deposit amount is the minimum, you are welcome to pay more.', name:'Recipient', iban:'IBAN', bic:'BIC/SWIFT', bank:'Bank', amount:'Amount', ref:'Reference', copy:'Copy', copied:'Copied', revolut:'Pay with Revolut'},
-  es: {title:'Pago del anticipo', intro:'El trabajo comienza una vez pagado el anticipo. El importe del anticipo es el mínimo; puede pagar más si lo desea.', name:'Beneficiario', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banco', amount:'Importe', ref:'Referencia', copy:'Copiar', copied:'Copiado', revolut:'Pagar con Revolut'},
-  de: {title:'Anzahlung leisten', intro:'Die Arbeit beginnt nach Zahlung der Anzahlung. Der Betrag der Anzahlung ist der Mindestbetrag, Sie können gern mehr überweisen.', name:'Empfänger', iban:'IBAN', bic:'BIC/SWIFT', bank:'Bank', amount:'Betrag', ref:'Verwendungszweck', copy:'Kopieren', copied:'Kopiert', revolut:'Mit Revolut bezahlen'},
-  it: {title:"Versamento dell'acconto", intro:"Il lavoro inizia dopo il versamento dell'acconto. L'importo dell'acconto è il minimo, può versare anche di più.", name:'Beneficiario', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banca', amount:'Importo', ref:'Causale', copy:'Copia', copied:'Copiato', revolut:'Paga con Revolut'}
+  sr: {title:'Uplata avansa', intro:'Radovi počinju nakon uplate avansa. Iznos avansa je minimum, slobodno možete uplatiti i više.', name:'Primalac', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banka', amount:'Iznos', ref:'Poziv na broj', copy:'Kopiraj', copied:'Kopirano',
+    account:'Broj računa', purpose:'Svrha uplate', purposeText:'Avans po ponudi', sf:'Šifra plaćanja', rsd:'u dinarskoj protivvrednosti po srednjem kursu NBS na dan uplate', today:'Danas', rate:'srednji kurs NBS', qr:'Skenirajte QR kod u aplikaciji svoje banke (IPS plaćanje) i nalog će se sam popuniti.'},
+  en: {title:'Pay the deposit', intro:'Work starts once the deposit is paid. The deposit amount is the minimum, you are welcome to pay more.', name:'Recipient', iban:'IBAN', bic:'BIC/SWIFT', bank:'Bank', amount:'Amount', ref:'Reference', copy:'Copy', copied:'Copied',
+    account:'Account number', purpose:'Payment purpose', purposeText:'Deposit for offer', sf:'Payment code', rsd:'in RSD at the NBS middle rate on the day of payment', today:'Today', rate:'NBS middle rate', qr:'Scan the QR code in your bank app (IPS payment) and the order fills itself in.'},
+  es: {title:'Pago del anticipo', intro:'El trabajo comienza una vez pagado el anticipo. El importe del anticipo es el mínimo; puede pagar más si lo desea.', name:'Beneficiario', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banco', amount:'Importe', ref:'Referencia', copy:'Copiar', copied:'Copiado',
+    account:'Número de cuenta', purpose:'Concepto', purposeText:'Anticipo de la propuesta', sf:'Código de pago', rsd:'en RSD al tipo medio del NBS del día del pago', today:'Hoy', rate:'tipo medio del NBS', qr:'Escanee el código QR en la app de su banco (pago IPS) y la orden se rellenará sola.'},
+  de: {title:'Anzahlung leisten', intro:'Die Arbeit beginnt nach Zahlung der Anzahlung. Der Betrag der Anzahlung ist der Mindestbetrag, Sie können gern mehr überweisen.', name:'Empfänger', iban:'IBAN', bic:'BIC/SWIFT', bank:'Bank', amount:'Betrag', ref:'Verwendungszweck', copy:'Kopieren', copied:'Kopiert',
+    account:'Kontonummer', purpose:'Verwendungszweck', purposeText:'Anzahlung für Angebot', sf:'Zahlungscode', rsd:'in RSD zum NBS-Mittelkurs am Tag der Zahlung', today:'Heute', rate:'NBS-Mittelkurs', qr:'Scannen Sie den QR-Code in Ihrer Banking-App (IPS-Zahlung), dann wird der Auftrag automatisch ausgefüllt.'},
+  it: {title:"Versamento dell'acconto", intro:"Il lavoro inizia dopo il versamento dell'acconto. L'importo dell'acconto è il minimo, può versare anche di più.", name:'Beneficiario', iban:'IBAN', bic:'BIC/SWIFT', bank:'Banca', amount:'Importo', ref:'Causale', copy:'Copia', copied:'Copiato',
+    account:'Numero di conto', purpose:'Causale', purposeText:'Acconto per il preventivo', sf:'Codice di pagamento', rsd:'in RSD al cambio medio NBS del giorno del pagamento', today:'Oggi', rate:'cambio medio NBS', qr:"Scansioni il codice QR nell'app della Sua banca (pagamento IPS) e l'ordine si compila da solo."}
 };
 function payCard() {
   const P = PAY_T[D.language] || PAY_T.en, c = el('div', 'card');
@@ -127,15 +141,113 @@ function payCard() {
   const g = el('div', 'pay');
   const row = (k, v, copy) => {
     g.appendChild(el('div', 'k', k)); g.appendChild(el('div', 'v', v));
-    if (copy) { const b = el('button', 'btn ghost', P.copy); b.type = 'button'; b.onclick = () => { try { navigator.clipboard.writeText(v.replace(/\s+/g, '')); } catch (e) {} b.textContent = P.copied; setTimeout(() => b.textContent = P.copy, 1500); }; g.appendChild(b); } else g.appendChild(el('span'));
+    if (copy) { const b = el('button', 'btn ghost', P.copy); b.type = 'button'; b.onclick = () => { try { navigator.clipboard.writeText(copy === 2 ? v : v.replace(/\s+/g, '')); } catch (e) {} b.textContent = P.copied; setTimeout(() => b.textContent = P.copy, 1500); }; g.appendChild(b); } else g.appendChild(el('span'));
   };
-  row(P.name, PAY.name); row(P.iban, PAY.iban, 1); row(P.bic, PAY.bic, 1); row(P.bank, PAY.bank);
-  if (D.deposit_amount) row(P.amount, eur(D.deposit_amount, D.currency));
-  row(P.ref, D.code, 1);
+  if (D.market === 'EU') {
+    const A = PAY.EU;
+    row(P.name, A.name); row(P.iban, A.iban, 1); row(P.bic, A.bic, 1); row(P.bank, A.bank);
+    if (D.deposit_amount) row(P.amount, eur(D.deposit_amount, D.currency));
+    row(P.ref, D.code, 1);
+    c.appendChild(g);
+    return c;
+  }
+  const A = PAY.RS, purpose = `${P.purposeText} ${D.code}`;
+  const rate = Number(D.eur_rsd) || 0, rsd = rate && D.deposit_amount ? Math.round(D.deposit_amount * rate * 100) / 100 : 0;
+  row(P.name, A.name); row(P.account, A.account, 1); row(P.bank, A.bank);
+  if (D.deposit_amount) {
+    row(P.amount, `${eur(D.deposit_amount, D.currency)} ${P.rsd}`);
+    if (rsd) row(P.today, `${rsd.toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2})} RSD (${P.rate} ${rate.toLocaleString(L.loc, {maximumFractionDigits: 4})})`);
+  }
+  row(P.purpose, purpose, 2); row(P.sf, A.sf);
   c.appendChild(g);
-  const a = el('a', 'btn yes paylink', P.revolut); a.href = PAY.link; a.target = '_blank'; a.rel = 'noopener'; a.style.marginTop = '16px';
-  c.appendChild(a);
+  if (rsd) {
+    // NBS IPS QR standard: https://ips.nbs.rs/PDF/pdfPreporukeNovoLat.pdf
+    const ips = ['K:PR', 'V:01', 'C:1', 'R:' + A.account.replace(/\D/g, ''), 'N:' + A.name,
+      'I:RSD' + rsd.toFixed(2).replace('.', ','), 'SF:' + A.sf, 'S:' + purpose.replace(/\|/g, ' ').slice(0, 35)].join('|');
+    try {
+      const box = el('div', 'qr'); box.innerHTML = qrSvg(ips); box.appendChild(el('p', 'mute', P.qr)); c.appendChild(box);
+    } catch (e) { console.error('qr', e); }
+  }
   return c;
+}
+
+// Minimal QR code encoder (byte mode, error correction level M, versions 1 to 15), returns an SVG string.
+function qrSvg(text) {
+  const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24], BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10];
+  const bytes = [...new TextEncoder().encode(text)];
+  const raw = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(raw(v) / 8) - ECC[v] * BLK[v];
+  let ver = 1;
+  while (4 + (ver < 10 ? 8 : 16) + bytes.length * 8 > dataCw(ver) * 8) if (++ver > 15) throw new Error('too long');
+  // bit stream
+  const bits = [], put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+  const cap = dataCw(ver) * 8;
+  put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+  for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  // Reed-Solomon
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const deg = ECC[ver], div = new Array(deg).fill(0); div[deg - 1] = 1;
+  for (let i = 0, root = 1; i < deg; i++) { for (let j = 0; j < deg; j++) { div[j] = mul(div[j], root); if (j + 1 < deg) div[j] ^= div[j + 1]; } root = mul(root, 2); }
+  const rem = d => { const r = new Array(deg).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => r[i] ^= mul(c, f)); }); return r; };
+  const nb = BLK[ver], rawCw = Math.floor(raw(ver) / 8), nShort = nb - rawCw % nb, shortLen = Math.floor(rawCw / nb);
+  const blocks = [];
+  for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k + shortLen - deg + (i < nShort ? 0 : 1)); k += d.length; const e = rem(d); if (i < nShort) d.push(0); blocks.push(d.concat(e)); }
+  const cw = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - deg || j >= nShort) cw.push(b[i]); });
+  // matrix
+  const size = ver * 4 + 17, M = [...Array(size)].map(() => new Array(size).fill(false)), F = [...Array(size)].map(() => new Array(size).fill(false));
+  const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); } });
+  if (ver > 1) {
+    const n = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2, pos = [6];
+    for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+    pos.forEach((y, i) => pos.forEach((x, j) => { if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+  }
+  const format = mask => {
+    const d = mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+    set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+    for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+    set(8, size - 8, true);
+  };
+  format(0);
+  if (ver >= 7) {
+    let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bit); set(c, a, bit); }
+  }
+  for (let right = size - 1, i = 0; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) {
+      const x = right - j, y = ((right + 1) & 2) === 0 ? size - 1 - v : v;
+      if (!F[y][x] && i < cw.length * 8) { M[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+    }
+  }
+  const MASKS = [(x, y) => (x + y) % 2, (x, y) => y % 2, (x, y) => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2,
+    (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const applyMask = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASKS[m](x, y) === 0) M[y][x] = !M[y][x]; };
+  const penalty = () => {
+    let p = 0, dark = 0;
+    const line = get => { let run = 1, s = 0; const seq = []; for (let i = 0; i < size; i++) { seq.push(get(i)); if (i && get(i) === get(i - 1)) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; }
+      const str = seq.map(b => b ? 1 : 0).join(''); for (const pat of ['10111010000', '00001011101']) { let k = str.indexOf(pat); while (k >= 0) { s += 40; k = str.indexOf(pat, k + 1); } } return s; };
+    for (let i = 0; i < size; i++) { p += line(x => M[i][x]); p += line(y => M[y][i]); }
+    for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    M.forEach(r => r.forEach(b => dark += b));
+    return p + (Math.ceil(Math.abs(dark * 20 - size * size * 10) / (size * size)) - 1) * 10;
+  };
+  let best = 0, bestP = Infinity;
+  for (let m = 0; m < 8; m++) { applyMask(m); format(m); const p = penalty(); if (p < bestP) { bestP = p; best = m; } applyMask(m); }
+  applyMask(best); format(best);
+  let path = '';
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (M[y][x]) path += `M${x + 4} ${y + 4}h1v1h-1z`;
+  const n = size + 8;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="IPS QR"><rect width="${n}" height="${n}" fill="#fff"/><path d="${path}" fill="#000"/></svg>`;
 }
 const $ = s => document.querySelector(s);
 const token = new URLSearchParams(location.search).get('t') || '';

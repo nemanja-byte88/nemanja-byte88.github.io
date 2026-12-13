@@ -21,7 +21,7 @@ def wr(path, text):
 
 SITE = 'https://nbdigitallabs.net'
 LANGS = ['sr', 'es', 'de', 'it']                         # English stays in the root
-PAGES = ['index.html', 'projects.html', 'work.html']
+PAGES = ['index.html', 'projects.html', 'work.html', 'privacy.html']
 LOCALE = {'sr': 'sr_RS', 'es': 'es_419', 'de': 'de_DE', 'it': 'it_IT'}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -65,7 +65,7 @@ def build(page, lang, T):
     def link(m):
         name = m.group(2)
         return m.group(1) + '/' + lang + ('/' if name == 'index' else '/' + name + '.html') + m.group(3)
-    s = re.sub(r'(["\'])(index|projects|work)\.html(["\'#?])', link, s)
+    s = re.sub(r'(["\'])(index|projects|work|privacy)\.html(["\'#?])', link, s)
 
     # own canonical address, translated title and meta tags
     s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % own, s, count=1)

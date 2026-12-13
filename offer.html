@@ -54,6 +54,43 @@ a.btn{text-decoration:none}
 .qr p{margin:0;font-size:14px}
 @media (max-width:560px){.qr{flex-direction:column;align-items:flex-start}}
 </style>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style id="nb-lux">
+/* luxury layer: same world as the site (Bodoni Moda + Hanken Grotesk, gold) */
+body{font:16px/1.6 "Hanken Grotesk",system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:780px;padding:28px 18px 64px}
+h1{font:500 34px/1.1 "Bodoni Moda",Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+h2{font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.16em}
+.card{border-radius:16px;padding:26px 28px}
+.badge{font-weight:600;letter-spacing:.02em}
+.price .big{font:500 38px/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.01em}
+.btn{border-radius:999px;padding:12px 22px;font-weight:600;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s}
+.pay .btn{border-radius:999px}
+.foot{letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+header{border-radius:16px;padding:18px 24px}
+@media (max-width:560px){h1{font-size:28px}.card{padding:20px}.price .big{font-size:30px}}
+
+:root{--ink:#17151f;--mute:#625d6c;--line:#e6e0d3;--bg:#f3f2ef;--card:#fff;--acc:#7a5c22;--accd:#5f4719;--bad:#a8412f;--warn:#7a5c22;--gold:#e8d6a8}
+header{background:#0b0a10;border:1px solid rgba(232,214,168,.45);box-shadow:0 10px 30px rgba(11,10,16,.18)}
+header .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.3);color:#f3ead6}
+header .btn.ghost:hover{border-color:rgba(232,214,168,.8);color:var(--gold)}
+.card{box-shadow:0 1px 2px rgba(23,21,31,.04)}
+h2{color:var(--acc)}
+ul.items li:before{color:var(--acc);font-weight:400}
+.badge.quoted{color:var(--acc);border-color:rgba(122,92,34,.5)}
+.badge.accepted{color:#2f6b3c;border-color:rgba(47,107,60,.45)}
+.save{color:#2f6b3c}
+.btn.yes{background:#12101c;color:#ecd9a6;border:1px solid #12101c}
+.btn.yes:hover{background:#26222f;color:#f6e9c6}
+.btn.ghost{background:#fff;border:1px solid #d8d1c1;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.no{background:#fff;border:1px solid rgba(168,65,47,.5);color:var(--bad)}
+textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+input[type=checkbox]{accent-color:#12101c}
+.msg.ok{background:#edf5ee;color:#24552f}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media print{body{background:#fff}header{box-shadow:none}}
+</style>
 </head>
 <body>
 <div class="wrap">

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provera sajta pre lansiranja | NB Digital Labs</title>
+<meta name="description" content="Besplatna provera sajta pre lansiranja u Srbiji: upišite adresu, deo proveravamo automatski, a za ostalo vas vodimo kroz 55 stavki: podaci o firmi, Zakon o zaštiti podataka o ličnosti, kolačići, forme, online prodaja, bezbednost i autorska prava.">
+<link rel="canonical" href="https://nbdigitallabs.net/tools/site-check/">
+<meta name="theme-color" content="#07060c">
+<meta property="og:type" content="website"><meta property="og:locale" content="sr_RS"><meta property="og:url" content="https://nbdigitallabs.net/tools/site-check/">
+<meta property="og:title" content="Provera sajta pre lansiranja | NB Digital Labs">
+<meta property="og:description" content="Upišite adresu sajta: proveravamo propise Srbije i bezbednost. Besplatno, bez naloga.">
+<meta property="og:image" content="https://nbdigitallabs.net/assets/og-card-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="site-check.css">
+<style>
+[hidden]{display:none!important}
+input[type=email],input[type=password],input.code{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--g),.3);background:rgba(10,9,16,.7);color:var(--ink);font:16px "Hanken Grotesk",sans-serif}
+input:focus{border-color:var(--gold);outline:none}
+.adm{margin-left:8px;min-height:38px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.adm.on{color:var(--gold);border-color:rgba(var(--g),.6)}
+.full{display:inline-block;margin-left:10px;vertical-align:middle;font:700 12px "Hanken Grotesk",sans-serif;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#f0dcab,#c9a467);color:#16121c}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:34px 0 28px}
+.lead{color:#d8d6e2;max-width:56ch;margin:0 0 20px;font-size:17px}
+.scanrow{display:flex;gap:10px}
+.scanrow input{flex:1}
+.scanrow button{flex:none}
+.manual{display:inline-block;margin-top:10px;background:none;border:0;min-height:0;padding:0;color:var(--gold);font-weight:500;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.status{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.status.err{border-color:rgba(224,112,90,.6);color:#f0b3a5}
+.status .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.status .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a467,#f0dcab);transition:width .6s}
+.found{margin-top:14px;padding:16px 18px;border-radius:16px;border:1px solid rgba(var(--g),.35);background:linear-gradient(160deg,rgba(var(--g),.07),var(--card) 60%)}
+.found b{font-size:17px}
+.found .meta{color:var(--mute);font-size:14px;margin-top:4px}
+.found .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.found .acts button{min-height:38px;padding:6px 14px;font-size:14px}
+.q{margin:18px 0 0}
+.q>span{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:7px 14px;font-size:14.5px;font-weight:500;color:#d8d6e2}
+.chip:before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:4px;border:1.5px solid rgba(var(--g),.55)}
+.chip[aria-pressed=true]{color:var(--gold)}
+.chip[aria-pressed=true]:before{background:linear-gradient(180deg,#f0dcab,#c9a467);border-color:transparent}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.grade{padding:24px;border-radius:22px;border:1px solid rgba(var(--g),.3);background:linear-gradient(170deg,rgba(var(--g),.08),var(--card) 55%)}
+.gtop{display:flex;align-items:center;gap:20px}
+.L{font:500 104px/.9 "Bodoni Moda",serif;color:var(--gold);min-width:84px;text-align:center}
+.gtop b{display:block;font-size:21px}
+.gtop span{color:var(--mute);font-size:14.5px}
+.meter{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a467,#f0dcab);transition:width .4s}
+.gfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.split{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
+.split button{min-height:34px;padding:4px 12px;font-size:13.5px;font-weight:600;color:var(--mute);border-color:var(--line)}
+.split button:hover{border-color:rgba(var(--g),.6)}
+.split .p{color:var(--gold);border-color:rgba(var(--g),.45)}.split .f{color:#f0b3a5;border-color:rgba(224,112,90,.5)}.split .w{color:#f2cf8f;border-color:rgba(240,190,100,.4)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 48% 34% at 24% 20%,rgba(7,6,12,.72),rgba(7,6,12,.35) 55%,transparent 80%),linear-gradient(rgba(7,6,12,.35),rgba(7,6,12,.6)),url(bg.webp) center/cover no-repeat}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.rtabs button{min-height:36px;padding:5px 13px;font-size:14px}
+.rtabs b{font-weight:700;margin-left:4px;opacity:.75}
+.exp{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.exp button{min-height:38px;padding:6px 13px;font-size:14px}
+.grp h4{font:500 19px "Bodoni Moda",serif;margin:18px 0 2px;color:var(--ink)}
+.res li .dot{margin-top:7px}
+.res li>span:nth-child(2){flex:1}
+.inq{margin-top:22px;padding:20px;border-radius:18px;border:1px solid rgba(var(--g),.35);background:linear-gradient(160deg,rgba(var(--g),.08),rgba(10,9,16,.85) 60%)}
+.inq h3{margin-top:0}
+.inq p{color:var(--mute);font-size:14.5px;margin:4px 0 12px}
+.inq label.c{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14.5px;cursor:pointer}
+.inq label.c input{margin-top:3px;accent-color:#c9a467}
+.inq .pk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.inq .pk label{display:block;padding:12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:14px}
+.inq .pk label:has(input:checked){border-color:var(--gold);background:rgba(var(--g),.1)}
+.inq .pk b{display:block;font-size:15px;margin-bottom:2px}
+.inq .pk input{accent-color:#c9a467;margin-right:6px}
+.inq .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.inq textarea{width:100%;min-height:70px;margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--g),.3);background:rgba(10,9,16,.7);color:var(--ink);font:15px "Hanken Grotesk",sans-serif}
+.inq .ok{color:var(--gold);font-weight:600}
+.inq .err{color:#f0b3a5;font-size:14px}
+.inq small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.ph{display:none}
+.grade>button{width:100%;margin-top:16px}
+.tabs{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.tabs div{display:flex;gap:6px}
+.tabs small{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{text-align:left;display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 14px;align-items:center;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);min-height:112px;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:rgba(var(--g),.55);transform:translateY(-2px)}
+.rw{width:60px;height:60px;grid-row:span 2;position:relative}.rw .ring{position:absolute;inset:0}
+.rw s{position:absolute;inset:0;display:grid;place-content:center;text-decoration:none;font-size:13px;font-weight:700;color:#f3ead6}
+.tile b{font-size:16.5px;line-height:1.25}
+.tile small{font-size:14px;color:var(--mute)}
+.tile small.w{color:#f0b3a5}.tile small.ok{color:var(--gold)}
+.tile.off{opacity:.45}
+.au{margin-top:8px;font-size:14px;line-height:1.45;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#d8d6e2}
+.au b{font-weight:700;margin-right:4px}
+.au.pass{border-color:rgba(var(--g),.45)}.au.pass b{color:var(--gold)}
+.au.fail{border-color:rgba(224,112,90,.55)}.au.fail b{color:#f0b3a5}
+.au.warn{border-color:rgba(240,190,100,.45)}.au.warn b{color:#f2cf8f}
+.au.info b{color:#c9c4ff}
+.own{margin-top:8px;font-size:13px;color:var(--mute)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15)}
+.dot.pass{background:#d9bd83}.dot.fail{background:#e0705a}.dot.warn{background:#f2cf8f}.dot.info{background:#a9a2f0}
+.fsec{margin-bottom:26px}
+.fsec h3{display:flex;justify-content:space-between;gap:10px;font:500 22px/1.2 "Bodoni Moda",serif;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid rgba(var(--g),.3)}
+.fsec h3 span{font:600 14px "Hanken Grotesk",sans-serif;color:var(--gold)}
+.fr{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.fr label{flex:1;font-weight:600;font-size:15.5px;cursor:pointer}
+.fr.y label{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(var(--g),.5)}
+.fr.na{opacity:.45}.fr.na label{text-decoration:none}
+.mini{min-height:34px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--mute)}
+.mini[aria-pressed=true]{color:var(--gold)}
+.fd{display:none;padding:0 2px 12px 40px;color:var(--mute);font-size:14.5px;max-width:72ch}
+.fd.on{display:block}
+.dim{position:fixed;inset:0;background:rgba(4,3,8,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.dim.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:#0d0b14;border-left:1px solid rgba(var(--g),.25);transform:translateX(100%);transition:transform .3s;z-index:21;display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dh{padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.dh .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.x{min-height:40px;width:40px;padding:0}
+.dh h2{margin:8px 0 4px}
+.dh p{margin:0;color:var(--mute);font-size:15px}
+.dh .meter{margin:14px 0 0;height:6px}
+.db{overflow:auto;padding:8px 22px 24px;flex:1}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.it h4{margin:0;font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.it .why{min-height:0;padding:0;border:0;color:var(--gold);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-top:6px;background:none}
+.it .ex{display:none;margin:8px 0 0;color:var(--mute);font-size:15px}
+.it.open .ex{display:block}
+.ans{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ans button{min-height:40px;padding:6px 14px;font-size:14px}
+.ans button.on{background:rgba(var(--g),.16);border-color:var(--gold);color:var(--gold)}
+.ans button.on.n{background:rgba(224,112,90,.12);border-color:rgba(224,112,90,.7);color:#f0b3a5}
+.it.na h4{opacity:.55}
+.auto{font-size:13px;color:var(--mute);margin-top:8px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));z-index:22;padding:26px;border-radius:22px;border:1px solid rgba(var(--g),.35);background:#0d0b14;display:none}
+.modal.on{display:block}
+.modal h2{margin:0 0 6px}
+.modal p{color:var(--mute);font-size:14.5px;margin:0 0 16px}
+.modal label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 6px}
+.modal .err{color:#f0b3a5;font-size:14px;min-height:20px;margin:10px 0 0}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.res .sum{display:flex;gap:22px;align-items:center;margin:10px 0 18px}
+.res .L{font-size:88px}
+.res ul{list-style:none;margin:0 0 20px;padding:0}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.res li a{color:var(--gold);font-size:14px;white-space:nowrap;cursor:pointer;text-decoration:underline}
+.res li small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.res .acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.res h3{font:500 20px "Bodoni Moda",serif;margin:22px 0 8px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;color:#d8d6e2}
+.kv span:nth-child(odd){color:var(--mute)}
+.hist li{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:#e8d6a8;color:#16121c;font-weight:600;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.ctaw{margin-top:30px}
+@media print{body:before{display:none}.ph{display:block;font:600 14px sans-serif;margin-bottom:6px}.inq,.rtabs,.exp{display:none!important}body>*:not(.dr){display:none!important}.dr{position:static;transform:none;width:auto;border:0;background:#fff;color:#000}.db{overflow:visible}.df,.x,.acts,.res .cta{display:none!important}.res li,.res span,.kv span{color:#000!important}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.htop .hlogo{order:1}.htop .adm{order:2;margin-left:auto}.htop .snav{order:3}}
+.foot nav{display:flex;gap:16px}.foot nav a{color:var(--mute)}.foot nav a:hover{color:var(--gold)}
+@media(max-width:560px){.inq .pk,.inq .f2{grid-template-columns:1fr}.tiles{grid-template-columns:minmax(0,1fr)}.L{font-size:84px}.fd{padding-left:2px}.scanrow{flex-direction:column}.adm{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="htop"><a class="hlogo" href="/sr/"><img src="/assets/logo-main.webp" width="1200" height="233" alt="NB Digital Labs"></a><nav class="snav"><a href="/sr/">Početna</a><a class="on" href="/sr/projects.html#sec">Projekti</a><a href="/sr/work.html">Radite sa mnom</a></nav><button class="adm" id="adm">Prijava</button></header>
+
+<div class="hero">
+ <div>
+  <h1>Provera sajta <em>pre lansiranja</em><span class="full" id="fullB" hidden>PUNA VERZIJA</span></h1>
+  <p class="lead">Da li je vaš sajt spreman po propisima Srbije i bezbedan? Upišite adresu: deo proveravamo sami, za ostalo vas vodimo korak po korak. Besplatno, bez naloga.</p>
+  <div class="scanrow"><input type="text" id="site" placeholder="Adresa sajta, npr. moj-restoran.rs" autocomplete="off" inputmode="url"><button class="pri" id="scanB">Skeniraj sajt</button></div>
+  <button class="manual" id="manual">Sajt još nije objavljen? Prođite proveru ručno →</button>
+  <div class="status" id="status" hidden></div>
+  <div class="found" id="found" hidden></div>
+  <div class="q"><span id="qT">Šta vaš sajt ima? Ostalo preskačemo.</span><div class="chips" id="chips"></div></div>
+  <div class="go"><button id="start">Počni proveru →</button><button id="fast">Brzi režim: ceo spisak</button></div>
+ </div>
+ <div class="grade">
+  <div class="gtop"><div class="L" id="L">–</div><div><b id="gt"></b><span id="gs"></span></div></div>
+  <div class="meter"><i id="gm"></i></div>
+  <div class="gfoot"><span id="gall"></span><span>Ocena se računa od obaveznih stavki</span></div>
+  <div class="split" id="split" hidden></div>
+  <button id="resB">Pogledaj rezultat i šta fali</button>
+ </div>
+</div>
+
+<div class="tabs" role="tablist"><div><button role="tab" id="tA" aria-pressed="true">Po oblastima</button><button role="tab" id="tF" aria-pressed="false">Ceo spisak</button></div><small id="hint">Kliknite na oblast da je otvorite</small></div>
+<div id="tiles" class="tiles"></div>
+<div id="full" hidden></div>
+
+<div class="cta ctaw"><div><h2 id="ctaT">Želite da to sredimo umesto vas?</h2><p>Pravni tekstovi, baner za kolačiće, bezbednost i praćenje da sajt radi.</p></div><a class="btn" href="/sr/work.html">Pošaljite upit →</a></div>
+<footer class="foot"><span>Ovo nije pravni savet. Automatska provera čita samo javne stranice sajta: adresu šaljemo našem serveru u EU samo radi provere. Vaši odgovori ostaju na ovom uređaju.</span><nav><a href="/sr/projects.html#sec">Svi alati</a><a href="/sr/privacy.html">Privatnost</a></nav><span>© 2026 NB Digital Labs</span></footer>
+</div>
+
+<div class="dim" id="dim"></div>
+<aside class="dr" id="dr" aria-hidden="true"><div class="dh" id="dh"></div><div class="db" id="db"></div><div class="df" id="df"></div></aside>
+<div class="modal" id="lm" role="dialog" aria-modal="true" aria-labelledby="lmT">
+ <div id="lm1"><h2 id="lmT">Prijava</h2><p>Za administratore NB Digital Labs. Posetiocima prijava nije potrebna.</p>
+  <label for="em">Email</label><input type="email" id="em" autocomplete="username">
+  <label for="pw">Lozinka</label><input type="password" id="pw" autocomplete="current-password">
+  <div class="err" id="lmE"></div><div class="row"><button id="lmC">Otkaži</button><button class="pri" id="lmGo">Dalje</button></div></div>
+ <div id="lm2" hidden><h2>Kod za potvrdu</h2><p>Unesite 6 cifara iz Google Authenticator-a (isti kao za NB Office).</p>
+  <input class="code" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <div class="err" id="lmE2"></div><div class="row"><button id="lmC2">Otkaži</button><button class="pri" id="lmOk">Potvrdi</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+var SB_URL="https://ahroezfpigjqmabknevz.supabase.co",SB_KEY="sb_publishable_k6wUG7f9Oq40rBDptJt0mA_mIzwGdrC",FN=SB_URL+"/functions/v1/scan-site";
+var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+var $=function(i){return document.getElementById(i)},K="nb-site-check:v2";
+var st={site:"",has:{forms:true},a:{},view:"areas",scan:null};
+try{var s0=JSON.parse(localStorage.getItem(K));if(s0)st=Object.assign(st,s0)}catch(e){}
+var admin=false,MFA=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){$("toast").classList.remove("on")},2400)}
+var Q=[["forms","Formu ili rezervacije"],["sell","Online prodaju"],["food","Meni / hranu"],["bot","Chatbot"],["eu","Posetioce iz EU"]];
+var NEED={e1:"sell",e2:"sell",e3:"sell",e4:"sell",e6:"sell",e5:"food",v1:"forms",v2:"forms",v3:"forms",v4:"forms",v7:"forms",v5:"bot",v6:"bot",z8:"eu"};
+var ALL=[];S.forEach(function(s,si){s.i.forEach(function(x){ALL.push({id:x[0],o:x[1]==="o",t:x[2],d:x[3],law:x[4],si:si})})});
+function autoR(x){return st.scan&&st.scan.r?st.scan.r[x.id]:null}
+function skip(x){var n=NEED[x.id];return n&&!st.has[n]}
+function ans(x){if(skip(x))return"na";if(st.a[x.id])return st.a[x.id];var r=autoR(x);return r?(r.s==="pass"?"y":r.s==="fail"?"n":""):""}
+function stat(list){var y=0,na=0,mo=0,my=0;list.forEach(function(x){var a=ans(x);if(a==="na"){na++;return}if(a==="y")y++;if(x.o){mo++;if(a==="y")my++}});return{y:y,tot:list.length-na,mo:mo,my:my,left:mo-my}}
+function areaItems(si){return ALL.filter(function(x){return x.si===si}).sort(function(a,b){return a.o===b.o?0:a.o?-1:1})}
+function grade(t){if(!t.mo)return"–";var r=t.my/t.mo;return r===1?"A":r>=.85?"B":r>=.65?"C":r>=.4?"D":"F"}
+var GT={A:"Spremno za lansiranje",B:"Skoro spremno",C:"Ima posla",D:"Nije spremno",F:"Nije spremno","–":"Još niste počeli"};
+var SL={pass:"✓ Prošlo",fail:"✗ Ne valja",warn:"! Proverite",info:"i Za znanje"};
+function auLine(x){var r=autoR(x);if(r)return'<div class="au '+r.s+'"><b>Automatski: '+SL[r.s]+'</b>'+esc(r.n)+'</div>';return st.scan?'<div class="own">Ovo spolja ne može da se proveri: odgovara vlasnik sajta.</div>':""}
+function fmtDate(iso){var d=new Date(iso);return d.toLocaleDateString("sr-Latn")+" "+d.toLocaleTimeString("sr-Latn",{hour:"2-digit",minute:"2-digit"})}
+
+function renderTop(){var t=stat(ALL),L=grade(t),any=Object.keys(st.a).length>0||!!st.scan;
+ $("L").textContent=any?L:"–";$("gt").textContent=any?GT[L]:GT["–"];
+ $("gs").textContent=t.my+" od "+t.mo+" obaveznih urađeno";$("gm").style.width=(t.mo?t.my/t.mo*100:0)+"%";
+ $("gall").textContent="Ukupno "+t.y+" od "+t.tot;
+ $("ctaT").textContent=t.left?"Fali "+t.left+" obaveznih stavki. Da to sredimo umesto vas?":"Želite da to sredimo umesto vas?";
+ $("start").textContent=any?"Nastavi proveru →":"Počni proveru →";if(document.activeElement!==$("site"))$("site").value=st.site||"";
+ $("qT").textContent=st.scan?"Prepoznali smo da sajt ima ovo. Ispravite ako nije tačno:":"Šta vaš sajt ima? Ostalo preskačemo.";
+ $("chips").innerHTML=Q.map(function(q){return '<button class="chip" data-q="'+q[0]+'" aria-pressed="'+!!st.has[q[0]]+'">'+q[1]+'</button>'}).join("");
+ if(st.scan){var rs=Object.keys(st.scan.r).map(function(k){return st.scan.r[k].s}),c=function(s){return rs.filter(function(v){return v===s}).length};
+  var n=counts();$("split").hidden=false;$("split").innerHTML='<button class="p" data-tab="pass">✓ Prošlo: '+n.pass+'</button><button class="f" data-tab="fail">✗ Ne valja: '+n.fail+'</button><button class="w" data-tab="warn">! Za proveru: '+n.warn+'</button><button data-tab="own">Odgovara vlasnik: '+n.own+'</button>';
+  $("found").hidden=false;$("found").innerHTML='<b>'+esc(st.scan.title||st.scan.host)+'</b><div class="meta">'+esc(st.scan.type)+' · '+esc(st.scan.host)+' · pregledano stranica: '+st.scan.pages.length+' · '+fmtDate(st.scan.at)+(st.scan.deep?' · puna provera':'')+'</div><div class="acts"><button id="rescan">Skeniraj ponovo</button><button id="clear">Novi sajt</button></div>'}
+ else{$("split").hidden=true;$("found").hidden=true}}
+function renderTiles(){$("tiles").innerHTML=S.map(function(s,si){var it=areaItems(si),t=stat(it),off=!t.tot;
+ var sub=off?'<small>Ne odnosi se na vaš sajt</small>':t.left?'<small class="w">Obaveznih ostalo: '+t.left+'</small>':t.y===t.tot?'<small class="ok">Sve urađeno ✓</small>':'<small class="ok">Obavezno urađeno ✓</small>';
+ return '<button class="tile'+(off?' off':'')+'" data-o="'+si+'"><span class="rw"><span class="ring" style="--p:'+(t.tot?t.y/t.tot*100:0)+'%"></span><s>'+(off?'–':t.y+'/'+t.tot)+'</s></span><b>'+esc(s.t)+'</b>'+sub+'</button>'}).join("")}
+function renderFull(){$("full").innerHTML=S.map(function(s,si){var it=areaItems(si),t=stat(it);return '<div class="fsec"><h3>'+esc(s.t)+'<span>'+t.y+' / '+t.tot+'</span></h3>'+it.map(function(x){var a=ans(x),au=skip(x),r=autoR(x);
+ return '<div class="fr '+a+'" id="fr-'+x.id+'"><input class="box" type="checkbox" id="fc-'+x.id+'"'+(a==="y"?" checked":"")+(a==="na"?" disabled":"")+'><span class="dot '+(r?r.s:"")+'" title="'+(r?esc(SL[r.s]):"Proverava vlasnik")+'"></span><label for="fc-'+x.id+'">'+esc(x.t)+'</label><span class="tag '+(x.o?"o":"p")+'">'+(x.o?"Obavezno":"Preporuka")+'</span>'+
+ (au?'':'<button class="mini" data-na="'+x.id+'" aria-pressed="'+(a==="na")+'" title="Ne odnosi se">N/A</button>')+'<button class="mini" data-fd="'+x.id+'" aria-label="Objašnjenje">?</button></div><div class="fd" id="fd-'+x.id+'">'+esc(x.d)+(x.law?'<span class="law">'+esc(x.law)+'</span>':'')+auLine(x)+'</div>'}).join("")+'</div>'}).join("")}
+function renderView(){var f=st.view==="full";$("tiles").hidden=f;$("full").hidden=!f;$("tA").setAttribute("aria-pressed",String(!f));$("tF").setAttribute("aria-pressed",String(f));
+ $("hint").textContent=f?"Tačka u boji = automatska provera · N/A ako se ne odnosi · ? za objašnjenje":"Kliknite na oblast da je otvorite";if(f)renderFull();else renderTiles()}
+function all(){renderTop();renderView()}
+
+var STEPS=["Učitavam početnu stranu…","Tražim politiku privatnosti i podatke o firmi…","Proveravam kolačiće i skripte trećih strana…","Proveravam bezbednost i zaglavlja…","Proveravam telefon, brzinu i SEO…","Završavam…"];
+async function token(){if(!sb||!admin)return null;var r=await sb.auth.getSession();return r.data.session?r.data.session.access_token:null}
+async function doScan(){var u=$("site").value.trim();if(!u){$("site").focus();toast("Upišite adresu sajta");return}
+ st.site=u;save();var box=$("status");box.hidden=false;box.className="status";$("scanB").disabled=true;
+ var i=0;box.innerHTML='<span id="stx">'+STEPS[0]+'</span><div class="bar"><i id="sbar" style="width:6%"></i></div>';
+ var tm=setInterval(function(){i=Math.min(i+1,STEPS.length-1);$("stx").textContent=STEPS[i];$("sbar").style.width=Math.min(92,8+i*17)+"%"},admin?4000:2200);
+ try{var tk=await token(),h={"content-type":"application/json",apikey:SB_KEY};if(tk)h.authorization="Bearer "+tk;
+  var res=await fetch(FN,{method:"POST",headers:h,body:JSON.stringify({url:u})}),d=await res.json();clearInterval(tm);
+  if(!d.ok){var hostIn=u.replace(/^https?:\/\//i,"").split("/")[0].replace(/^www\./,"").toLowerCase();
+   if(st.scan&&st.scan.host.replace(/^www\./,"")!==hostIn){st.scan=null;st.a={};st.has={forms:true};save();all()}   // old results were for another site
+   box.className="status err";box.innerHTML=(d.error==="limit"?"Dostigli ste limit od 8 provera na sat. Pokušajte malo kasnije.":d.error==="busy"?"Alat je trenutno preopterećen. Pokušajte kasnije.":d.error==="url"?"Adresa nije ispravna. Primer: moj-restoran.rs":
+    d.error==="timeout"?"<b>Server ovog sajta ne pušta automatske provere.</b> Sajt radi za posetioce, ali njegov hosting blokira zahteve iz stranih data centara, pa naš skener ne može da ga pročita.":
+    d.error==="blocked"?"<b>Sajt je odbio automatsku proveru</b> (zaštita od botova, kod "+d.status+").":"Sajt nije dostupan. Ako još nije objavljen, proverite adresu.")+
+    (d.error==="limit"||d.error==="busy"?"":' <button class="manual" id="manual2">Prođite proveru ručno →</button>');return}
+  var keepA={};Object.keys(st.a).forEach(function(k){if(!(k in d.r))keepA[k]=st.a[k]});
+  st.scan={r:d.r,has:d.has,title:d.title,type:d.type,host:d.host,url:d.url,at:d.at,pages:d.pages,deep:d.deep,headers:d.headers,broken:d.broken,ssl:d.ssl,domain:d.domain,thirdParty:d.thirdParty};
+  st.has=Object.assign({},d.has);st.a=keepA;st.site=d.host;save();box.hidden=true;all();toast("Gotovo: automatski provereno "+Object.keys(d.r).length+" stavki");
+ }catch(e){clearInterval(tm);box.className="status err";box.textContent="Provera nije uspela (mreža). Pokušajte ponovo."}
+ finally{$("scanB").disabled=false}}
+
+var cur=-1;
+function item(x){var a=ans(x),au=skip(x);return '<div class="it '+a+'" id="it-'+x.id+'"><h4>'+esc(x.t)+' <span class="tag '+(x.o?"o":"p")+'">'+(x.o?"Obavezno":"Preporuka")+'</span></h4>'+(au?"":auLine(x))+
+ '<button class="why" data-why="'+x.id+'">Šta ovo znači?</button><div class="ex">'+esc(x.d)+(x.law?'<span class="law">'+esc(x.law)+'</span>':'')+'</div>'+
+ (au?'<div class="auto">Preskočeno: prema odgovorima gore, ne odnosi se na vaš sajt.</div>':'<div class="ans"><button data-a="y" data-i="'+x.id+'" class="'+(a==="y"?"on":"")+'">✓ Urađeno</button><button data-a="n" data-i="'+x.id+'" class="n '+(a==="n"?"on":"")+'">Nije još</button><button data-a="na" data-i="'+x.id+'" class="'+(a==="na"?"on":"")+'">Ne odnosi se</button></div>')+'</div>'}
+function areaHead(){var it=areaItems(cur),t=stat(it);return '<div class="row1"><span>Oblast '+(cur+1)+' od '+S.length+' · '+t.y+' / '+t.tot+' urađeno</span><button class="x" id="x" aria-label="Zatvori">✕</button></div><h2>'+esc(S[cur].t)+'</h2><p>'+esc(S[cur].p)+'</p><div class="meter"><i style="width:'+(t.tot?t.y/t.tot*100:0)+'%"></i></div>'}
+function openArea(i){cur=i;var it=areaItems(i);it=it.filter(function(x){return !skip(x)}).concat(it.filter(skip));
+ $("dh").innerHTML=areaHead();$("db").innerHTML=it.map(item).join("");
+ $("df").innerHTML='<button id="pv"'+(i?'':' disabled')+'>← Prethodna</button><button class="pri" id="nx">'+(i===S.length-1?"Pogledaj rezultat →":"Sledeća oblast →")+'</button>';show()}
+var TABS=[["all","Sve"],["fail","Ne valja"],["warn","Za proveru"],["pass","Prošlo"],["own","Odgovara vlasnik"]],rtab="all";
+var KL={pass:"✓",fail:"✗",warn:"!",own:"?"};
+function kind(x){var a=ans(x),r=autoR(x);if(a==="na")return"na";if(r&&!st.a[x.id])return r.s==="info"?"warn":r.s;if(a==="y")return"pass";if(a==="n")return"fail";return"own"}
+function counts(){var n={pass:0,fail:0,warn:0,own:0};ALL.forEach(function(x){var k=kind(x);if(n[k]!==undefined)n[k]++});return n}
+function inTab(x,t){var k=kind(x);return k!=="na"&&(t==="all"||k===t)}
+function openResult(t){if(t)rtab=t;cur=-1;var tt=stat(ALL),L=grade(tt),sc=st.scan,n=counts(),list=ALL.filter(function(x){return inTab(x,rtab)});
+ var body=S.map(function(s,si){var it=list.filter(function(x){return x.si===si});if(!it.length)return"";
+  return '<div class="grp"><h4>'+esc(s.t)+'</h4><ul>'+it.map(function(x){var r=autoR(x),k=kind(x);return '<li><span class="dot '+(k==="own"?"":k)+'"></span><span>'+esc(x.t)+(x.o?' <span class="tag o">Obavezno</span>':'')+'<small>'+esc(r&&!st.a[x.id]?r.n:k==="own"?"Odgovara vlasnik sajta.":k==="pass"?"Označeno kao urađeno.":"Označeno: nije još.")+'</small></span><a data-jump="'+x.si+'">Otvori</a></li>'}).join("")+'</ul></div>'}).join("")||'<p style="color:var(--mute)">Nema stavki u ovoj grupi.</p>';
+ var extra="";
+ if(sc&&sc.deep&&rtab==="all"){extra+='<h3>Puna provera</h3><div class="kv"><span>Pregledane stranice</span><span>'+sc.pages.map(esc).join(", ")+'</span>'+
+  (sc.headers?'<span>Zaglavlja</span><span>Ocena '+esc(sc.headers.grade)+' ('+sc.headers.score+'/100)</span>':'')+
+  '<span>SSL ističe</span><span>'+(sc.ssl?fmtDate(sc.ssl):"nepoznato")+'</span><span>Domen ističe</span><span>'+(sc.domain?fmtDate(sc.domain):"nepoznato")+'</span>'+
+  '<span>Treće strane</span><span>'+(sc.thirdParty&&sc.thirdParty.length?sc.thirdParty.map(esc).join(", "):"nema")+'</span>'+
+  '<span>Linkovi koji ne rade</span><span>'+(sc.broken&&sc.broken.length?sc.broken.map(esc).join(", "):"nema")+'</span></div>';
+  if(sc.headers){var bad=sc.headers.checks.filter(function(c){return !c.ok});if(bad.length)extra+='<h3>Šta popraviti u zaglavljima</h3><ul>'+bad.map(function(c){return '<li><span>'+esc(c.label)+'<small>'+esc(c.advice)+'</small></span></li>'}).join("")+'</ul>'}}
+ $("dh").innerHTML='<div class="ph">NB Digital Labs · Provera sajta pre lansiranja · nbdigitallabs.net</div><div class="row1"><span>Rezultat'+(st.site?' · '+esc(st.site):'')+'</span><button class="x" id="x" aria-label="Zatvori">✕</button></div>';
+ $("db").innerHTML='<div class="res"><div class="sum"><div class="L">'+L+'</div><div><b style="font-size:20px">'+GT[L]+'</b><br><span style="color:var(--mute)">'+tt.my+' od '+tt.mo+' obaveznih · ukupno '+tt.y+' od '+tt.tot+'</span></div></div>'+
+  '<div class="rtabs" role="tablist">'+TABS.map(function(b){return '<button data-tab="'+b[0]+'" aria-pressed="'+(rtab===b[0])+'">'+b[1]+(b[0]==="all"?"":'<b>'+n[b[0]]+'</b>')+'</button>'}).join("")+'</div>'+
+  '<div class="exp"><button id="print">PDF</button><button id="mail">Email</button><button id="wa">WhatsApp</button><button id="tg">Telegram</button>'+(navigator.share?'<button id="share">Podeli…</button>':'')+'<button id="copy">Kopiraj</button>'+(admin?'<button id="hist">Istorija</button>':'')+'</div>'+
+  body+extra+inqHtml()+'</div>';
+ $("df").innerHTML='<button id="pv">← Nazad na oblasti</button><span></span>';show()}
+function inqHtml(){var bad=ALL.filter(function(x){var k=kind(x);return k==="fail"||k==="warn"});if(!bad.length)return"";
+ return '<div class="inq" id="inq"><h3>Da to sredimo umesto vas?</h3><p>Već smo označili šta ne valja. Skinite oznaku sa onoga što ne želite, pa pošaljite upit. Odgovaramo emailom sa ponudom.</p>'+
+ '<div id="inqL">'+bad.map(function(x){return '<label class="c"><input type="checkbox" value="'+x.id+'"'+(kind(x)==="fail"?" checked":"")+'><span>'+esc(x.t)+' <small style="display:inline;margin:0">'+(kind(x)==="fail"?"ne valja":"za proveru")+'</small></span></label>'}).join("")+'</div>'+
+ '<div class="pk"><label><input type="radio" name="pk" value="Jednokratno sređivanje" checked><b>Jednokratno sređivanje</b>Popravimo označeno i predamo vam izveštaj.</label><label><input type="radio" name="pk" value="Sređivanje + mesečno praćenje"><b>Sređivanje + praćenje</b>Plus mesečna provera, praćenje SSL-a i domena, poruka kad nešto pukne.</label></div>'+
+ '<div class="f2"><input type="text" id="iqN" placeholder="Ime i prezime" autocomplete="name"><input type="email" id="iqE" placeholder="Email" autocomplete="email"></div>'+
+ '<textarea id="iqM" placeholder="Napomena (nije obavezno)"></textarea>'+
+ '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="pri" id="iqGo">Pošalji upit</button><span id="iqS"></span></div>'+
+ '<small>Vaše ime i email koristimo samo za ovu ponudu. <a href="/sr/privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Privatnost</a></small></div>'}
+async function sendInq(){var ids=[].slice.call(document.querySelectorAll("#inqL input:checked")).map(function(i){return i.value}),name=$("iqN").value.trim(),email=$("iqE").value.trim(),pk=(document.querySelector("input[name=pk]:checked")||{}).value,S2=$("iqS");
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){S2.className="err";S2.textContent="Upišite ime i ispravan email.";return}
+ if(!ids.length){S2.className="err";S2.textContent="Označite bar jednu stavku.";return}
+ var tt=stat(ALL),items=ALL.filter(function(x){return ids.indexOf(x.id)>=0});
+ var msg="Upit iz alata Provera sajta pre lansiranja\nSajt: "+(st.site||"-")+"\nOcena: "+grade(tt)+" ("+tt.my+"/"+tt.mo+" obaveznih)\nPaket: "+pk+"\n\nStavke za sređivanje ("+items.length+"):\n"+items.map(function(x){var r=autoR(x);return "- "+x.t+(r?" ("+r.n+")":"")}).join("\n")+($("iqM").value.trim()?"\n\nNapomena: "+$("iqM").value.trim():"");
+ S2.className="";S2.textContent="Šaljem…";$("iqGo").disabled=true;
+ try{var r=await fetch("https://ahroezfpigjqmabknevz.supabase.co/functions/v1/submit-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,email:email,company:st.site||"",budget:"Not sure yet",timeline:"Flexible timeline",message:msg.slice(0,3900),services:["Provera sajta pre lansiranja"],features:[],language:"sr"})});
+  if(!r.ok)throw new Error(r.status);$("inq").innerHTML='<h3>Hvala!</h3><p class="ok">Upit je poslat. Javljamo se emailom sa ponudom, obično istog ili sledećeg radnog dana.</p>'}
+ catch(e){$("iqGo").disabled=false;S2.className="err";S2.innerHTML='Slanje nije uspelo. <a style="color:var(--gold)" href="mailto:hello@nbdigitallabs.net?subject='+encodeURIComponent("Upit: provera sajta "+(st.site||""))+'&body='+encodeURIComponent(msg)+'">Pošaljite ga emailom</a>.'}}
+var inHist=false;
+async function openHistory(){inHist=true;$("db").innerHTML='<p style="color:var(--mute)">Učitavam…</p>';
+ var tk=await token();if(!tk){$("db").innerHTML="<p>Prijava je istekla. Prijavite se ponovo.</p>";return}
+ var d=await (await fetch(FN,{method:"POST",headers:{"content-type":"application/json",apikey:SB_KEY,authorization:"Bearer "+tk},body:JSON.stringify({history:true})})).json();
+ window._hist=d.scans||[];
+ $("dh").innerHTML='<div class="row1"><span>Istorija skeniranja</span><button class="x" id="x" aria-label="Zatvori">✕</button></div>';
+ $("db").innerHTML='<div class="res"><ul class="hist">'+(window._hist.length?window._hist.map(function(s,i){return '<li data-h="'+i+'"><span>'+esc(s.title||s.host)+'<small>'+esc(s.host)+' · '+esc(s.type)+' · '+fmtDate(s.at)+'</small></span><a>✓ '+s.auto_pass+' · ✗ '+s.auto_fail+'</a></li>'}).join(""):'<li>Još nema sačuvanih skeniranja.</li>')+'</ul></div>';
+ $("df").innerHTML='<button id="pv">← Nazad</button><span></span>'}
+function show(){$("db").scrollTop=0;$("dr").classList.add("on");$("dim").classList.add("on");$("dr").setAttribute("aria-hidden","false")}
+function hide(){inHist=false;$("dr").classList.remove("on");$("lm").classList.remove("on");$("dim").classList.remove("on");$("dr").setAttribute("aria-hidden","true");all()}
+function report(t){t=t||rtab;var tt=stat(ALL),tl=TABS.filter(function(b){return b[0]===t})[0][1];
+ var L=["Provera sajta pre lansiranja"+(st.site?": "+st.site:""),"Ocena "+grade(tt)+" · obavezno "+tt.my+"/"+tt.mo+" · ukupno "+tt.y+"/"+tt.tot+(t==="all"?"":" · prikaz: "+tl),""];
+ S.forEach(function(s,si){var it=areaItems(si).filter(function(x){return inTab(x,t)});if(!it.length)return;L.push(s.t.toUpperCase());it.forEach(function(x){var r=autoR(x),k=kind(x);L.push(KL[k]+" "+x.t+(x.o?" (obavezno)":"")+(r&&!st.a[x.id]?" — "+r.n:""))});L.push("")});
+ L.push("Proverite svoj sajt besplatno: https://nbdigitallabs.net/tools/site-check/");return L.join("\n")}
+function shortRep(){var r=report();return r.length>1800?r.slice(0,1700)+"\n…\nCeo izveštaj: https://nbdigitallabs.net/tools/site-check/":r}
+function setAdmin(on){admin=on;$("adm").textContent=on?"Admin · Odjava":"Prijava";$("adm").classList.toggle("on",on);$("fullB").hidden=!on}
+async function checkAdmin(){if(!sb)return;var s=await sb.auth.getSession();if(!s.data.session){setAdmin(false);return}
+ var a=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(!a.data||a.data.currentLevel!=="aal2"){setAdmin(false);return}
+ var r=await sb.rpc("is_admin");setAdmin(!r.error&&r.data===true)}
+function openLogin(){$("lm1").hidden=false;$("lm2").hidden=true;$("lmE").textContent="";$("lm").classList.add("on");$("dim").classList.add("on");$("em").focus()}
+async function loginStep1(){$("lmE").textContent="";if(!sb){$("lmE").textContent="Prijava trenutno nije dostupna.";return}
+ var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});$("pw").value="";
+ if(r.error){$("lmE").textContent="Pogrešan email ili lozinka.";return}
+ var f=await sb.auth.mfa.listFactors(),tot=(f.data&&f.data.totp||[]).filter(function(x){return x.status==="verified"})[0];
+ if(!tot){await sb.auth.signOut();$("lmE").textContent="Na ovom nalogu nije uključena dvofaktorska prijava. Uključite je u NB Office-u.";return}
+ MFA=tot.id;$("lm1").hidden=true;$("lm2").hidden=false;$("lmE2").textContent="";$("otp").value="";$("otp").focus()}
+async function loginStep2(){var r=await sb.auth.mfa.challengeAndVerify({factorId:MFA,code:$("otp").value.trim()});
+ if(r.error){$("lmE2").textContent="Kod nije tačan ili je istekao.";return}
+ await checkAdmin();if(!admin){await sb.auth.signOut();$("lmE2").textContent="Ovaj nalog nije administrator.";return}
+ hide();toast("Prijavljeni ste: puna verzija je uključena")}
+
+document.addEventListener("click",async function(e){var b=e.target.closest("button,a,li[data-h]");if(!b)return;var d=b.dataset;
+ if(d.h!==undefined){var h=window._hist[+d.h];if(h&&h.result){var x=h.result;st.scan={r:x.r,has:x.has,title:x.title,type:x.type,host:x.host,url:x.url,at:x.at,pages:x.pages,deep:x.deep,headers:x.headers,broken:x.broken,ssl:x.ssl,domain:x.domain,thirdParty:x.thirdParty};st.has=Object.assign({},x.has);st.a={};st.site=x.host;save();inHist=false;openResult("all")}return}
+ if(d.tab){openResult(d.tab);return}
+ if(d.q){st.has[d.q]=!st.has[d.q];save();all();return}
+ if(d.o!==undefined){openArea(+d.o);return}
+ if(d.a){var v=st.a[d.i]===d.a?"":d.a;if(v)st.a[d.i]=v;else delete st.a[d.i];save();var it=ALL.filter(function(z){return z.id===d.i})[0];$("it-"+d.i).outerHTML=item(it);$("dh").innerHTML=areaHead();renderTop();return}
+ if(d.why){$("it-"+d.why).classList.toggle("open");return}
+ if(d.na){if(st.a[d.na]==="na")delete st.a[d.na];else st.a[d.na]="na";save();all();return}
+ if(d.fd){$("fd-"+d.fd).classList.toggle("on");return}
+ if(d.jump){openArea(+d.jump);return}
+ switch(b.id){
+  case"scanB":case"rescan":doScan();break;
+  case"clear":st={site:"",has:{forms:true},a:{},view:st.view,scan:null};save();all();$("site").focus();break;
+  case"manual":case"manual2":st.scan=null;save();all();openArea(0);break;
+  case"x":hide();break;
+  case"nx":if(cur<S.length-1)openArea(cur+1);else openResult("all");break;
+  case"pv":if(inHist){inHist=false;openResult("all")}else if(cur>0)openArea(cur-1);else hide();break;
+  case"start":var first=S.findIndex(function(s,si){var t=stat(areaItems(si));return t.tot&&t.y<t.tot});openArea(first<0?0:first);break;
+  case"fast":case"tF":st.view="full";save();renderView();if(b.id==="fast")$("tF").scrollIntoView({behavior:"smooth"});break;
+  case"tA":st.view="areas";save();renderView();break;
+  case"resB":openResult("all");break;
+  case"mail":location.href="mailto:?subject="+encodeURIComponent("Provera sajta: "+(st.site||""))+"&body="+encodeURIComponent(report());break;
+  case"wa":window.open("https://wa.me/?text="+encodeURIComponent(shortRep()),"_blank","noopener");break;
+  case"tg":window.open("https://t.me/share/url?url="+encodeURIComponent("https://nbdigitallabs.net/tools/site-check/")+"&text="+encodeURIComponent(shortRep()),"_blank","noopener");break;
+  case"share":navigator.share({title:"Provera sajta: "+(st.site||""),text:report()}).catch(function(){});break;
+  case"iqGo":sendInq();break;
+  case"hist":openHistory();break;
+  case"copy":(navigator.clipboard?navigator.clipboard.writeText(report()):Promise.reject()).then(function(){toast("Izveštaj je kopiran")},function(){toast("Kopiranje nije uspelo")});break;
+  case"print":window.print();break;
+  case"adm":if(admin){await sb.auth.signOut();setAdmin(false);toast("Odjavljeni ste")}else openLogin();break;
+  case"lmGo":loginStep1();break;case"lmOk":loginStep2();break;
+  case"lmC":case"lmC2":if(!$("lm2").hidden&&sb)await sb.auth.signOut();hide();break}});
+document.addEventListener("change",function(e){var id=e.target.id;
+ if(id==="site"){st.site=e.target.value.trim();save();return}
+ if(id.indexOf("fc-")===0){var k=id.slice(3);st.a[k]=e.target.checked?"y":"n";save();renderTop();renderFull()}});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Enter"&&e.target.id==="site")doScan();
+ if(e.key==="Enter"&&(e.target.id==="pw"||e.target.id==="em"))loginStep1();
+ if(e.key==="Enter"&&e.target.id==="otp")loginStep2();
+ if(e.key==="Escape"&&($("dr").classList.contains("on")||$("lm").classList.contains("on")))hide()});
+$("dim").onclick=hide;
+all();checkAdmin();
+})();
+</script>
+</body>
+</html>

@@ -22,6 +22,7 @@ def wr(path, text):
 SITE = 'https://nbdigitallabs.net'
 LANGS = ['sr', 'es', 'de', 'it']                         # English stays in the root
 PAGES = ['index.html', 'projects.html', 'work.html', 'privacy.html']
+EXTRA = ['tools/site-check/']                             # single-language pages, listed in the sitemap as they are
 LOCALE = {'sr': 'sr_RS', 'es': 'es_419', 'de': 'de_DE', 'it': 'it_IT'}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -100,6 +101,8 @@ def sitemap():
         path = '' if p == 'index.html' else p
         for l in ['en'] + LANGS:
             out.append('<url><loc>%s</loc>%s</url>' % (SITE + ('' if l == 'en' else '/' + l) + '/' + path, alt(path)))
+    for path in EXTRA:
+        out.append('<url><loc>%s</loc></url>' % (SITE + '/' + path))
     out.append('</urlset>')
     wr(os.path.join(ROOT, 'sitemap.xml'), '\n'.join(out) + '\n')
 

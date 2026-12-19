@@ -1,0 +1,40 @@
+/* Provera sajta pre lansiranja: shared look (same world as the site: gold, Bodoni + Hanken) */
+:root{--gold:#e8d6a8;--g:232,214,168;--ink:#ecebf2;--mute:#b9b6c6;--bg:#07060c;--card:rgba(16,14,24,.86);--line:rgba(255,255,255,.09);--warn:#e0705a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-color:rgba(232,214,168,.35) #07060c}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(236,210,154,.14),transparent 55%),radial-gradient(ellipse at 0% 30%,rgba(120,90,160,.10),transparent 45%),var(--bg) fixed;color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.htop{display:flex;align-items:center;gap:18px;padding:20px 0 0;flex-wrap:wrap}
+.hlogo img{display:block;height:40px;width:auto}
+.snav{display:flex;gap:4px;margin-left:auto}
+.snav a{position:relative;padding:12px 16px;color:#d6daf0;text-decoration:none;font-weight:500;font-size:15px}
+.snav a.on{color:#fff}.snav a.on:after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1.5px;background:var(--gold)}
+h1{font:500 clamp(36px,4.6vw,58px)/1.05 "Bodoni Moda",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+h2{font:500 clamp(24px,3vw,32px)/1.1 "Bodoni Moda",serif;margin:0}
+.serif{font-family:"Bodoni Moda",serif}
+button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:rgba(var(--g),.75)}
+button.pri{background:linear-gradient(180deg,#f0dcab,#c9a467);color:#16121c;border-color:transparent}
+button.pri:hover{filter:brightness(1.06)}
+button[aria-pressed=true]{background:rgba(var(--g),.16);border-color:var(--gold);color:var(--gold)}
+input[type=text]{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--g),.3);background:rgba(10,9,16,.7);color:var(--ink);font:16px "Hanken Grotesk",sans-serif}
+input[type=text]:focus{border-color:var(--gold);outline:none}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.tag.o{color:#f0b3a5;border-color:rgba(224,112,90,.6);background:rgba(224,112,90,.12)}
+.tag.p{color:var(--mute);border-color:rgba(255,255,255,.2)}
+.box{appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:8px;border:1.5px solid rgba(var(--g),.55);background:transparent;cursor:pointer;display:grid;place-content:center}
+.box:checked{background:linear-gradient(180deg,#f0dcab,#c9a467);border-color:transparent}
+.box:checked:after{content:"";width:7px;height:12px;border:solid #1a1520;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ring{--p:0%;border-radius:50%;background:conic-gradient(from -90deg,#f0dcab 0,#c9a467 var(--p),rgba(255,255,255,.08) var(--p) 100%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 64%);mask:radial-gradient(circle,transparent 63%,#000 64%)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;border:1px solid rgba(var(--g),.35);background:linear-gradient(160deg,rgba(var(--g),.09),rgba(10,9,16,.85) 60%)}
+.cta h2,.cta h3{font:500 24px/1.15 "Bodoni Moda",serif;margin:0 0 6px}.cta p{margin:0;color:#d3cfdc;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid rgba(232,214,168,.75);color:#e8d6a8;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{background:rgba(232,214,168,.12)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding:18px 0 30px;color:var(--mute);font-size:14px}
+.law{display:block;margin-top:6px;font-size:13px;color:rgba(var(--g),.85)}
+@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.wrap{padding:0 16px}.hlogo img{height:32px}.snav{width:100%;margin:0;justify-content:space-between}.snav a{padding:10px 6px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

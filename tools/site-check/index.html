@@ -57,7 +57,9 @@ input:focus{border-color:var(--gold);outline:none}
 .split button:hover{border-color:rgba(var(--g),.6)}
 .split .p{color:var(--gold);border-color:rgba(var(--g),.45)}.split .f{color:#f0b3a5;border-color:rgba(224,112,90,.5)}.split .w{color:#f2cf8f;border-color:rgba(240,190,100,.4)}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 48% 34% at 24% 20%,rgba(7,6,12,.72),rgba(7,6,12,.35) 55%,transparent 80%),linear-gradient(rgba(7,6,12,.35),rgba(7,6,12,.6)),url(bg.webp) center/cover no-repeat}
-.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.iqh{margin:14px 0 6px;font-weight:600;color:var(--ink);font-size:14.5px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin:0 0 16px;font-size:13.5px;color:var(--mute)}.legend span{display:inline-flex;align-items:center;gap:7px}.legend .dot{display:inline-block}
 .rtabs button{min-height:36px;padding:5px 13px;font-size:14px}
 .rtabs b{font-weight:700;margin-left:4px;opacity:.75}
 .exp{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
@@ -102,7 +104,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .au.info b{color:#c9c4ff}
 .own{margin-top:8px;font-size:13px;color:var(--mute)}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15)}
-.dot.pass{background:#d9bd83}.dot.fail{background:#e0705a}.dot.warn{background:#f2cf8f}.dot.info{background:#a9a2f0}
+.dot.pass{background:#7fc79a}.dot.fail{background:#e0705a}.dot.warn{background:#f2cf8f}.dot.info{background:#a9a2f0}
 .fsec{margin-bottom:26px}
 .fsec h3{display:flex;justify-content:space-between;gap:10px;font:500 22px/1.2 "Bodoni Moda",serif;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid rgba(var(--g),.3)}
 .fsec h3 span{font:600 14px "Hanken Grotesk",sans-serif;color:var(--gold)}
@@ -253,7 +255,7 @@ function renderTiles(){$("tiles").innerHTML=S.map(function(s,si){var it=areaItem
  var sub=off?'<small>Ne odnosi se na vaš sajt</small>':t.left?'<small class="w">Obaveznih ostalo: '+t.left+'</small>':t.y===t.tot?'<small class="ok">Sve urađeno ✓</small>':'<small class="ok">Obavezno urađeno ✓</small>';
  return '<button class="tile'+(off?' off':'')+'" data-o="'+si+'"><span class="rw"><span class="ring" style="--p:'+(t.tot?t.y/t.tot*100:0)+'%"></span><s>'+(off?'–':t.y+'/'+t.tot)+'</s></span><b>'+esc(s.t)+'</b>'+sub+'</button>'}).join("")}
 function renderFull(){$("full").innerHTML=S.map(function(s,si){var it=areaItems(si),t=stat(it);return '<div class="fsec"><h3>'+esc(s.t)+'<span>'+t.y+' / '+t.tot+'</span></h3>'+it.map(function(x){var a=ans(x),au=skip(x),r=autoR(x);
- return '<div class="fr '+a+'" id="fr-'+x.id+'"><input class="box" type="checkbox" id="fc-'+x.id+'"'+(a==="y"?" checked":"")+(a==="na"?" disabled":"")+'><span class="dot '+(r?r.s:"")+'" title="'+(r?esc(SL[r.s]):"Proverava vlasnik")+'"></span><label for="fc-'+x.id+'">'+esc(x.t)+'</label><span class="tag '+(x.o?"o":"p")+'">'+(x.o?"Obavezno":"Preporuka")+'</span>'+
+ return '<div class="fr '+a+'" id="fr-'+x.id+'"><input class="box" type="checkbox" id="fc-'+x.id+'"'+(a==="y"?" checked":"")+(a==="na"?" disabled":"")+'><span class="dot '+(r?r.s:"")+'" title="'+(r?esc(SL[r.s]):"Proverava vlasnik")+'"></span><label for="fc-'+x.id+'">'+esc(x.t)+'</label><span class="tag '+(x.o?"o":"p")+'">'+(x.o?"Obavezno po zakonu":"Preporuka")+'</span>'+
  (au?'':'<button class="mini" data-na="'+x.id+'" aria-pressed="'+(a==="na")+'" title="Ne odnosi se">N/A</button>')+'<button class="mini" data-fd="'+x.id+'" aria-label="Objašnjenje">?</button></div><div class="fd" id="fd-'+x.id+'">'+esc(x.d)+(x.law?'<span class="law">'+esc(x.law)+'</span>':'')+auLine(x)+'</div>'}).join("")+'</div>'}).join("")}
 function renderView(){var f=st.view==="full";$("tiles").hidden=f;$("full").hidden=!f;$("tA").setAttribute("aria-pressed",String(!f));$("tF").setAttribute("aria-pressed",String(f));
  $("hint").textContent=f?"Tačka u boji = automatska provera · N/A ako se ne odnosi · ? za objašnjenje":"Kliknite na oblast da je otvorite";if(f)renderFull();else renderTiles()}
@@ -280,7 +282,7 @@ async function doScan(){var u=$("site").value.trim();if(!u){$("site").focus();to
  finally{$("scanB").disabled=false}}
 
 var cur=-1;
-function item(x){var a=ans(x),au=skip(x);return '<div class="it '+a+'" id="it-'+x.id+'"><h4>'+esc(x.t)+' <span class="tag '+(x.o?"o":"p")+'">'+(x.o?"Obavezno":"Preporuka")+'</span></h4>'+(au?"":auLine(x))+
+function item(x){var a=ans(x),au=skip(x);return '<div class="it '+a+'" id="it-'+x.id+'"><h4>'+esc(x.t)+' <span class="tag '+(x.o?"o":"p")+'">'+(x.o?"Obavezno po zakonu":"Preporuka")+'</span></h4>'+(au?"":auLine(x))+
  '<button class="why" data-why="'+x.id+'">Šta ovo znači?</button><div class="ex">'+esc(x.d)+(x.law?'<span class="law">'+esc(x.law)+'</span>':'')+'</div>'+
  (au?'<div class="auto">Preskočeno: prema odgovorima gore, ne odnosi se na vaš sajt.</div>':'<div class="ans"><button data-a="y" data-i="'+x.id+'" class="'+(a==="y"?"on":"")+'">✓ Urađeno</button><button data-a="n" data-i="'+x.id+'" class="n '+(a==="n"?"on":"")+'">Nije još</button><button data-a="na" data-i="'+x.id+'" class="'+(a==="na"?"on":"")+'">Ne odnosi se</button></div>')+'</div>'}
 function areaHead(){var it=areaItems(cur),t=stat(it);return '<div class="row1"><span>Oblast '+(cur+1)+' od '+S.length+' · '+t.y+' / '+t.tot+' urađeno</span><button class="x" id="x" aria-label="Zatvori">✕</button></div><h2>'+esc(S[cur].t)+'</h2><p>'+esc(S[cur].p)+'</p><div class="meter"><i style="width:'+(t.tot?t.y/t.tot*100:0)+'%"></i></div>'}
@@ -294,7 +296,7 @@ function counts(){var n={pass:0,fail:0,warn:0,own:0};ALL.forEach(function(x){var
 function inTab(x,t){var k=kind(x);return k!=="na"&&(t==="all"||k===t)}
 function openResult(t){if(t)rtab=t;cur=-1;var tt=stat(ALL),L=grade(tt),sc=st.scan,n=counts(),list=ALL.filter(function(x){return inTab(x,rtab)});
  var body=S.map(function(s,si){var it=list.filter(function(x){return x.si===si});if(!it.length)return"";
-  return '<div class="grp"><h4>'+esc(s.t)+'</h4><ul>'+it.map(function(x){var r=autoR(x),k=kind(x);return '<li><span class="dot '+(k==="own"?"":k)+'"></span><span>'+esc(x.t)+(x.o?' <span class="tag o">Obavezno</span>':'')+'<small>'+esc(r&&!st.a[x.id]?r.n:k==="own"?"Odgovara vlasnik sajta.":k==="pass"?"Označeno kao urađeno.":"Označeno: nije još.")+'</small></span><a data-jump="'+x.si+'">Otvori</a></li>'}).join("")+'</ul></div>'}).join("")||'<p style="color:var(--mute)">Nema stavki u ovoj grupi.</p>';
+  return '<div class="grp"><h4>'+esc(s.t)+'</h4><ul>'+it.map(function(x){var r=autoR(x),k=kind(x);return '<li><span class="dot '+(k==="own"?"":k)+'"></span><span>'+esc(x.t)+(x.o?' <span class="tag o">Obavezno po zakonu</span>':'')+'<small>'+esc(r&&!st.a[x.id]?r.n:k==="own"?"Odgovara vlasnik sajta.":k==="pass"?"Označeno kao urađeno.":"Označeno: nije još.")+'</small></span><a data-jump="'+x.si+'">Otvori</a></li>'}).join("")+'</ul></div>'}).join("")||'<p style="color:var(--mute)">Nema stavki u ovoj grupi.</p>';
  var extra="";
  if(sc&&sc.deep&&rtab==="all"){extra+='<h3>Puna provera</h3><div class="kv"><span>Pregledane stranice</span><span>'+sc.pages.map(esc).join(", ")+'</span>'+
   (sc.headers?'<span>Zaglavlja</span><span>Ocena '+esc(sc.headers.grade)+' ('+sc.headers.score+'/100)</span>':'')+
@@ -304,13 +306,14 @@ function openResult(t){if(t)rtab=t;cur=-1;var tt=stat(ALL),L=grade(tt),sc=st.sca
   if(sc.headers){var bad=sc.headers.checks.filter(function(c){return !c.ok});if(bad.length)extra+='<h3>Šta popraviti u zaglavljima</h3><ul>'+bad.map(function(c){return '<li><span>'+esc(c.label)+'<small>'+esc(c.advice)+'</small></span></li>'}).join("")+'</ul>'}}
  $("dh").innerHTML='<div class="ph">NB Digital Labs · Provera sajta pre lansiranja · nbdigitallabs.net</div><div class="row1"><span>Rezultat'+(st.site?' · '+esc(st.site):'')+'</span><button class="x" id="x" aria-label="Zatvori">✕</button></div>';
  $("db").innerHTML='<div class="res"><div class="sum"><div class="L">'+L+'</div><div><b style="font-size:20px">'+GT[L]+'</b><br><span style="color:var(--mute)">'+tt.my+' od '+tt.mo+' obaveznih · ukupno '+tt.y+' od '+tt.tot+'</span></div></div>'+
-  '<div class="rtabs" role="tablist">'+TABS.map(function(b){return '<button data-tab="'+b[0]+'" aria-pressed="'+(rtab===b[0])+'">'+b[1]+(b[0]==="all"?"":'<b>'+n[b[0]]+'</b>')+'</button>'}).join("")+'</div>'+
+  '<div class="rtabs" role="tablist">'+TABS.map(function(b){return '<button data-tab="'+b[0]+'" aria-pressed="'+(rtab===b[0])+'">'+b[1]+(b[0]==="all"?"":'<b>'+n[b[0]]+'</b>')+'</button>'}).join("")+'</div>'+'<div class="legend" aria-label="Značenje boja"><span><i class="dot fail"></i>Ne valja</span><span><i class="dot warn"></i>Za proveru</span><span><i class="dot pass"></i>Prošlo</span><span><i class="dot"></i>Odgovara vlasnik</span><span>· „Obavezno po zakonu“ kaže šta zakon traži, ne da li je urađeno</span></div>'+
   '<div class="exp"><button id="print">PDF</button><button id="mail">Email</button><button id="wa">WhatsApp</button><button id="tg">Telegram</button>'+(navigator.share?'<button id="share">Podeli…</button>':'')+'<button id="copy">Kopiraj</button>'+(admin?'<button id="hist">Istorija</button>':'')+'</div>'+
   body+extra+inqHtml()+'</div>';
  $("df").innerHTML='<button id="pv">← Nazad na oblasti</button><span></span>';show()}
+function inqGroup(arr,on,title){if(!arr.length)return"";return '<p class="iqh">'+title+' ('+arr.length+')</p>'+arr.map(function(x){return '<label class="c"><input type="checkbox" value="'+x.id+'"'+(on?" checked":"")+'><span><i class="dot '+(on?"fail":"warn")+'" style="display:inline-block;margin-right:8px"></i>'+esc(x.t)+'</span></label>'}).join("")}
 function inqHtml(){var bad=ALL.filter(function(x){var k=kind(x);return k==="fail"||k==="warn"});if(!bad.length)return"";
- return '<div class="inq" id="inq"><h3>Da to sredimo umesto vas?</h3><p>Već smo označili šta ne valja. Skinite oznaku sa onoga što ne želite, pa pošaljite upit. Odgovaramo emailom sa ponudom.</p>'+
- '<div id="inqL">'+bad.map(function(x){return '<label class="c"><input type="checkbox" value="'+x.id+'"'+(kind(x)==="fail"?" checked":"")+'><span>'+esc(x.t)+' <small style="display:inline;margin:0">'+(kind(x)==="fail"?"ne valja":"za proveru")+'</small></span></label>'}).join("")+'</div>'+
+ return '<div class="inq" id="inq"><h3>Da to sredimo umesto vas?</h3><p>Izaberite šta želite da sredimo, pa pošaljite upit. Odgovaramo emailom sa ponudom.</p>'+
+ '<div id="inqL">'+inqGroup(bad.filter(function(x){return kind(x)==="fail"}),true,'Štiklirali smo ono što sigurno ne valja')+inqGroup(bad.filter(function(x){return kind(x)==="warn"}),false,'Treba proveriti: štiklirajte ako želite da i to pogledamo')+'</div>'+
  '<div class="pk"><label><input type="radio" name="pk" value="Jednokratno sređivanje" checked><b>Jednokratno sređivanje</b>Popravimo označeno i predamo vam izveštaj.</label><label><input type="radio" name="pk" value="Sređivanje + mesečno praćenje"><b>Sređivanje + praćenje</b>Plus mesečna provera, praćenje SSL-a i domena, poruka kad nešto pukne.</label></div>'+
  '<div class="f2"><input type="text" id="iqN" placeholder="Ime i prezime" autocomplete="name"><input type="email" id="iqE" placeholder="Email" autocomplete="email"></div>'+
  '<textarea id="iqM" placeholder="Napomena (nije obavezno)"></textarea>'+
